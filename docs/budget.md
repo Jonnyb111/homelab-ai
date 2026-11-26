@@ -6,6 +6,11 @@
 | Run colibri's small models on your current PC (`./start-here.sh`, 8 GB+ RAM) | $0 | [colibri](https://github.com/Jonnyb111/colibri) |
 | Rent an H100 for 5–10 h to test gpt-oss-120B / Qwen3.5-122B with your agent prompts | ~$10–30 | [RunPod](https://www.runpod.io/gpu-cloud/pricing) · [Vast.ai](https://vast.ai/article/how-much-does-it-cost-to-rent-a-gpu-in-the-cloud-live-pricing-guide) |
 
+## Tier 0.5: upgrade a PC you already own (~$930)
+| Item | Cost | Link |
+|---|---|---|
+| +64 GB DDR5 for an existing PC with a ≥12 GB GPU; Qwen3.8-Flash-Next 3-bit via expert offloading, ~50–62 tok/s | ~$930 | [video notes](video-notes.md) · [Strata](https://github.com/Niko1221/Strata) |
+
 ## Tier 1: cheapest real entry (recommended) ≈ $3,300–3,600
 | Item | Cost | Link |
 |---|---|---|

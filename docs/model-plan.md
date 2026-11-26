@@ -4,7 +4,8 @@
 
 | Tier | Job | Speed needed | Candidates (fit in 128 GB) | Expected on Strix Halo |
 |---|---|---|---|---|
-| **Daily driver** | Agent loop: email, tickets, tool calls, drafting, 24/7 | 20+ tok/s | **gpt-oss-120B** (~65 GB MXFP4) | ~31–55 tok/s |
+| **Daily driver** | Agent loop: email, tickets, tool calls, drafting, 24/7 | 20+ tok/s | **Qwen3.8-Flash-Next** 4-bit (94–111 GB; vision + tools; colibri supports it) | **47–54 tok/s** ([video](video-notes.md)) |
+| | | | **gpt-oss-120B** (~65 GB MXFP4) | ~31–55 tok/s |
 | | | | **Qwen3.5-122B-A10B** (Q4) | ~18–28 tok/s |
 | | | | **Qwen3.6-35B-A3B** / Qwen3-Coder-30B-A3B (colibri runs these too) | ~70 tok/s |
 | | | | GLM-4.7-Flash (30B-A3B) | ~54–100 tok/s |

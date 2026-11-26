@@ -12,4 +12,6 @@
 5. **Noise/placement**: will the box sit in an office/living room (mini PC fan noise matters) or a closet/rack?
 6. **Existing network**: do you have 10GbE/2.5GbE switches? (This decides whether the GTR9 Pro's dual 10GbE is worth paying for.)
 7. **OS preference**: Ubuntu server headless (recommended), or desktop Linux/Windows?
-8. **"INTEL #1"** next to the Beelink in your notes: did you mean the Intel 10GbE NIC on it, or something else?
+8. **What PC do you have today?** (GPU model + VRAM, RAM, motherboard DDR4/DDR5). If it has a ≥12 GB GPU,
+   a ~$930 RAM upgrade may be the cheapest first step (see video-notes.md).
+9. **"INTEL #1"** next to the Beelink in your notes: did you mean the Intel 10GbE NIC on it, or something else?

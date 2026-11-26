@@ -16,6 +16,7 @@ before buying.
 | [docs/colibri-fit.md](docs/colibri-fit.md) | What colibri actually needs and measured speeds on each box |
 | [docs/model-plan.md](docs/model-plan.md) | Model candidates (MoE) for the "run a company" agent |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still needed from you |
+| [docs/video-notes.md](docs/video-notes.md) | Notes from Kai's "Every Ways to Get 128GB VRAM" video (Oct 2026) |
 
 ## TL;DR recommendation
 
@@ -32,7 +33,11 @@ before buying.
    (3.33 vs 1.83 tok/s on GLM-5.2), but both are "batch/overnight" speeds. Rent an H100
    (~$2–3/hr) for the occasional LoRA run. Spending $3,600+ on a Spark only pays off after
    1,000+ GPU-hours.
-5. **Architecture:** a fast resident MoE model (gpt-oss-120B / Qwen3.5-122B-A10B /
+5. **Run Linux, not Windows** (Windows caps Strix Halo GPU memory at 96 GB), and benchmark
+   inference engines: [Kai's video](docs/video-notes.md) shows a 160k-token prompt going from 23 min to 2 min on the same box.
+6. **If you already own a PC with a ≥12 GB GPU**, adding 64 GB RAM (~$930) runs the 3-bit build of
+   Qwen3.8-Flash-Next at ~50–60 tok/s. That's the cheapest way to validate the plan before spending $3,300.
+7. **Architecture:** a fast resident MoE model (gpt-oss-120B / Qwen3.5-122B-A10B /
    Qwen3.6-35B-A3B, 20–70 tok/s) handles day-to-day agent work, and colibri's 300B–744B
    streaming models act as a slow "senior reviewer" for hard decisions. A
    1.8 tok/s model can't run a company's real-time loop alone.
