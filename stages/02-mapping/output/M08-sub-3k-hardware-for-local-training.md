@@ -1,6 +1,6 @@
 # M08: Hardware under $3,000 (main purchase, financed) for local training + inference
 
-Sources: R02, R06, R11, R13, M02, M07. Status: comparison; scores are judgments.
+Sources: R02, R06, R09, R11, R13, M02, M07. Status: comparison; scores are judgments.
 
 ## Options
 | | A. 128 GB Strix Halo (ONEXStation $2,999) | B. Used RTX 3090 + NVMe in the desktop | C. RTX 5060 Ti + 64 GB RAM + NVMe in the desktop | D. Laptop add-ons |
@@ -13,6 +13,20 @@ Sources: R02, R06, R11, R13, M02, M07. Status: comparison; scores are judgments.
 | Depends on the desktop (currently down, specs unknown) | **No** | Yes (PSU ≥ 750–850 W, slot, cooling) | Yes | No |
 | Correctness risk | gfx1151 HIP produced silent garbage once in colibri (R07): needs CPU-vs-GPU checks | Low | Low | — |
 | Monthly (12 mo 0% / 24 mo @ 15%) | $250 / $145 | ~$195 / ~$113 | ~$190 / ~$110 (at $2,300) | — |
+
+## Option E: WiCi One 5060 Ti at the Black Friday price ($2,699)
+| Goal | WiCi One 5060 Ti + laptop + 3060 desktop | vs A (128 GB Strix Halo, $2,999) |
+|---|---|---|
+| **Local MoE retraining** (30B-A3B bf16 ≈ 63–69 GB) | ✘ 16 GB VRAM + ~8 GB RAM (inferred) + 6-core Core 3 100U. The laptop (8 GB/32 GB) can't do it either, and the desktop is down | ✔ fits (E5) |
+| Specialist inference (Qwen3.6-35B, Gemma 4 26B) | ✔ good (Gemma 4 26B 140 tok/s, vendor) | ✔ |
+| Giant-model critic | ~2.5–8 tok/s; **1 TB SSD** fits only 1–2 giant models; small expert cache, so big topic-switch drops (R16) | ~100+ GB cache; Gen4 SSD (M09) |
+| Claude front end + local tools | API ✔; coding-agent integration "in development"; SDK gated | ✔ colibri/InferSSD |
+| Wireless GPU for laptop apps/games | ✔ unique. But the laptop already has a 4070 8 GB | ✘ |
+| Price / monthly (12 mo 0% / 24 mo @15%) | $2,699 / $225 / $131, preorder | $2,999 / $250 / $145, ships now |
+
+**Verdict:** a good price *for a WiCi One*, but it **misses the main goal (local retraining)**, and the owned hardware can't fill that gap.
+**$300 more** buys ~5× the memory for models and local training. Option E is only worth it if "wireless GPU for laptop apps/games" becomes a goal,
+and then as a second device. A DIY 5060 Ti in the desktop (~$800) gives the same GPU for API use.
 
 ## Recommendation (within the $3k main-purchase rule)
 **A: a 128 GB Strix Halo at ≤ $3,000 (ONEXStation $2,999, or any 128 GB deal at or under the cap).**

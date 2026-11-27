@@ -1,7 +1,22 @@
 # R09: WiCi One: hardware, wireless link, terms, independent tests
-Researched: 2026-11-27 · Status: current · Provenance: second-hand (press). wici.ai and gizmodo.com were unreachable from the research environment, so press summaries were used.
+Researched: 2026-11-27 · Status: current · Provenance: **direct for the official price/spec block below** (https://wici.ai/wici-one, read 2026-11-27); second-hand (press) for the rest.
 
-## Hardware and link
+## Official product page (direct, 2026-11-27)
+| | 5060 Ti edition | 5090 edition |
+|---|---|---|
+| Price | **From $3,499**; "Exclusive offer: **$800 off**, code **WICIWELCOME** at checkout" → **$2,699** | higher (not shown in the extracted text; press: $9,999) |
+| Shipping | "Ships in 8 weeks" (preorder) | same |
+| GPU | RTX 5060 Ti · 16 GB GDDR7 | RTX 5090 · 32 GB GDDR7 |
+| CPU | **Intel Core 3 100U** | Intel Core Ultra 7 255H |
+| Storage | **NVMe 4 · 1 TB** | NVMe 5 · 4 TB |
+| System RAM | **not published** | not published |
+| Wi-Fi | Wi-Fi 7 · 4×4 MIMO · 320 MHz, "AirLink Multi-Link" | same |
+| Vendor LLM benchmarks | Kimi K3 2.5 · DeepSeek V4.1 Flash 8 · Gemma 4 26B 140 tok/s | 5 · 20 · 500+ tok/s |
+| Marketing terms | "TurboStream weight paging" (up to 4 TB NVMe as working VRAM), "ZeroTrip caching & trace replay", "AirCompute GPU sharing" | |
+- The **Core 3 100U** is the same CPU as InferSSD's "RTX 5060 Ti" benchmark rig (R08: **8 GB RAM**, Gen4 SSD), which measured **2.55 tok/s** on DeepSeek V4.1 Flash Q8.
+  The shipped 5060 Ti box likely has ~8 GB of RAM. *Inference, not confirmed by WiCi.*
+
+## Hardware and link (press)
 | Item | Detail | Source |
 |---|---|---|
 | Base edition | RTX 5060 Ti 16 GB + 4 TB SSD | [Engadget](https://www.engadget.com/2269877/this-external-gpu-uses-wi-fi-to-transform-any-device-into-a-gaming-rig/) |
@@ -11,7 +26,8 @@ Researched: 2026-11-27 · Status: current · Provenance: second-hand (press). wi
 | API mode | OpenAI- / Ollama-compatible endpoint; runs InferSSD (R08) | [wccftech](https://wccftech.com/wici-one-turns-rtx-5090-into-wireless-gpu-shared-over-wi-fi-7-for-local-ai-gaming/) |
 
 ## Price and terms
-- **Sources conflict:** $1,999 preorder → $2,599 retail (Engadget, Gear Diary), while WiCi's own site is reported as "from **$3,499**".
+- Press earlier quoted $1,999 preorder → $2,599 retail. **Superseded by the official page above: $3,499 list, $2,699 with WICIWELCOME (2026-11-27).**
+- Press said the base edition had a 4 TB SSD; **the official spec is 1 TB (NVMe 4)** for the 5060 Ti edition.
 - Developer preview is planned for **Q4 2026**. **No published deposit or refund terms were found.** Read the checkout terms before paying.
 
 ## Performance: vendor claims vs observed

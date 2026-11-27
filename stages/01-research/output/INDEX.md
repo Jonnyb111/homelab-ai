@@ -12,7 +12,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │
 ├── WiCi hardware
 │   ├── R04  WiCi One summary
-│   ├── R09  WiCi One deep dive ................... Wi-Fi 7 4×4 320 MHz ~11.5 Gbps; driver/API modes; $1,999–3,499 / $9,999; sponsored ~8 tok/s; NetworkChuck video
+│   ├── R09  WiCi One deep dive ................... Wi-Fi 7 4×4 320 MHz ~11.5 Gbps; driver/API modes; official: $3,499 − $800 = $2,699 (5060 Ti, 1 TB, Core 3 100U); NetworkChuck video
 │   ├── R16  NetworkChuck video, claim by claim ... 4 SSD tricks match InferSSD; ~1 GB/token from SSD; 15→3–4 tok/s on topic switch; park 17 s→4 s
 │   └── R15  WiCi dev docs + arXiv paper .......... API path: weights stay on box (SSD Llama + Multitask Scheduler); driver path: CUDA remoting, 33–72% native
 │
@@ -41,7 +41,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R06](R06-component-prices.md) | 2026-11-27 | second-hand | M02, M03, M08, budget |
 | [R07](R07-colibri-deep-dive.md) | 2026-11-27 | direct (git) | M06, M07 |
 | [R08](R08-inferssd-deep-dive.md) | 2026-11-27 | direct (repo) | M06, M07 |
-| [R09](R09-wici-one-company.md) | 2026-11-27 | second-hand (wici.ai blocked) | M03, budget |
+| [R09](R09-wici-one-company.md) | 2026-11-27 | direct (price/specs) + press | M03, budget |
 | [R10](R10-moe-self-review-training-methods.md) | 2026-11-27 | direct (arXiv) + summaries | M07 |
 | [R11](R11-local-moe-training-tooling.md) | 2026-11-27 | second-hand (unsloth.ai blocked) | M07, M08 |
 | [R12](R12-claude-front-local-back.md) | 2026-11-27 | direct (API reference) | M06, budget |

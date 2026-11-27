@@ -43,3 +43,4 @@ homelab-ai/
 - 2026-11-27 (session 3): WiCi data-path analysis. R14 (InferSSD tiers), R15 (dev portal + arXiv paper), M09, E8, D-011.
   Cloud environment "homelab-ai" allows developer.wici.ai, wici.ai, arxiv.org.
   R16: NetworkChuck transcript checked claim by claim; M09 adds Strix Halo counterweights (PCIe 4.0 SSD, iGPU) and E8 adds a topic-switch test.
+  WiCi One 5060 Ti BF price checked on wici.ai: $2,699 ($3,499 − $800), 1 TB, Core 3 100U, RAM unpublished. M08 option E; D-011 still deferred.

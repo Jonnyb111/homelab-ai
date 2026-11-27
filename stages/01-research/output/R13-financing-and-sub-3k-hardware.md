@@ -5,6 +5,7 @@ Researched: 2026-11-27 · Status: current (prices stale after ~2026-12-27) · Pr
 | Box | Price | Notes | Source |
 |---|---|---|---|
 | **ONEXStation** (OneXPlayer) | **$2,999** (official store, single config) | 128 GB / **1 TB**; up to 96 GB as VRAM on Windows; 55/85/120 W modes; launched Apr 2026; stock not confirmed | [vasudev-gm (TechPowerUp repost)](https://vasudev-gm.github.io/2026/04/11/onexstation-launches-as-usd-2-999-ryzen-ai-max-395-mini-pc-for-gaming-ai-and-remote-server-workloads) · [Liliputing](https://liliputing.com/onexstation-is-a-ryzen-ai-max-395-mini-pc-with-128gb-ram-and-rbg-lighting/) |
+| WiCi One 5060 Ti (for comparison; not 128 GB) | **$2,699** ($3,499 − $800 code WICIWELCOME; preorder, ships in 8 weeks) | 16 GB VRAM, Core 3 100U, 1 TB, RAM unpublished | R09 (wici.ai, 2026-11-27) |
 | Bosgame M5 128 GB/2 TB | $2,399 in **March 2026 (stale)**; ~$3,300+ now | | [Liliputing](https://liliputing.com/more-ryzen-ai-max-395-mini-pcs-with-128gb-are-now-available-if-you-can-afford-one/) |
 | ACEMAGIC F9A / MOGINSOK MG01 | $3,299 (BF) | $299 over the cap | R02 |
 
@@ -35,4 +36,5 @@ Researched: 2026-11-27 · Status: current (prices stale after ~2026-12-27) · Pr
 | Amount | 12 mo @ 0% | 18 mo @ 0% | 24 mo @ 15% APR | 24 mo @ 30% APR |
 |---|---:|---:|---:|---:|
 | $2,999 | $250/mo | $167/mo | $145/mo (total $3,490) | $168/mo (total $4,025) |
+| $2,699 | $225/mo | $150/mo | $131/mo (total $3,141) | $151/mo (total $3,622) |
 | $2,400 | $200/mo | $133/mo | $116/mo (total $2,793) | $134/mo (total $3,220) |
