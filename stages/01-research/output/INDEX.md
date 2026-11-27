@@ -25,6 +25,8 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 ├── Models & training
 │   ├── R05  MoE models for 128 GB
 │   ├── R10  self-review training methods ......... ESFT, router variants, Self-Rewarding/DPO, RASET safety warning
+│   ├── R17  Weight-Space Programming ............. Claude/Astra edit weights directly (no gradients); Qwen 0.8B loop fix; company facts 96.7% (9B); 8 GB laptop kit
+│   ├── R18  sleep-phase consolidation ............ Google sleep framework (new low-rank MoE experts + dreaming); Lee et al. SSM fast weights
 │   └── R11  local MoE training tooling ........... bf16 LoRA 30B-A3B ≈ 63–69 GB; MoE QLoRA WIP; gfx1151 _grouped_mm risk; GGUF round-trip
 │
 └── Front end
@@ -48,6 +50,8 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R13](R13-financing-and-sub-3k-hardware.md) | 2026-11-27 | direct (live store JSON) + second-hand | M08, budget |
 | [R14](R14-inferssd-memory-hierarchy.md) | 2026-11-27 | direct (repo) | M09 |
 | [R15](R15-wici-dev-docs-and-paper.md) | 2026-11-27 | direct (dev portal + arXiv) | M09 |
+| [R17](R17-weight-space-programming.md) | 2026-11-27 | direct | M10 |
+| [R18](R18-sleep-phase-consolidation.md) | 2026-11-27 | direct | M10 |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**

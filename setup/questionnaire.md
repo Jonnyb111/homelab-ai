@@ -19,3 +19,4 @@
 2. **Credit and financing preference:** store card with 12-month 0% (deferred interest), or Affirm with a fixed APR?
 3. **Which recurring tasks** should the first retrained "specialist" model learn (M07)? A list of 3–5 job types defines the eval set.
 4. **Using Claude as a labeler/critic for training data:** acceptable to you, subject to Anthropic's terms (R12)? Or keep review purely local?
+5. **Using Claude to edit the local model's weights (M10):** check Anthropic's usage policy/commercial terms for this use. OK to proceed once confirmed?

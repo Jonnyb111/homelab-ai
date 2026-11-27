@@ -46,3 +46,4 @@ homelab-ai/
   WiCi One 5060 Ti BF price checked on wici.ai: $2,699 ($3,499 − $800), 1 TB, Core 3 100U, RAM unpublished. M08 option E; D-011 still deferred.
   CORRECTION: the ONEXStation $2,999 was an April launch price; 128 GB boxes are ~$3,199–3,299 now (over the cap), so D-012 is open.
   Live store prices (Shopify JSON): ACEMAGIC M1A PRO+ 128 GB, no SSD = $2,999, in stock, now the pick (D-012). The homelab-ai environment now has UNRESTRICTED network access (owner request).
+  "Training" = training while you sleep: R17 (Weight-Space Programming), R18 (sleep consolidation), M10 nightly loop (primary, D-013), E9 (laptop, now), E10 (30B MoE).

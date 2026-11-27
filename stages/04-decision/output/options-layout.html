@@ -1,0 +1,189 @@
+<title>Jarvis Box Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap">
+<style>
+/* Layout: spec-sheet. Verdict strip, one wide comparison table, then an option card per choice with its own system diagram, then the nightly loop. */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --fg:#1b2420; --muted:#5d6b64; --line:#d5dcd8;
+  --accent:#1f7a5c; --accent-soft:#e2f1ea; --warn:#a56200; --warn-soft:#fbefdc; --bad:#b2382f; --bad-soft:#f8e3e1;
+  --node:#eef2f0; --node-stroke:#9fb0a8;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --panel:#1a211e; --fg:#e4ebe7; --muted:#9aaba3; --line:#2e3833;
+  --accent:#5cc79f; --accent-soft:#1d3a2f; --warn:#e3a646; --warn-soft:#3a2e17; --bad:#ef8077; --bad-soft:#3d2220;
+  --node:#222b27; --node-stroke:#4c5c55; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --panel:#1a211e; --fg:#e4ebe7; --muted:#9aaba3; --line:#2e3833;
+  --accent:#5cc79f; --accent-soft:#1d3a2f; --warn:#e3a646; --warn-soft:#3a2e17; --bad:#ef8077; --bad-soft:#3d2220;
+  --node:#222b27; --node-stroke:#4c5c55; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1}
+h2{font-size:22px}
+h3{font-size:18px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+.lede{color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.verdict strong{font-family:var(--display);font-size:18px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tablebox{overflow-x:auto;background:var(--panel);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;background:var(--bg);position:sticky;top:0}
+tbody th{font-weight:600;white-space:nowrap}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:12px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--accent-soft);color:var(--accent)}
+.mid{background:var(--warn-soft);color:var(--warn)}
+.no{background:var(--bad-soft);color:var(--bad)}
+tr.pick th:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.pick{border-color:var(--accent)}
+.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.price{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:18px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;min-width:0}
+.diagram{overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:460px;height:auto}
+svg .node{fill:var(--node);stroke:var(--node-stroke);stroke-width:1.2}
+svg .node.hot{fill:var(--accent-soft);stroke:var(--accent)}
+svg .node.cloud{fill:var(--panel);stroke:var(--node-stroke);stroke-dasharray:4 3}
+svg .t{fill:var(--fg);font-family:var(--body);font-size:13px;font-weight:600}
+svg .s{fill:var(--muted);font-family:var(--mono);font-size:10.5px}
+svg .edge{stroke:var(--node-stroke);stroke-width:1.5;fill:none}
+svg .edge.lan{stroke:var(--accent)}
+svg .el{fill:var(--muted);font-family:var(--mono);font-size:10px}
+svg .arrow{fill:var(--node-stroke)}
+svg .arrow.lan{fill:var(--accent)}
+.risk{font-size:14px;color:var(--muted)}
+.loop{background:var(--panel);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;counter-reset:s}
+.step{border:1px solid var(--line);padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:4px;min-width:0}
+.step .k{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.sources{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.sources ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">homelab-ai · main purchase · prices checked 2026-11-27</span>
+    <h1>Which box runs Jarvis</h1>
+    <p class="lede">Claude handles the conversation. A local box runs the sub-models and the long jobs, and at night it lets Claude edit the local model's weights (training while you sleep). Rule: main purchase ≤ $3,000, paid over time. Your laptop (RTX 4070 8 GB, 32 GB) stays the client; the RTX 3060 desktop is down.</p>
+  </header>
+
+  <section class="verdict" aria-label="Recommendation">
+    <span class="eyebrow">Current pick</span>
+    <strong>A · ACEMAGIC M1A PRO+, Ryzen AI Max+ 395, 128 GB, no SSD: $2,999</strong>
+    <p>It's the only 128 GB box under the cap in today's store data. 128 GB of shared memory holds a 30B MoE for nightly weight edits and caches about 100 GB of experts for giant models. Add your own Gen4 NVMe. Buy with a return window, and test it in week one (E8 expert streaming, E10 weight edit on a MoE). Start E9 on your laptop now: it costs only Claude usage.</p>
+  </section>
+
+  <section aria-labelledby="cmp" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="cmp">All options side by side</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Option</th><th>Price</th><th>Per month<br>12 mo 0% · 24 mo 15%</th><th>Memory for models</th><th>Training while you sleep</th><th>Gradient training (30B MoE)</th><th>Giant-model reviewer</th><th>Wireless GPU</th><th>Ships</th></tr></thead>
+        <tbody>
+          <tr class="pick"><th>A · ACEMAGIC M1A PRO+ 128 GB</th><td class="num">$2,999 + SSD</td><td class="num">$250 · $145</td><td>128 GB unified</td><td><span class="pill ok">30B MoE in RAM</span></td><td><span class="pill mid">fits, AMD unproven</span></td><td><span class="pill mid">~100 GB cache, untested</span></td><td><span class="pill no">LAN API only</span></td><td>store says in stock</td></tr>
+          <tr><th>A-alt · ONEXStation 128 GB / 1 TB</th><td class="num">$3,199</td><td class="num">$267 · $155</td><td>128 GB unified</td><td><span class="pill ok">30B MoE in RAM</span></td><td><span class="pill mid">fits, AMD unproven</span></td><td><span class="pill mid">~100 GB cache, untested</span></td><td><span class="pill no">LAN API only</span></td><td>in stock, $199 over cap</td></tr>
+          <tr><th>B · Used RTX 3090 + 4 TB NVMe in desktop</th><td class="num">~$2,250–2,450</td><td class="num">~$195 · ~$113</td><td>24 GB VRAM + desktop RAM</td><td><span class="pill mid">≤ 9B; 30B needs RAM</span></td><td><span class="pill no">no (CUDA ok ≤ 20B)</span></td><td><span class="pill ok">CUDA tier, 24 GB</span></td><td><span class="pill no">LAN API only</span></td><td>needs desktop fixed</td></tr>
+          <tr><th>C · RTX 5060 Ti + 64 GB RAM + NVMe in desktop</th><td class="num">~$1,700–2,850</td><td class="num">~$140–240 · ~$85–140</td><td>16 GB VRAM + 64 GB RAM</td><td><span class="pill mid">≤ 9B; 30B tight</span></td><td><span class="pill no">no</span></td><td><span class="pill mid">≈ WiCi base</span></td><td><span class="pill no">LAN API only</span></td><td>needs desktop fixed</td></tr>
+          <tr><th>E · WiCi One 5060 Ti</th><td class="num">$2,699 <span class="mono" style="color:var(--muted)">($3,499 − $800)</span></td><td class="num">$225 · $131</td><td>16 GB VRAM + ~8 GB RAM (inferred)</td><td><span class="pill no">small models only</span></td><td><span class="pill no">no</span></td><td><span class="pill mid">2.5–8 tok/s, 1 TB SSD</span></td><td><span class="pill ok">driver mode</span></td><td>preorder, ~8 weeks</td></tr>
+          <tr><th>DGX Spark 128 GB</th><td class="num">$6,950</td><td class="num">over budget</td><td>128 GB unified</td><td><span class="pill ok">30B MoE in RAM</span></td><td><span class="pill ok">CUDA, turnkey</span></td><td><span class="pill ok">7.26 tok/s (vendor)</span></td><td><span class="pill no">LAN API only</span></td><td>in stock</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="risk">Speeds are vendor or community numbers until our own tests (E5–E10) replace them. "Training while you sleep" means Claude reading and editing the weights directly (Weight-Space Programming), which needs the weights in RAM plus inference passes, not a training stack.</p>
+  </section>
+
+  <section aria-labelledby="lay" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="lay">How each option is wired</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="loop" aria-labelledby="loop">
+    <h2 id="loop">Training while you sleep: the nightly loop</h2>
+    <p>Based on MIT's Weight-Space Programming (Claude edits weights directly, no gradients) and Google's sleep framework (add small new experts instead of overwriting old ones).</p>
+    <div class="steps">
+      <div class="step"><span class="k">Day</span><strong>Log</strong><span>Jarvis answers with the local model. The reviewer and the yes/no gate flag bad answers; your corrections count as gold.</span></div>
+      <div class="step"><span class="k">Night 1</span><strong>Find</strong><span>Rank today's failures. colibri's expert log shows which experts fired on them.</span></div>
+      <div class="step"><span class="k">Night 2</span><strong>Edit</strong><span>Claude gets a sandboxed Python kernel over the weights and a budget of test runs on the box, then makes small targeted edits.</span></div>
+      <div class="step"><span class="k">Night 3</span><strong>Gate</strong><span>Frozen tests: task, general, safety, answer length. The edit must beat yesterday's model.</span></div>
+      <div class="step"><span class="k">Morning</span><strong>Deploy</strong><span>Export the edited model to GGUF, load it in colibri and InferSSD, and keep the last good model for rollback.</span></div>
+    </div>
+  </section>
+
+  <section class="sources" aria-labelledby="src">
+    <h2 id="src" style="font-size:16px">Sources</h2>
+    <ul>
+      <li>Live store prices (2026-11-27): <a href="https://acemagic.com/products/m1a-395">ACEMAGIC M1A PRO+</a> · <a href="https://onexplayerstore.com/products/onexstation-mini-ai-workstation-ryzen%e2%84%a2-ai-max-395-up-to-128gb-ram-ai-mini-pc">ONEXStation</a> · <a href="https://wici.ai/wici-one">WiCi One</a></li>
+      <li><a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming</a> (MIT CSAIL, 2026-11-02) · <a href="https://github.com/HomoHabilis/weight-space-programming">8 GB laptop replication kit</a> · <a href="https://github.com/shapor/weight-space-experiments">blind replication with controls</a></li>
+      <li><a href="https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/">Google sleep framework</a> · <a href="https://arxiv.org/abs/2605.26099">Do Language Models Need Sleep?</a></li>
+      <li>Full notes: <a href="https://github.com/Jonnyb111/homelab-ai">github.com/Jonnyb111/homelab-ai</a> (R13 prices, R17–R18 research, M08–M10 mapping)</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const OPTIONS=[
+ {id:"A",name:"ACEMAGIC M1A PRO+ 128 GB",price:"$2,999 + SSD",pick:true,box:"M1A PRO+ 128 GB",boxsub:"colibri · InferSSD · weight kernel",link:"LAN: API + nightly edits",cloudlink:"prompts · tool calls",
+  facts:[["Memory","128 GB shared CPU/GPU"],["Storage","none included; add 4 TB Gen4 NVMe (~$650)"],["Nightly edits","30B MoE held in RAM (E10)"],["Reviewer","InferSSD AMD path untested (E8)"]],
+  risk:"Risks: AMD GPU correctness on this chip (one colibri build gave silently wrong output); PCIe 4.0 SSD is slower on cache misses; confirm ship date and returns."},
+ {id:"A-alt",name:"ONEXStation 128 GB / 1 TB",price:"$3,199",box:"ONEXStation 128 GB",boxsub:"same software as A",link:"LAN: API + nightly edits",cloudlink:"prompts · tool calls",
+  facts:[["Memory","128 GB shared CPU/GPU"],["Storage","1 TB included"],["Cap","$199 over $3,000"],["Use if","A sells out or ships too late"]],
+  risk:"Same risks as A."},
+ {id:"B",name:"Used RTX 3090 in the desktop",price:"~$2,250–2,450",box:"Desktop + RTX 3090",boxsub:"24 GB VRAM · CUDA",link:"LAN: API",cloudlink:"prompts · tool calls",
+  facts:[["Memory","24 GB VRAM + desktop RAM (unknown)"],["Nightly edits","comfortable up to ~9B"],["Gradient","reliable CUDA for ≤ 20B models"],["Blocker","desktop is down; PSU ≥ 750–850 W"]],
+  risk:"Risks: used GPU condition; can't hold a 30B MoE unless the desktop has lots of RAM."},
+ {id:"C",name:"RTX 5060 Ti + 64 GB RAM in the desktop",price:"~$1,700–2,850",box:"Desktop + 5060 Ti",boxsub:"16 GB VRAM · 64 GB RAM",link:"LAN: API",cloudlink:"prompts · tool calls",
+  facts:[["Memory","16 GB VRAM + 64 GB RAM"],["Equals","the WiCi One base GPU, wired"],["Nightly edits","up to ~9B; 30B tight"],["Blocker","desktop is down; DDR5 prices high"]],
+  risk:"Risks: depends on unknown desktop specs; RAM prices are volatile."},
+ {id:"E",name:"WiCi One 5060 Ti",price:"$2,699",box:"WiCi One 5060 Ti",boxsub:"16 GB VRAM · 1 TB · ~8 GB RAM",link:"Wi-Fi 7: tokens (API) or CUDA calls (driver)",cloudlink:"prompts · tool calls",wifi:true,
+  facts:[["Unique","laptop apps and games see it as a local GPU"],["Nightly edits","small models only (RAM)"],["Reviewer","2.5–8 tok/s; 1 TB fits 1–2 giant models"],["Ships","preorder, ~8 weeks"]],
+  risk:"Risks: unpublished RAM, vendor-only benchmarks, coding-agent integration still in development."},
+ {id:"Spark",name:"DGX Spark 128 GB",price:"$6,950",box:"DGX Spark",boxsub:"128 GB unified · CUDA",link:"LAN: API + nightly edits",cloudlink:"prompts · tool calls",
+  facts:[["Memory","128 GB shared, CUDA"],["Training","turnkey (Unsloth, CUDA)"],["Reviewer","7.26 tok/s on a 763B model (vendor)"],["Cap","$3,950 over budget"]],
+  risk:"Best fit technically; ruled out by the budget."}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function diagram(o){
+  const lanCls=o.wifi?"edge":"edge lan", arCls=o.wifi?"arrow":"arrow lan";
+  return `<svg viewBox="0 0 560 170" role="img" aria-label="System layout for ${esc(o.name)}">
+  <rect class="node cloud" x="8" y="20" width="150" height="56" rx="6"/>
+  <text class="t" x="83" y="44" text-anchor="middle">Claude API</text>
+  <text class="s" x="83" y="62" text-anchor="middle">front end · weight editor</text>
+  <rect class="node" x="205" y="20" width="150" height="56" rx="6"/>
+  <text class="t" x="280" y="44" text-anchor="middle">Laptop</text>
+  <text class="s" x="280" y="62" text-anchor="middle">harness · Claude Code</text>
+  <rect class="node ${o.pick?"hot":""}" x="402" y="20" width="150" height="56" rx="6"/>
+  <text class="t" x="477" y="44" text-anchor="middle">${esc(o.box)}</text>
+  <text class="s" x="477" y="62" text-anchor="middle">${esc(o.boxsub)}</text>
+  <path class="edge" d="M158 48 H199"/><polygon class="arrow" points="205,48 197,44 197,52"/>
+  <path class="${lanCls}" d="M355 48 H396" ${o.wifi?'stroke-dasharray="5 4"':''}/><polygon class="${arCls}" points="402,48 394,44 394,52"/>
+  <text class="el" x="180" y="100" text-anchor="middle">internet</text>
+  <text class="el" x="180" y="114" text-anchor="middle">${esc(o.cloudlink)}</text>
+  <text class="el" x="378" y="100" text-anchor="middle">${o.wifi?"Wi-Fi 7":"wired LAN"}</text>
+  <text class="el" x="378" y="114" text-anchor="middle">${esc(o.link.replace(/^(LAN|Wi-Fi 7): /,""))}</text>
+  <text class="el" x="477" y="146" text-anchor="middle">weights stay on this box</text>
+</svg>`;
+}
+document.getElementById("cards").innerHTML=OPTIONS.map(o=>`
+ <article class="card${o.pick?" pick":""}">
+  <div class="cardhead"><h3>${esc(o.id)} · ${esc(o.name)}</h3><span class="price">${esc(o.price)}</span></div>
+  <div class="diagram">${diagram(o)}</div>
+  <dl class="facts">${o.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  <p class="risk">${esc(o.risk)}</p>
+ </article>`).join("");
+</script>

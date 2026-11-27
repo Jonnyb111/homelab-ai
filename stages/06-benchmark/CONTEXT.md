@@ -12,6 +12,8 @@
 | **E5** | **Local MoE training works?** bf16 LoRA steps on Qwen3-30B-A3B / Qwen3.6-35B-A3B: step time, peak memory, loss vs CPU reference (catches silent gfx1151 errors) | 128 GB box (within the return window) | keep or return (D-009) |
 | E6 | GGUF round-trip: LoRA → merge → GGUF → quantize → loads and answers in colibri and InferSSD | 128 GB box | M07 deploy step works |
 | **E8** | **InferSSD expert tiering on the 128 GB box:** ROCm tier vs Vulkan, DeepSeek-V4.1-Flash (smallest GGUF first) and Qwen3.8-Flash-Next. Record decode/prefill and `ssd.place.layer` cache results (hit rate, bytes, wait vs compute); check the M09 hit-rate estimate; **topic-switch test** (same model, 5 unrelated prompts in a row: tok/s and hit rate per prompt, cf. 15 → 3–4 tok/s in R16); SSD GB/s with and without aligned expert packs; same-prompt CPU comparison for correctness | 128 GB box (within the return window) | keep/return together with E5; critic viability |
+| **E9** | **Training-while-you-sleep on the laptop, now:** HomoHabilis kit, Claude Opus 5.5 via Claude Code. (a) Exp 8 check (base vs published edit, ~1 h, no API); (b) Exp 9 company-facts edit on Qwen3.5-0.8B/4B; run the shapor control (thinking off) | laptop (RTX 4070 8 GB) | whether WSP works for us before buying anything |
+| **E10** | **WSP edit on a 30B-A3B MoE:** weights in RAM, forward passes via llama.cpp/vLLM, edit search limited to experts from `.coli_usage`; gate on held-out + safety | 128 GB box | whether the nightly loop scales to MoE; replaces E5 as the key test |
 | E7 | `.coli_usage` expert counts vs ESFT gate-score relevance on the same task prompts | 128 GB box | whether telemetry is a valid expert selector (M07) |
 
 ## Record format (append to `output/results-log.md`)

@@ -2,6 +2,9 @@
 
 Sources: R07 (routing telemetry), R08 (no live adapters), R10 (methods), R11 (tooling and memory), R12 (policy note). Status: **proposed; untested**.
 
+> **Update 2026-11-27:** the owner's "training model weights" means **training while you sleep**, i.e. Weight-Space Programming (R17) plus sleep consolidation (R18).
+> The **primary path is now M10** (Claude edits the weights nightly, no gradients). This gradient loop is the fallback for adding genuinely new skills.
+
 ## The idea in one line
 Use colibri's routing telemetry to learn **which experts your own work actually uses**, then retrain **only those experts** (ESFT-style) on
 preference pairs from a self-review loop. Merge, re-export to GGUF, and redeploy only if a frozen eval gate passes.
