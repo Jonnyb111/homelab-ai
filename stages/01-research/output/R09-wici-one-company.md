@@ -28,6 +28,11 @@ Sources: [NetworkChuck summary](https://www.ai.joaoqueiros.com/blog/wici-one-net
 
 **No measured latency figures and no independent LLM benchmarks exist yet.**
 
+## NetworkChuck video (added 2026-11-27)
+- "**this WiFi GPU is wild.....**" (https://www.youtube.com/watch?v=cFdoXn6yvE4), ~Oct 30–31, 2026, **sponsored by WiCi**. Claim: run "750B parameter models… over WiFi".
+- YouTube is blocked from the research environment, so the transcript wasn't reviewed. The claim is explained mechanically in R15 (API path) and R14:
+  the giant model streams from the box's own SSD into its RAM/VRAM caches; only tokens cross the Wi-Fi.
+
 ## Related repos
 - `kotoba-lang/wici` (described in search results as a "remote/wireless GPU compute layer") **could not be cloned**: it asks for credentials, so it is private or removed. Unverified; ignore it.
 - [wici-ai/inferssd](https://github.com/wici-ai/inferssd): the open part (R04, R08).

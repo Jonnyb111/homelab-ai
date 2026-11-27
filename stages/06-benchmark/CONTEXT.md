@@ -11,6 +11,7 @@
 | E4 | Drafter speed: Qwen3.6-35B (laptop) vs Qwen3.8-Flash-Next (desktop w/ RAM) | both | whether a 128 GB box is needed for the drafter |
 | **E5** | **Local MoE training works?** bf16 LoRA steps on Qwen3-30B-A3B / Qwen3.6-35B-A3B: step time, peak memory, loss vs CPU reference (catches silent gfx1151 errors) | 128 GB box (within the return window) | keep or return (D-009) |
 | E6 | GGUF round-trip: LoRA → merge → GGUF → quantize → loads and answers in colibri and InferSSD | 128 GB box | M07 deploy step works |
+| **E8** | **InferSSD expert tiering on the 128 GB box:** ROCm tier vs Vulkan, DeepSeek-V4.1-Flash (smallest GGUF first) and Qwen3.8-Flash-Next. Record decode/prefill and `ssd.place.layer` cache results (hit rate, bytes, wait vs compute); check the M09 hit-rate estimate; same-prompt CPU comparison for correctness | 128 GB box (within the return window) | keep/return together with E5; critic viability |
 | E7 | `.coli_usage` expert counts vs ESFT gate-score relevance on the same task prompts | 128 GB box | whether telemetry is a valid expert selector (M07) |
 
 ## Record format (append to `output/results-log.md`)

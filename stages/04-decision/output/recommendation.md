@@ -15,12 +15,12 @@ Builds on: M06 (Jarvis), M07 (retraining loop), M08 (≤ $3k hardware), budget.m
 |---|---|---|
 | 1 | Sync `Jonnyb111/colibri` with upstream v2.2.0 | — |
 | 2 | Buy the 128 GB box **from a seller with a ≥30-day return window** | price ≤ $3,000 |
-| 3 | **E5 in week 1:** bf16 LoRA steps on Qwen3-30B-A3B or Qwen3.6-35B-A3B with AMD gfx1151 wheels; compare loss and logits against CPU | ✔ keep / ✘ return → option B (used RTX 3090 in the desktop) |
+| 3 | **E5 + E8 in week 1:** bf16 LoRA steps on a 30B-A3B MoE with AMD gfx1151 wheels (loss vs CPU), and InferSSD's ROCm expert tier vs Vulkan with cache-hit telemetry (M09) | ✔ keep / ✘ return → option B (used RTX 3090 in the desktop) |
 | 4 | E6: fine-tuned model → merged GGUF → loads in colibri and InferSSD | ✔ |
 | 5 | Build the M06 harness with 2–3 tools; log every local answer | — |
 | 6 | First M07 cycle on 3–5 recurring task types (questionnaire Q3) | eval gate passes |
 
 ## Not now
-- WiCi One hardware (R09): unverified, pricier than DIY, no refund terms found.
+- WiCi One hardware (D-011, M09): small expert cache (16 GB VRAM + unpublished RAM), gated SDK, coding-agent path still in development. Use its open engine (InferSSD) and borrow the Multitask-Scheduler idea instead.
 - DGX Spark: best training box but $6,950, over budget.
 - Retraining the 177B daily driver: doesn't fit in 128 GB for LoRA (M07).

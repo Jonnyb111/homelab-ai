@@ -40,3 +40,5 @@ homelab-ai/
   Added research R07–R13 and mapping M06–M08; the recommendation now points to a 128 GB Strix Halo ≤ $3k with a return window, gated by E5.
   Next: sync the colibri fork (984 commits behind), buy the box, run E5/E6. The desktop is down (specs deferred).
 - 2026-11-27: Pushed to GitHub: https://github.com/Jonnyb111/homelab-ai
+- 2026-11-27 (session 3): WiCi data-path analysis. R14 (InferSSD tiers), R15 (dev portal + arXiv paper), M09, E8, D-011.
+  Cloud environment "homelab-ai" allows developer.wici.ai, wici.ai, arxiv.org.

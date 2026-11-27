@@ -7,11 +7,13 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R01  colibri overview ..................... models, measured speeds, multi-disk, cluster
 │   ├── R07  colibri deep dive .................... fork 984 commits behind v2.2.0; Anthropic API; .coli_usage expert counts; no training; gfx1151 HIP warning
 │   ├── R04  WiCi / InferSSD overview ............. vendor benchmark vs colibri
-│   └── R08  InferSSD deep dive ................... 0.1.5; one slot; prefix caches for agents; LoRA refused on SSD experts; rig specs
+│   ├── R08  InferSSD deep dive ................... 0.1.5; one slot; prefix caches for agents; LoRA refused on SSD experts; rig specs
+│   └── R14  InferSSD memory hierarchy ............ SSD → RAM cache → VRAM tier; CPU computes misses; prefetch/lookahead; unified memory = one pool
 │
 ├── WiCi hardware
 │   ├── R04  WiCi One summary
-│   └── R09  WiCi One deep dive ................... Wi-Fi 7 4×4 320 MHz ~11.5 Gbps; driver/API modes; $1,999–3,499 / $9,999; sponsored ~8 tok/s
+│   ├── R09  WiCi One deep dive ................... Wi-Fi 7 4×4 320 MHz ~11.5 Gbps; driver/API modes; $1,999–3,499 / $9,999; sponsored ~8 tok/s; NetworkChuck video
+│   └── R15  WiCi dev docs + arXiv paper .......... API path: weights stay on box (SSD Llama + Multitask Scheduler); driver path: CUDA remoting, 33–72% native
 │
 ├── Hardware & prices
 │   ├── R02  128 GB boxes ......................... Strix Halo family, Halo Dev, GTR9 Pro, DGX Spark, Mac
@@ -43,11 +45,13 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R11](R11-local-moe-training-tooling.md) | 2026-11-27 | second-hand (unsloth.ai blocked) | M07, M08 |
 | [R12](R12-claude-front-local-back.md) | 2026-11-27 | direct (API reference) | M06, budget |
 | [R13](R13-financing-and-sub-3k-hardware.md) | 2026-11-27 | second-hand | M08, budget |
+| [R14](R14-inferssd-memory-hierarchy.md) | 2026-11-27 | direct (repo) | M09 |
+| [R15](R15-wici-dev-docs-and-paper.md) | 2026-11-27 | direct (dev portal + arXiv) | M09 |
 
 **Research gaps (next R-notes):**
 - Any published result of MoE LoRA training succeeding on gfx1151 (none found). E5 fills this with our own data.
 - Current Unsloth MoE QLoRA status (verify on unsloth.ai, which was blocked here).
 - ONEXStation stock and return policy; vendor-store financing (Affirm/Klarna/PayPal) at OneXPlayer, ACEMAGIC, Bosgame.
-- WiCi One refund/deposit terms; independent (unsponsored) benchmarks after it ships.
+- WiCi One refund/deposit terms, **system-RAM spec**, independent (unsponsored) benchmarks after it ships; NetworkChuck transcript (YouTube blocked).
 - Anthropic terms on using Claude outputs as training labels (R12 policy note).
 - Desktop specs (when it's back up).
