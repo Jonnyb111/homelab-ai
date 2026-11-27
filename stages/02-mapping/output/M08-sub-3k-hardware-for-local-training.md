@@ -39,6 +39,20 @@ and then as a second device. A DIY 5060 Ti in the desktop (~$800) gives the same
 - **Cost:** $5,398 (2 × $2,699): **$2,398 over the cap**, $1,398 more than the AMD Halo list price and $1,552 short of a DGX Spark.
 - **Verdict:** two WiCis give two GPUs for two jobs, not one bigger GPU. They don't fix the core gaps (memory for overnight edits, training). Not recommended.
 
+## Combo: AMD Halo + one WiCi One 5060 Ti (owner question, 2026-11-27)
+**Does the WiCi extend the Halo's 128 GB? No.** Memory doesn't merge across boxes; the two can only split the work.
+1. **No shared memory over a network.** The Halo's 128 GB is one pool on one bus (~215–256 GB/s). The WiCi's 16 GB sits behind Wi-Fi 7 (~1.5 ms round trip, ≤ ~1.4 GB/s)
+   or 2.5GbE (~0.3 GB/s), 150–1,000× slower, so nothing treats it as more unified memory.
+2. **WiCi's SSD offload is internal:** InferSSD streams the WiCi's own SSD into the WiCi's own GPU (R14). A 4 TB NVMe *in the Halo* (~$650) is faster and cheaper.
+3. **Driver mode (Remote CUDA, Preview):** the Halo could see the WiCi as a remote GPU and llama.cpp could put a few layers there. +16 GB (~12%), but every token pays network
+   round trips (33–72% of native speed for LLMs in WiCi's own paper, R15). Likely **slower** than staying on the Halo.
+4. **Overnight weight editing (M10) needs the weights in one machine's RAM** (the Halo's), so the WiCi adds nothing there.
+5. **What works: split the jobs.** Halo = brain (daily driver, giant reviewer, nightly edits, training fallback). WiCi = helper (voice, image/video, small fast models,
+   **wireless GPU for laptop games/apps**). That frees Halo memory for the big model. Optional: the WiCi as a colibri cluster expert worker, if WiCi allows our software (untested).
+6. **Cost:** $3,999.99 + $2,699 = **$6,699**, about $3,700 over the cap and **$251 short of a DGX Spark**. If the goal is *more memory*, **2× 128 GB Strix Halo**
+   (e.g. 2 × ACEMAGIC $2,999 = $5,998 + SSDs) pooled with colibri cluster or llama.cpp RPC over a wired link gives **256 GB** on one software stack.
+7. **Verdict:** buy the Halo (or ACEMAGIC) alone + a 4 TB NVMe. Add the WiCi later only if the wireless GPU becomes a goal (D-015).
+
 ## Option F: AMD Ryzen AI Halo Dev Platform (owner shortlist, 2026-11-27)
 Same chip and memory as A (Ryzen AI Max+ 395, 128 GB), plus a 2 TB SSD and **AMD's own Linux image with its AI software stack preinstalled**.
 That's the strongest answer available to the main A-risk (ROCm correctness on gfx1151), because AMD ships and supports the stack. Cost: **$3,999.99 list**

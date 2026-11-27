@@ -113,6 +113,13 @@ svg .arrow.lan{fill:var(--accent)}
     <div class="cards" id="cards"></div>
   </section>
 
+  <section class="verdict" aria-labelledby="combo" style="border-left-color:var(--warn)">
+    <span class="eyebrow">Combos</span>
+    <h2 id="combo" style="font-size:18px">Can a WiCi add to the Halo's memory?</h2>
+    <p><strong style="font-size:15px">No.</strong> Memory doesn't merge across boxes. The Halo's 128 GB is one pool on one memory bus; the WiCi's 16 GB sits behind Wi-Fi (~1.5 ms round trip), 150–1,000× slower. The WiCi's SSD offload only feeds the WiCi's own GPU. Together they can split jobs: Halo = brain (daily model, reviewer, nightly edits), WiCi = helper (voice, images, small models, wireless GPU for the laptop).</p>
+    <p class="mono">Halo $3,999.99 + WiCi $2,699 = $6,699 · DGX Spark $6,950 · 2× ACEMAGIC 128 GB = $5,998 + SSDs (256 GB pooled over a wired link)</p>
+  </section>
+
   <section class="loop" aria-labelledby="loop">
     <h2 id="loop">Training while you sleep: the nightly loop</h2>
     <p>Based on MIT's Weight-Space Programming (Claude edits weights directly, no gradients) and Google's sleep framework (add small new experts instead of overwriting old ones).</p>

@@ -35,6 +35,8 @@ would be far too slow to stream experts (a local NVMe gives 7–14 GB/s), which 
 | RTX 3060 desktop (down) | 12 GB? | unknown | new NVMe | small | Test node later |
 | Laptop (4070 8 GB, 32 GB) | 8 GB | ~20 GB usable | ~200 GB free | ~28 GB | Small models only |
 
+**Fast memory doesn't pool across boxes over a network.** A second device adds capacity only by taking whole jobs, or by serving some experts as a colibri cluster worker; it doesn't enlarge one machine's unified memory (M08 combo).
+
 **Takeaway:** for giant-MoE streaming the decisive spec is **total fast memory for the expert cache**. A 128 GB unified box has 3–6× more than a
 WiCi One base, and it's the same class of machine as the DGX Spark that produced the vendor's best result. This **strengthens the Strix Halo pick**,
 *provided* InferSSD's ROCm tier works on gfx1151 (E8, alongside the E5 training test, inside the return window).
