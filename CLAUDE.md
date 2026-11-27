@@ -44,3 +44,4 @@ homelab-ai/
   Cloud environment "homelab-ai" allows developer.wici.ai, wici.ai, arxiv.org.
   R16: NetworkChuck transcript checked claim by claim; M09 adds Strix Halo counterweights (PCIe 4.0 SSD, iGPU) and E8 adds a topic-switch test.
   WiCi One 5060 Ti BF price checked on wici.ai: $2,699 ($3,499 − $800), 1 TB, Core 3 100U, RAM unpublished. M08 option E; D-011 still deferred.
+  CORRECTION: the ONEXStation $2,999 was an April launch price; 128 GB boxes are ~$3,199–3,299 now (over the cap), so D-012 is open.
