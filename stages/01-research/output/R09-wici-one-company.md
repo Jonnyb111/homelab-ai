@@ -29,7 +29,7 @@ Sources: [NetworkChuck summary](https://www.ai.joaoqueiros.com/blog/wici-one-net
 **No measured latency figures and no independent LLM benchmarks exist yet.**
 
 ## NetworkChuck video (added 2026-11-27)
-- "**this WiFi GPU is wild.....**" (https://www.youtube.com/watch?v=cFdoXn6yvE4), ~Oct 30–31, 2026, **sponsored by WiCi**. Claim: run "750B parameter models… over WiFi".
+- "**local AI's biggest problem... they solved it?**" (https://www.youtube.com/watch?v=cFdoXn6yvE4; a companion Short is titled "this WiFi GPU is wild....."), ~Oct 30–31, 2026, **sponsored by WiCi**. Claim: run "750B parameter models… over WiFi".
 - Transcript reviewed 2026-11-27 (owner-supplied captions): see **R16** for a claim-by-claim check. The claim is explained mechanically in R15 (API path) and R14:
   the giant model streams from the box's own SSD into its RAM/VRAM caches; only tokens cross the Wi-Fi.
 
