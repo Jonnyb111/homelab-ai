@@ -39,3 +39,4 @@ homelab-ai/
 - 2026-11-27 (session 2): Owner answered Q1–Q10 (local-only MoE retraining, ≤$3k financed, Claude front end, Jarvis).
   Added research R07–R13 and mapping M06–M08; the recommendation now points to a 128 GB Strix Halo ≤ $3k with a return window, gated by E5.
   Next: sync the colibri fork (984 commits behind), buy the box, run E5/E6. The desktop is down (specs deferred).
+- 2026-11-27: Pushed to GitHub: https://github.com/Jonnyb111/homelab-ai
