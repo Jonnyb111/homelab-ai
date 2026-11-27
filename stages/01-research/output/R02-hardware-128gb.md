@@ -1,4 +1,5 @@
-# Hardware options (prices as of 2026-11-26)
+# R02: 128 GB hardware options
+Researched: 2026-11-26 · Status: current (prices stale after ~2026-12-26) · Provenance: second-hand (reviews, trackers, retailer listings)
 
 All "Strix Halo" boxes use the **same AMD Ryzen AI Max+ 395 + 128 GB LPDDR5X-8000
 unified memory** (~256 GB/s theoretical, ~215 GB/s measured). Most of their price difference
@@ -44,7 +45,7 @@ Links:
 | Minisforum MS-S1 Max 128 GB | $3,959 (Newegg sale) | | [Newegg](https://www.newegg.com/AMD-Ryzen-AI-Max/EventSaleStore/ID-2718) |
 
 64 GB versions (GMKtec EVO-X2 ~$2,200–2,400, [Minisforum MS-S1 Max 64GB](https://store.minisforum.com/products/minisforum-ms-s1-max-64gb))
-are **not recommended**; see README.
+are **not recommended** for this project (see M05: drafter + cache need 128 GB).
 
 ## Other paths considered
 

@@ -1,10 +1,12 @@
-# Model plan (draft: to refine when we scope "run a small company")
+# M05: Model plan (draft)
+
+Sources: R01, R03, R04, R05.
 
 ## Two-tier design
 
 | Tier | Job | Speed needed | Candidates (fit in 128 GB) | Expected on Strix Halo |
 |---|---|---|---|---|
-| **Daily driver** | Agent loop: email, tickets, tool calls, drafting, 24/7 | 20+ tok/s | **Qwen3.8-Flash-Next** 4-bit (94–111 GB; vision + tools; colibri supports it) | **47–54 tok/s** ([video](video-notes.md)) |
+| **Daily driver** | Agent loop: email, tickets, tool calls, drafting, 24/7 | 20+ tok/s | **Qwen3.8-Flash-Next** 4-bit (94–111 GB; vision + tools; colibri supports it) | **47–54 tok/s** ([R03](../../01-research/output/R03-video-kai-128gb.md)) |
 | | | | **gpt-oss-120B** (~65 GB MXFP4) | ~31–55 tok/s |
 | | | | **Qwen3.5-122B-A10B** (Q4) | ~18–28 tok/s |
 | | | | **Qwen3.6-35B-A3B** / Qwen3-Coder-30B-A3B (colibri runs these too) | ~70 tok/s |
@@ -22,7 +24,7 @@ Memory budget check (128 GB): daily driver ~65–75 GB + KV cache ~10–20 GB + 
 ~25 GB for colibri's expert cache when both run at once. That works, but it's tight. Expect to schedule
 colibri jobs when the agent is idle, or add a second box later.
 
-## "Model correction" options (pick one in open-questions.md)
+## "Model correction" options (pick one: setup/questionnaire.md Q1)
 
 1. **Fine-tuning (LoRA/QLoRA)** on your company's data/style: on Strix Halo, use small models (≤30B) locally,
    and rent an H100 for bigger ones. On DGX Spark, it's turnkey.

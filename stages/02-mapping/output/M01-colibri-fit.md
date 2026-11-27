@@ -1,4 +1,6 @@
-# Will it run colibri?
+# M01: colibri fit and storage plan
+
+Sources: R01, R02.
 
 Short answer: **yes, all three run it**, and colibri's own benchmark tables already
 include a Ryzen AI Max+ 395 128 GB box and a DGX Spark (GB10).
@@ -28,7 +30,7 @@ include a Ryzen AI Max+ 395 128 GB box and a DGX Spark (GB10).
 
 **Takeaway:** colibri's giant models run at 1–3 tok/s on any of these boxes. That works for
 "think hard about this overnight" jobs, but not for an interactive agent. Plan for a fast resident model plus
-colibri as the deep thinker (see [model-plan.md](model-plan.md)).
+colibri as the deep thinker (see [M05](M05-model-plan.md)).
 
 ## Storage plan for colibri
 

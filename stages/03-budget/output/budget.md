@@ -6,10 +6,13 @@
 | Run colibri's small models on your current PC (`./start-here.sh`, 8 GB+ RAM) | $0 | [colibri](https://github.com/Jonnyb111/colibri) |
 | Rent an H100 for 5–10 h to test gpt-oss-120B / Qwen3.5-122B with your agent prompts | ~$10–30 | [RunPod](https://www.runpod.io/gpu-cloud/pricing) · [Vast.ai](https://vast.ai/article/how-much-does-it-cost-to-rent-a-gpu-in-the-cloud-live-pricing-guide) |
 
-## Tier 0.5: upgrade a PC you already own (~$930)
-| Item | Cost | Link |
+## Tier 0.5: turn the owned RTX 3060 desktop into a node (M02, R06; updated 2026-11-27)
+| Item | Cost | Gets you |
 |---|---|---|
-| +64 GB DDR5 for an existing PC with a ≥12 GB GPU; Qwen3.8-Flash-Next 3-bit via expert offloading, ~50–62 tok/s | ~$930 | [video notes](video-notes.md) · [Strata](https://github.com/Niko1221/Strata) |
+| 4 TB Gen4 NVMe (SN850X class) | ~$650 | Phase 0: giant-model critic test, InferSSD + colibri on the LAN |
+| + 64 GB RAM | DDR4 ~$225–500 · DDR5 ~$1,050–1,400 | Qwen3.8-Flash-Next 3-bit at ~50–62 tok/s (R03) |
+| + RTX 5060 Ti 16 GB | ~$770–800 | ≈ WiCi One base ($1,999) |
+| + RTX 5090 32 GB (+ PSU) | ~$5,600–6,900 | ≈ DGX Spark on the giant-model critic (vendor numbers) |
 
 ## Tier 1: cheapest real entry (recommended) ≈ $3,300–3,600
 | Item | Cost | Link |
