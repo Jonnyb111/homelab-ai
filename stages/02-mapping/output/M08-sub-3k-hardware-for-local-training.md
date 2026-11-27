@@ -28,6 +28,17 @@ Sources: R02, R06, R09, R11, R13, M02, M07. Status: comparison; scores are judgm
 **$300 more** (plus an SSD) buys ~5× the memory for models and local training. Option E is only worth it if "wireless GPU for laptop apps/games" becomes a goal,
 and then as a second device. A DIY 5060 Ti in the desktop (~$800) gives the same GPU for API use.
 
+## Option E×2: two WiCi Ones "daisy-chained" (owner question, 2026-11-27)
+- **WiCi doesn't pool boxes.** Its docs have no multi-box or cluster mode. The app "scans the local network automatically and selects the first reachable Box".
+  The product is one GPU shared by many devices, not many GPUs acting as one (R15).
+- **What works out of the box:** two independent boxes, each its own API endpoint or virtual GPU. Run different jobs on each (e.g. chat/voice on one,
+  giant-model reviewer or image generation on the other), or give each household device its own.
+- **Pooling with our own software (only if WiCi allows custom software on the box, which is unknown):** colibri cluster mode (each box streams its
+  share of experts from its own SSD) or llama.cpp RPC (layers split across boxes). Wire the two boxes together; don't link them over Wi-Fi.
+- **Totals:** ~32 GB VRAM + ~16 GB RAM (inferred) + 2 TB, **split across two machines**. Still no single machine can hold a 30B MoE (~60 GB) for overnight weight editing (M10), and gradient training is still out.
+- **Cost:** $5,398 (2 × $2,699): **$2,398 over the cap**, $1,398 more than the AMD Halo list price and $1,552 short of a DGX Spark.
+- **Verdict:** two WiCis give two GPUs for two jobs, not one bigger GPU. They don't fix the core gaps (memory for overnight edits, training). Not recommended.
+
 ## Option F: AMD Ryzen AI Halo Dev Platform (owner shortlist, 2026-11-27)
 Same chip and memory as A (Ryzen AI Max+ 395, 128 GB), plus a 2 TB SSD and **AMD's own Linux image with its AI software stack preinstalled**.
 That's the strongest answer available to the main A-risk (ROCm correctness on gfx1151), because AMD ships and supports the stack. Cost: **$3,999.99 list**

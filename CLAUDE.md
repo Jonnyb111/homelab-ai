@@ -48,3 +48,4 @@ homelab-ai/
   Live store prices (Shopify JSON): ACEMAGIC M1A PRO+ 128 GB, no SSD = $2,999, in stock, now the pick (D-012). The homelab-ai environment now has UNRESTRICTED network access (owner request).
   "Training" = training while you sleep: R17 (Weight-Space Programming), R18 (sleep consolidation), M10 nightly loop (primary, D-013), E9 (laptop, now), E10 (30B MoE).
   Owner shortlist: WiCi One vs AMD Ryzen AI Halo Dev Platform (Amazon B0H5RNZ43D, $3,999.99 list). M08 option F; D-014 proposes Halo.
+  Owner asked about 2× WiCi One: no multi-box pooling in WiCi; $5,398; not recommended (M08 E×2).
