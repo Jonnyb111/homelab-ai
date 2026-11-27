@@ -6,7 +6,8 @@
 ## Main purchase options (≤ $3,000)
 | Option | Total | 12 mo @ 0% | 24 mo @ 15% | Sources |
 |---|---:|---:|---:|---|
-| **A. 128 GB Strix Halo** (ONEXStation via reseller / ACEMAGIC F9A) (recommended, M08); **over the cap** | **~$3,199–3,299** | ~$267 | ~$155 | R13 (corrected 2026-11-27) |
+| **A. ACEMAGIC M1A PRO+ 128 GB, no SSD** (recommended, M08) | **$2,999** | $250 | $145 | R13 (live store, 2026-11-27) |
+| A-alt. ONEXStation 128 GB / 1 TB (if A sells out; over the cap) | $3,199 | $267 | $155 | R13 |
 | E. WiCi One 5060 Ti (BF code); misses local training | $2,699 | $225 | $131 | R09 |
 | B. Used RTX 3090 24 GB + 4 TB Gen4 NVMe (+ PSU if needed) in the desktop | ~$2,250–2,450 | ~$195 | ~$113 | R06, R13 |
 | C. RTX 5060 Ti 16 GB + 64 GB RAM + 4 TB NVMe in the desktop | ~$1,700–2,850 | ~$140–240 | ~$85–140 | R06 |

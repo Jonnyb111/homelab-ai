@@ -20,7 +20,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R02  128 GB boxes ......................... Strix Halo family, Halo Dev, GTR9 Pro, DGX Spark, Mac
 │   ├── R03  Kai video ............................ Qwen3.8-Flash-Next on 7 setups; Linux > Windows
 │   ├── R06  component prices ..................... 5090, 5060 Ti, 3090, DDR4/5, NVMe
-│   └── R13  financing + ≤ $3k hardware ........... ONEXStation $2,999; Affirm/store cards; laptop 32 GB max, free M.2
+│   └── R13  financing + ≤ $3k hardware ........... LIVE: ACEMAGIC M1A PRO+ 128 GB no-SSD $2,999; ONEXStation $3,199; Bosgame $3,099 (US OOS); Affirm/store cards; laptop 32 GB max
 │
 ├── Models & training
 │   ├── R05  MoE models for 128 GB
@@ -45,7 +45,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R10](R10-moe-self-review-training-methods.md) | 2026-11-27 | direct (arXiv) + summaries | M07 |
 | [R11](R11-local-moe-training-tooling.md) | 2026-11-27 | second-hand (unsloth.ai blocked) | M07, M08 |
 | [R12](R12-claude-front-local-back.md) | 2026-11-27 | direct (API reference) | M06, budget |
-| [R13](R13-financing-and-sub-3k-hardware.md) | 2026-11-27 | second-hand | M08, budget |
+| [R13](R13-financing-and-sub-3k-hardware.md) | 2026-11-27 | direct (live store JSON) + second-hand | M08, budget |
 | [R14](R14-inferssd-memory-hierarchy.md) | 2026-11-27 | direct (repo) | M09 |
 | [R15](R15-wici-dev-docs-and-paper.md) | 2026-11-27 | direct (dev portal + arXiv) | M09 |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |

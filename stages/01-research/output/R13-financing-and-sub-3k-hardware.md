@@ -3,12 +3,27 @@ Researched: 2026-11-27 · Status: current (prices stale after ~2026-12-27) · Pr
 
 ## 128 GB Strix Halo at or under $3,000
 
-> **Correction 2026-11-27:** no 128 GB Strix Halo box was found **under $3,000** today. The cheapest current listings are **~$3,199–3,299**
-> (ONEXStation via reseller; ACEMAGIC F9A BF deal, which sells out intermittently).
+> **Live store check 2026-11-27** (direct: each vendor's Shopify product JSON, i.e. the store's own current price and stock flag).
+> Earlier search-based figures (e.g. "ONEXStation $2,999") were stale launch prices.
+
+| Box (Ryzen AI Max+ 395) | Config | Price | Was | In stock (US) | Store |
+|---|---|---:|---:|---|---|
+| **ACEMAGIC M1A PRO+** | **128 GB, no SSD (add your own)** | **$2,999** | $3,299 | ✔ | [acemagic.com/products/m1a-395](https://acemagic.com/products/m1a-395) |
+| ACEMAGIC M1A PRO+ | 128 GB + 2 TB | $3,299 | $3,699 | ✔ | same |
+| ACEMAGIC F9A | 128 GB + 2 TB | $3,299 | $3,899 | ✔ | [acemagic.com](https://acemagic.com/products/acemagic-f9a-395-minipc) |
+| Bosgame M5 | 128 GB + 2 TB | $3,099 | — | **✘ US** (✔ EU/UK/AU) | [bosgame.com](https://www.bosgame.com/products/bosgame-m5-ai-mini-desktop-ryzen-ai-max-395-96gb-128gb-2tb) |
+| Bosgame M5 | 96 GB + 2 TB | $2,399 | — | ✘ everywhere | same |
+| ONEXStation | 128 GB + 1 TB | $3,199 | $3,599 | ✔ | [onexplayerstore.com](https://onexplayerstore.com/products/onexstation-mini-ai-workstation-ryzen%e2%84%a2-ai-max-395-up-to-128gb-ram-ai-mini-pc) |
+| ONEXStation | 128 GB + 2 TB | $3,499 | $3,599 | ✔ | same |
+| GMKtec EVO-X2 | 128 GB + 1 TB / 2 TB | $3,499.99 / $3,649.99 | $3,999.99 | ✔ | [gmktec.com](https://www.gmktec.com/products/amd-ryzen%e2%84%a2-ai-max-395-evo-x2-ai-mini-pc) |
+| GMKtec EVO-X2 | 64 GB + 1 TB | $2,199.99 | $2,599.99 | ✔ | same (too small, M07) |
+| Used (eBay, undated listings) | 128 GB | ~$2,899 used; AMD Halo Dev auction ~$2,225 with bids | | | [eBay search](https://www.ebay.com/shop/amd-ai-max-395-128gb?_nkw=amd+ai+max+395+128gb) |
+
+Ship date for the M1A PRO+ isn't in the store data (an earlier listing said preorders ship Dec 10, 2026). Confirm at checkout.
 
 | Box | Price | Notes | Source |
 |---|---|---|---|
-| **ONEXStation** (OneXPlayer) | ~~$2,999~~ = **April 2026 launch price, not current.** Now: official store **$3,499** (bundle), reseller **$3,199**, eBay **$3,399** ([store](https://onexplayerstore.com/products/onexstation-mini-ai-workstation-ryzen%e2%84%a2-ai-max-395-up-to-128gb-ram-ai-mini-pc) · [minixpc](https://minixpc.com/products/onexplayer-onexstation-ai-max-395-mini-pc) · [eBay](https://www.ebay.com/itm/377104874532), checked 2026-11-27) | 128 GB / **1 TB**; up to 96 GB as VRAM on Windows; 55/85/120 W modes | [vasudev-gm (TechPowerUp repost)](https://vasudev-gm.github.io/2026/04/11/onexstation-launches-as-usd-2-999-ryzen-ai-max-395-mini-pc-for-gaming-ai-and-remote-server-workloads) · [Liliputing](https://liliputing.com/onexstation-is-a-ryzen-ai-max-395-mini-pc-with-128gb-ram-and-rbg-lighting/) |
+| ONEXStation (OneXPlayer), search-era row | ~~$2,999~~ = **April 2026 launch price, not current** (see the live table above). Now: official store **$3,499** (bundle), reseller **$3,199**, eBay **$3,399** ([store](https://onexplayerstore.com/products/onexstation-mini-ai-workstation-ryzen%e2%84%a2-ai-max-395-up-to-128gb-ram-ai-mini-pc) · [minixpc](https://minixpc.com/products/onexplayer-onexstation-ai-max-395-mini-pc) · [eBay](https://www.ebay.com/itm/377104874532), checked 2026-11-27) | 128 GB / **1 TB**; up to 96 GB as VRAM on Windows; 55/85/120 W modes | [vasudev-gm (TechPowerUp repost)](https://vasudev-gm.github.io/2026/04/11/onexstation-launches-as-usd-2-999-ryzen-ai-max-395-mini-pc-for-gaming-ai-and-remote-server-workloads) · [Liliputing](https://liliputing.com/onexstation-is-a-ryzen-ai-max-395-mini-pc-with-128gb-ram-and-rbg-lighting/) |
 | WiCi One 5060 Ti (for comparison; not 128 GB) | **$2,699** ($3,499 − $800 code WICIWELCOME; preorder, ships in 8 weeks) | 16 GB VRAM, Core 3 100U, 1 TB, RAM unpublished | R09 (wici.ai, 2026-11-27) |
 | Bosgame M5 128 GB/2 TB | $2,399 in **March 2026 (stale)**; ~$3,300+ now | | [Liliputing](https://liliputing.com/more-ryzen-ai-max-395-mini-pcs-with-128gb-are-now-available-if-you-can-afford-one/) |
 | ACEMAGIC F9A / MOGINSOK MG01 | $3,299 (BF) | $299 over the cap | R02 |
