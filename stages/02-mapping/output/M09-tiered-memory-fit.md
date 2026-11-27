@@ -1,6 +1,6 @@
 # M09: What WiCi's tiered memory means for our hardware choice
 
-Sources: R08, R09, R14, R15, R11, R13. Status: analysis. Numbers marked *estimate* are ours, not measured.
+Sources: R08, R09, R14, R15, R16, R11, R13. Status: analysis. Numbers marked *estimate* are ours, not measured.
 
 ## 1. "750B over Wi-Fi" means the weights never cross the Wi-Fi
 WiCi has two separate data paths (R15):
@@ -16,10 +16,12 @@ So in the NetworkChuck demo of a ~750B DeepSeek model, Wi-Fi is not the bottlene
 would be far too slow to stream experts (a local NVMe gives 7–14 GB/s), which is exactly why the 4 TB SSD is inside the box.
 
 ## 2. Speed is set by how many expert bytes are already in VRAM/RAM (estimate)
-- DeepSeek-V4.1-Flash: 763B total, 8–16B active, ~508 GB at Q8 (≈0.67 bytes/param). Routed experts read per token ≈ **4–9 GB** (*estimate*, after excluding the dense part that stays on the GPU).
+- DeepSeek-V4.1-Flash: 763B total, 8–16B active, ~508 GB at Q8 (≈0.67 bytes/param). Weights needed per token ≈ **4–9 GB** of routed experts (*our estimate*) up to **~15 GB** of all active weights (NetworkChuck's figure, R16).
 - At the vendor's 7.27 tok/s (RTX 5090 rig), that's **~30–65 GB/s** of expert bytes, while a Gen5 SSD delivers ~10–14 GB/s.
   So **roughly 65–80%+ of expert bytes must already be in VRAM or RAM** (*estimate*). Prefetch also overlaps the misses (R14).
 - The vendor's 5060 Ti rig had **16 GB VRAM + only 8 GB RAM**: small caches and a lower hit rate, consistent with **2.55 tok/s**.
+- **Video evidence (R16, sponsored):** WiCi says only **~1 GB/token** is read from the SSD, i.e. **~93%** served from VRAM/RAM. Live speed ranged from
+  **~15 down to 3–4 tok/s** when the topic changed and the hot-expert cache had to re-warm; the overall verdict was ~8 tok/s.
 - WiCi agrees in its own docs: "cache hit rate, and restore latency determine whether a specific model is interactive."
 
 ## 3. Cache size per option (the number that matters)
@@ -37,11 +39,20 @@ would be far too slow to stream experts (a local NVMe gives 7–14 GB/s), which 
 WiCi One base, and it's the same class of machine as the DGX Spark that produced the vendor's best result. This **strengthens the Strix Halo pick**,
 *provided* InferSSD's ROCm tier works on gfx1151 (E8, alongside the E5 training test, inside the return window).
 
+## 3b. Two counterweights for Strix Halo (from R16)
+| Factor | WiCi One 5090 box | 128 GB Strix Halo | Effect |
+|---|---|---|---|
+| Expert cache (VRAM+RAM) | 32 GB VRAM + unpublished RAM | ~100+ GB unified | Strix Halo has fewer misses and recovers better when topics switch |
+| SSD read rate on misses | Gen5, ~11.5 GB/s with aligned packs | **PCIe 4.0 ×4, ≤ ~7 GB/s per drive** | Each miss costs more on Strix Halo |
+| Compute on cache hits | RTX 5090 (1.8 TB/s VRAM) | iGPU on ~215–256 GB/s unified memory | The 5090 is much faster per hit |
+Net result: **unknown until measured.** E8 must log hit rate, SSD GB/s and tok/s, including a topic-switch test. Mitigation on Strix Halo:
+a second NVMe (colibri mirrors / multiple InferSSD expert sources) and InferSSD's aligned expert packs.
+
 ## 4. What to borrow from WiCi
 | WiCi feature | Use it? | How |
 |---|---|---|
 | InferSSD / SSD Llama tiering | **Yes** | Free, Apache-2.0 (R08, R14) |
-| Multitask Scheduler (park/restore whole models between VRAM, RAM and SSD while endpoints stay up) | **Yes, as a design idea** | Jarvis runs several models (specialist, critic, gate, embeddings, voice). Build a small model-swap/residency manager in front of colibri and InferSSD (M06 "jobs" tool). On unified memory a "park" is cheap because it's the same RAM |
+| Multitask Scheduler (park/restore whole models between VRAM, RAM and SSD while endpoints stay up; demo: app switch 17–18 s → 4–8.6 s, R16) | **Yes, as a design idea** | Jarvis runs several models (specialist, critic, gate, embeddings, voice). Build a small model-swap/residency manager in front of colibri and InferSSD (M06 "jobs" tool). On unified memory a "park" is cheap because it's the same RAM |
 | Driver path (CUDA remoting over Wi-Fi) | No | Our box is wired and runs its own models. It only matters if a laptop app must see the GPU as local |
 | Anthropic-compatible gateway | Already covered | colibri serves `/v1/messages` (R07) |
 | Coding-agent integration | Not yet | WiCi says the guide is "in development" |

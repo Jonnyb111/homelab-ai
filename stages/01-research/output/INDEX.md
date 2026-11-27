@@ -13,6 +13,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 ├── WiCi hardware
 │   ├── R04  WiCi One summary
 │   ├── R09  WiCi One deep dive ................... Wi-Fi 7 4×4 320 MHz ~11.5 Gbps; driver/API modes; $1,999–3,499 / $9,999; sponsored ~8 tok/s; NetworkChuck video
+│   ├── R16  NetworkChuck video, claim by claim ... 4 SSD tricks match InferSSD; ~1 GB/token from SSD; 15→3–4 tok/s on topic switch; park 17 s→4 s
 │   └── R15  WiCi dev docs + arXiv paper .......... API path: weights stay on box (SSD Llama + Multitask Scheduler); driver path: CUDA remoting, 33–72% native
 │
 ├── Hardware & prices
@@ -47,11 +48,12 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R13](R13-financing-and-sub-3k-hardware.md) | 2026-11-27 | second-hand | M08, budget |
 | [R14](R14-inferssd-memory-hierarchy.md) | 2026-11-27 | direct (repo) | M09 |
 | [R15](R15-wici-dev-docs-and-paper.md) | 2026-11-27 | direct (dev portal + arXiv) | M09 |
+| [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**
 - Any published result of MoE LoRA training succeeding on gfx1151 (none found). E5 fills this with our own data.
 - Current Unsloth MoE QLoRA status (verify on unsloth.ai, which was blocked here).
 - ONEXStation stock and return policy; vendor-store financing (Affirm/Klarna/PayPal) at OneXPlayer, ACEMAGIC, Bosgame.
-- WiCi One refund/deposit terms, **system-RAM spec**, independent (unsponsored) benchmarks after it ships; NetworkChuck transcript (YouTube blocked).
+- WiCi One refund/deposit terms, **system-RAM spec**, independent (unsponsored) benchmarks after it ships.
 - Anthropic terms on using Claude outputs as training labels (R12 policy note).
 - Desktop specs (when it's back up).
