@@ -14,4 +14,6 @@
 7. **OS preference**: Ubuntu server headless (recommended), or desktop Linux/Windows?
 8. **What PC do you have today?** (GPU model + VRAM, RAM, motherboard DDR4/DDR5). If it has a ≥12 GB GPU,
    a ~$930 RAM upgrade may be the cheapest first step (see video-notes.md).
-9. **"INTEL #1"** next to the Beelink in your notes: did you mean the Intel 10GbE NIC on it, or something else?
+9. **WiCi**: is the wireless part important to you (using the GPU from a laptop/phone around the house), or was
+   the interest mainly InferSSD's SSD-streaming engine? (This decides whether the WiCi One hardware is worth considering at all.)
+10. **"INTEL #1"** next to the Beelink in your notes: did you mean the Intel 10GbE NIC on it, or something else?

@@ -17,6 +17,7 @@ before buying.
 | [docs/model-plan.md](docs/model-plan.md) | Model candidates (MoE) for the "run a company" agent |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still needed from you |
 | [docs/video-notes.md](docs/video-notes.md) | Notes from Kai's "Every Ways to Get 128GB VRAM" video (Oct 2026) |
+| [docs/wici-integration.md](docs/wici-integration.md) | WiCi One + InferSSD, InferSSD vs colibri, and the hybrid "giant-model critic" design |
 
 ## TL;DR recommendation
 
@@ -37,7 +38,11 @@ before buying.
    inference engines: [Kai's video](docs/video-notes.md) shows a 160k-token prompt going from 23 min to 2 min on the same box.
 6. **If you already own a PC with a ≥12 GB GPU**, adding 64 GB RAM (~$930) runs the 3-bit build of
    Qwen3.8-Flash-Next at ~50–60 tok/s. That's the cheapest way to validate the plan before spending $3,300.
-7. **Architecture:** a fast resident MoE model (gpt-oss-120B / Qwen3.5-122B-A10B /
+7. **WiCi:** use **InferSSD** (WiCi's free Apache-2.0 engine) alongside colibri, and skip the WiCi One hardware for now.
+   InferSSD's prompt-reading speed makes a **763B-model critic** review a draft in under a minute, which is the core of a
+   model-correction loop ([design](docs/wici-integration.md)). If that loop is central, the DGX Spark becomes more attractive:
+   it's the only 128 GB box with published numbers for both engines.
+8. **Architecture:** a fast resident MoE model (gpt-oss-120B / Qwen3.5-122B-A10B /
    Qwen3.6-35B-A3B, 20–70 tok/s) handles day-to-day agent work, and colibri's 300B–744B
    streaming models act as a slow "senior reviewer" for hard decisions. A
    1.8 tok/s model can't run a company's real-time loop alone.
