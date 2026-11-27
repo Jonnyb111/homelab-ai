@@ -1,0 +1,28 @@
+# M08: Hardware under $3,000 (main purchase, financed) for local training + inference
+
+Sources: R02, R06, R11, R13, M02, M07. Status: comparison; scores are judgments.
+
+## Options
+| | A. 128 GB Strix Halo (ONEXStation $2,999) | B. Used RTX 3090 + NVMe in the desktop | C. RTX 5060 Ti + 64 GB RAM + NVMe in the desktop | D. Laptop add-ons |
+|---|---|---|---|---|
+| Cost | $2,999 (1 TB; add a 4 TB NVMe later ~$650) | ~$1,600 + $650 + PSU? ≈ **$2,250–2,450** | ~$800 + $225–1,400 + $650 ≈ **$1,700–2,850** | 2nd NVMe ~$650; 64 GB (unofficial) |
+| Train a 30B-A3B MoE (bf16 LoRA ~63–69 GB) | **Fits in memory**; ROCm MoE path **unproven** (`_grouped_mm` segfault) | ✘ (✔ only with MoE QLoRA, still WIP) | ✘ | ✘ |
+| Train gpt-oss-20b / small MoE | ✔ (ROCm risk) | **✔ CUDA, reliable** | ✔ CUDA (16 GB) | ✘ |
+| Daily-driver inference (Qwen3.8-Flash-Next 4-bit, 94 GB) | **✔ resident, ~47–54 tok/s** | Expert offload; depends on desktop RAM | ~50–62 tok/s at 3-bit with 64 GB RAM (R03) | ✘ |
+| Giant-model critic (InferSSD 763B) | Untested on ROCm | Good (CUDA tier, 24 GB) | ≈ WiCi One base (2.55 / 75 tok/s) | ✘ |
+| Depends on the desktop (currently down, specs unknown) | **No** | Yes (PSU ≥ 750–850 W, slot, cooling) | Yes | No |
+| Correctness risk | gfx1151 HIP produced silent garbage once in colibri (R07): needs CPU-vs-GPU checks | Low | Low | — |
+| Monthly (12 mo 0% / 24 mo @ 15%) | $250 / $145 | ~$195 / ~$113 | ~$190 / ~$110 (at $2,300) | — |
+
+## Recommendation (within the $3k main-purchase rule)
+**A: a 128 GB Strix Halo at ≤ $3,000 (ONEXStation $2,999, or any 128 GB deal at or under the cap).**
+- It's the **only option under $3k that can hold a 30B-class MoE for local training**, and the only one that runs the 94 GB daily driver resident.
+  It also doesn't depend on the desktop, which is currently down.
+- **Buy it with a ≥30-day return window, and run E5 immediately.** E5 is a bf16 LoRA step on Qwen3-30B-A3B or Qwen3.6-35B-A3B using AMD's gfx1151 wheels,
+  checked against CPU results. If MoE training can't be made to work, return it and switch to **B** (CUDA reliability, smaller trainable models).
+- Pay over time: 12-month 0% promo (store card or an Affirm 0% offer) ≈ $250/mo. Avoid deferred-interest traps; 24-month Affirm ≈ $145/mo at 15% APR.
+- Later add-ons (outside the $3k): 4 TB NVMe (~$650) for giant models, and the desktop with any GPU as a CUDA side node.
+
+## When B wins instead
+- E5 fails on Strix Halo, **or**
+- the owner decides the retrained model can be gpt-oss-20b-class, and CUDA reliability matters more than model size.

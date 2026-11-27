@@ -2,6 +2,8 @@
 
 Sources: R01 (colibri), R04 (WiCi/InferSSD), R05 (models). Status: **proposed design, untested**.
 
+> **Update 2026-11-27:** Claude is now the interactive front end (M06). The local drafter in this design becomes the *sub-model / specialist* layer, and the critic feeds the retraining loop (M07). The diagram's step 5 ("LEARN") is now local-only (D-006).
+
 ## Idea: a prefill-optimized giant-model critic
 
 Your goal is **model correction**. A correction loop has an unusual shape: a critic mostly **reads**

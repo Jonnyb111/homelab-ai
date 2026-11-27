@@ -1,33 +1,53 @@
 # Research tree
 
 ```
-Goal: local MoE inference + model-correction loop
+Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-review retraining, main purchase ≤ $3k financed
 │
-├── Engines (SSD-streaming MoE)
-│   ├── R01  colibri ............................ pure C, CPU/Vulkan/CUDA/Metal; System One; cluster mode
-│   └── R04  WiCi / InferSSD .................... llama.cpp-based, Apache-2.0; vendor: 4–48× prefill vs llama.cpp
+├── Engines (SSD-streaming MoE inference)
+│   ├── R01  colibri overview ..................... models, measured speeds, multi-disk, cluster
+│   ├── R07  colibri deep dive .................... fork 984 commits behind v2.2.0; Anthropic API; .coli_usage expert counts; no training; gfx1151 HIP warning
+│   ├── R04  WiCi / InferSSD overview ............. vendor benchmark vs colibri
+│   └── R08  InferSSD deep dive ................... 0.1.5; one slot; prefix caches for agents; LoRA refused on SSD experts; rig specs
 │
-├── Hardware
-│   ├── R02  128 GB boxes ....................... Strix Halo family, AMD Halo Dev, GTR9 Pro, DGX Spark, Mac, cloud
-│   ├── R03  Kai video: every way to 128 GB ..... Qwen3.8-Flash-Next on 7 setups; Linux > Windows; engine choice 23→2 min
-│   ├── R04  WiCi One hardware .................. wireless eGPU: 5060 Ti $1,999 / 5090 $9,999
-│   └── R06  component prices ................... 5090, 5060 Ti, 3090, DDR4/DDR5, NVMe (for upgrading owned PCs)
+├── WiCi hardware
+│   ├── R04  WiCi One summary
+│   └── R09  WiCi One deep dive ................... Wi-Fi 7 4×4 320 MHz ~11.5 Gbps; driver/API modes; $1,999–3,499 / $9,999; sponsored ~8 tok/s
 │
-└── Models
-    └── R05  MoE models for 128 GB .............. Qwen3.8-Flash-Next, gpt-oss-120B, Qwen3.5-122B, 30B-A3B class
+├── Hardware & prices
+│   ├── R02  128 GB boxes ......................... Strix Halo family, Halo Dev, GTR9 Pro, DGX Spark, Mac
+│   ├── R03  Kai video ............................ Qwen3.8-Flash-Next on 7 setups; Linux > Windows
+│   ├── R06  component prices ..................... 5090, 5060 Ti, 3090, DDR4/5, NVMe
+│   └── R13  financing + ≤ $3k hardware ........... ONEXStation $2,999; Affirm/store cards; laptop 32 GB max, free M.2
+│
+├── Models & training
+│   ├── R05  MoE models for 128 GB
+│   ├── R10  self-review training methods ......... ESFT, router variants, Self-Rewarding/DPO, RASET safety warning
+│   └── R11  local MoE training tooling ........... bf16 LoRA 30B-A3B ≈ 63–69 GB; MoE QLoRA WIP; gfx1151 _grouped_mm risk; GGUF round-trip
+│
+└── Front end
+    └── R12  Claude front, local back ............. model IDs and prices; Agent SDK + local MCP; API MCP connector can't reach LAN; cost estimates
 ```
 
 | Note | Researched | Provenance | Feeds into |
 |---|---|---|---|
-| [R01](R01-colibri.md) | 2026-11-26 | direct | M01, M02, M03, M04 |
-| [R02](R02-hardware-128gb.md) | 2026-11-26 | second-hand + listings | M03, budget |
-| [R03](R03-video-kai-128gb.md) | 2026-11-26 | second-hand (YouTube blocked) | M02, M03, M05, budget |
-| [R04](R04-wici-inferssd.md) | 2026-11-27 | direct (repo) + press | M02, M03, M04 |
+| [R01](R01-colibri.md) | 2026-11-26 | direct | M01–M04 |
+| [R02](R02-hardware-128gb.md) | 2026-11-26 | second-hand + listings | M03, M08, budget |
+| [R03](R03-video-kai-128gb.md) | 2026-11-26 | second-hand (YouTube blocked) | M02, M03, M05, M08 |
+| [R04](R04-wici-inferssd.md) | 2026-11-27 | direct (repo) + press | M02–M04 |
 | [R05](R05-models-moe.md) | 2026-11-26 | second-hand | M05 |
-| [R06](R06-component-prices.md) | 2026-11-27 | second-hand | M02, M03, budget |
+| [R06](R06-component-prices.md) | 2026-11-27 | second-hand | M02, M03, M08, budget |
+| [R07](R07-colibri-deep-dive.md) | 2026-11-27 | direct (git) | M06, M07 |
+| [R08](R08-inferssd-deep-dive.md) | 2026-11-27 | direct (repo) | M06, M07 |
+| [R09](R09-wici-one-company.md) | 2026-11-27 | second-hand (wici.ai blocked) | M03, budget |
+| [R10](R10-moe-self-review-training-methods.md) | 2026-11-27 | direct (arXiv) + summaries | M07 |
+| [R11](R11-local-moe-training-tooling.md) | 2026-11-27 | second-hand (unsloth.ai blocked) | M07, M08 |
+| [R12](R12-claude-front-local-back.md) | 2026-11-27 | direct (API reference) | M06, budget |
+| [R13](R13-financing-and-sub-3k-hardware.md) | 2026-11-27 | second-hand | M08, budget |
 
 **Research gaps (next R-notes):**
-- InferSSD on Strix Halo / ROCm gfx1151: no data anywhere
-- WiCi One independent review (post-ship)
-- Desktop's full specs (owner to supply) → would extend the owner profile, not an R-note
-- Fine-tuning ("correction") tooling: Unsloth/TRL DPO on CUDA 12 GB
+- Any published result of MoE LoRA training succeeding on gfx1151 (none found). E5 fills this with our own data.
+- Current Unsloth MoE QLoRA status (verify on unsloth.ai, which was blocked here).
+- ONEXStation stock and return policy; vendor-store financing (Affirm/Klarna/PayPal) at OneXPlayer, ACEMAGIC, Bosgame.
+- WiCi One refund/deposit terms; independent (unsponsored) benchmarks after it ships.
+- Anthropic terms on using Claude outputs as training labels (R12 policy note).
+- Desktop specs (when it's back up).

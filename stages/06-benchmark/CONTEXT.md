@@ -9,6 +9,9 @@
 | E2 | Critic latency: 4k-token draft → verdict, end to end | desktop node | whether the critic loop (M04) is practical; whether to upgrade the GPU |
 | E3 | Gate quality: System One probability vs critic verdict on ~200 drafts | desktop + laptop | how often the critic must run |
 | E4 | Drafter speed: Qwen3.6-35B (laptop) vs Qwen3.8-Flash-Next (desktop w/ RAM) | both | whether a 128 GB box is needed for the drafter |
+| **E5** | **Local MoE training works?** bf16 LoRA steps on Qwen3-30B-A3B / Qwen3.6-35B-A3B: step time, peak memory, loss vs CPU reference (catches silent gfx1151 errors) | 128 GB box (within the return window) | keep or return (D-009) |
+| E6 | GGUF round-trip: LoRA → merge → GGUF → quantize → loads and answers in colibri and InferSSD | 128 GB box | M07 deploy step works |
+| E7 | `.coli_usage` expert counts vs ESFT gate-score relevance on the same task prompts | 128 GB box | whether telemetry is a valid expert selector (M07) |
 
 ## Record format (append to `output/results-log.md`)
 `date · machine · engine@commit · model+quant · prompt tokens · prefill tok/s · decode tok/s · notes`

@@ -17,4 +17,4 @@
 ## Outputs
 | Artifact | Location |
 |---|---|
-| M01 colibri fit · M02 owned hardware · M03 WiCi variations · M04 critic loop · M05 model plan | `output/` |
+| M01 colibri fit · M02 owned hardware · M03 WiCi variations · M04 critic loop · M05 model plan · M06 Jarvis architecture · M07 self-review retraining loop · M08 ≤ $3k hardware | `output/` |

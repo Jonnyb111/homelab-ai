@@ -2,8 +2,13 @@
 
 | ID | Date | Decision | Status | Why | Revisit when |
 |---|---|---|---|---|---|
-| D-001 | 2026-11-27 | Organize the project with ICM (numbered stages, CONTEXT.md contracts) | Accepted (owner request) | Traceable research tree; agent-friendly | — |
-| D-002 | 2026-11-27 | Buy a 128 GB box during Black Friday vs. prove the idea on owned hardware first | **Open** | Deal ends ~Dec 1 vs. evidence-first | Owner answers Q2 |
-| D-003 | 2026-11-27 | Use InferSSD and colibri side by side (critic vs. gate/cluster/other models) | Proposed | Complementary strengths (R01, R04) | After E1 |
-| D-004 | 2026-11-27 | Don't buy WiCi One hardware now; replicate it with the owned desktop + LAN API | Proposed | Same GPUs cheaper; unverified vendor numbers (M03) | Independent reviews ship |
-| D-005 | 2026-11-27 | Minimum unified memory for any new box: 128 GB | Proposed | Drafter (~94 GB) + cache (M05) | — |
+| D-001 | 2026-11-27 | Organize the project with ICM (numbered stages, CONTEXT.md contracts) | Accepted (owner) | Traceable research tree | — |
+| D-002 | 2026-11-27 | ~~Buy BF deal now vs. prove on the desktop first~~ | **Superseded by D-009** | Desktop is down; budget rule changed | — |
+| D-003 | 2026-11-27 | Use InferSSD and colibri side by side | Proposed | Complementary strengths (R07, R08) | After E1 |
+| D-004 | 2026-11-27 | Don't buy WiCi One hardware; replicate it with DIY + LAN API | Proposed | Same GPUs cheaper; unverified claims; no refund terms (R09) | Independent reviews ship |
+| D-005 | 2026-11-27 | Minimum 128 GB unified memory for the main box | Proposed (strengthened) | Local bf16 LoRA of a 30B-A3B MoE needs ~63–69 GB (R11) | If MoE QLoRA becomes reliable |
+| D-006 | 2026-11-27 | **Training is local-only** | Accepted (owner) | Owner requirement | — |
+| D-007 | 2026-11-27 | **Claude is the interactive front end**; the harness runs locally (Agent SDK / Claude Code) | Accepted (owner); harness choice proposed | API MCP connector can't reach the LAN (R12) | — |
+| D-008 | 2026-11-27 | **Main purchase ≤ $3,000, financed** | Accepted (owner) | Owner budget | — |
+| D-009 | 2026-11-27 | Main purchase = 128 GB Strix Halo ≤ $3k, bought with a return window; E5 decides keep/return | Proposed | M08 | After E5 |
+| D-010 | 2026-11-27 | Retrain a 30B-A3B specialist, not the 177B daily driver | Proposed | Memory limits (M07) | New methods / more memory |

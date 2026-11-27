@@ -1,0 +1,38 @@
+# R13: Financing options and hardware under $3,000
+Researched: 2026-11-27 · Status: current (prices stale after ~2026-12-27) · Provenance: second-hand (retailer pages and press via search)
+
+## 128 GB Strix Halo at or under $3,000
+| Box | Price | Notes | Source |
+|---|---|---|---|
+| **ONEXStation** (OneXPlayer) | **$2,999** (official store, single config) | 128 GB / **1 TB**; up to 96 GB as VRAM on Windows; 55/85/120 W modes; launched Apr 2026; stock not confirmed | [vasudev-gm (TechPowerUp repost)](https://vasudev-gm.github.io/2026/04/11/onexstation-launches-as-usd-2-999-ryzen-ai-max-395-mini-pc-for-gaming-ai-and-remote-server-workloads) · [Liliputing](https://liliputing.com/onexstation-is-a-ryzen-ai-max-395-mini-pc-with-128gb-ram-and-rbg-lighting/) |
+| Bosgame M5 128 GB/2 TB | $2,399 in **March 2026 (stale)**; ~$3,300+ now | | [Liliputing](https://liliputing.com/more-ryzen-ai-max-395-mini-pcs-with-128gb-are-now-available-if-you-can-afford-one/) |
+| ACEMAGIC F9A / MOGINSOK MG01 | $3,299 (BF) | $299 over the cap | R02 |
+
+## GPUs and parts for the owned desktop
+| Part | Price | Source |
+|---|---|---|
+| RTX 3090 24 GB (used) | ~$1,500–1,650 | R06 |
+| RTX 5060 Ti 16 GB | ~$770–800 | R06 |
+| 4 TB Gen4 NVMe | ~$650–670 | R06 |
+
+## Laptop (Legion Pro 5i Gen 8, 16IRX8)
+- **2× DDR5 SO-DIMM**, Lenovo's official max is **32 GB** (installed: 32 GB). 64 GB is unofficial (resellers sell it, but Lenovo hasn't validated it).
+- **Two M.2 2280 NVMe sockets**, so a second SSD can go in the free slot.
+- Sources: [Lenovo PSREF 16IRX8](https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IRX8/Legion_Pro_5_16IRX8_Spec.PDF) ·
+  [Kingston configurator](https://kingston.com/unitedkingdom/en/memory/search/model/107261/lenovo-legion-pro-5-16irx8-pro-5i-gen-8)
+
+## Pay-over-time options
+| Retailer | Options | Terms found | Source |
+|---|---|---|---|
+| Newegg | Affirm; Newegg store card (Synchrony) | Affirm **10–36% APR** by credit; store card **6 months** special financing ≥$199, **12 months** ≥$499 | [Affirm @ Newegg](https://affirm.com/shopping/stores/newegg) · [Newegg payments](https://kb.newegg.com/?p=56) |
+| Micro Center | Affirm (in store ≥$250, and online); Insider credit card | | [Micro Center financing](https://www.microcenter.com/site/customer-support/payment-financing-options.aspx) |
+| Best Buy | Affirm, incl. **0% APR promos on select items**; store card | | [Gerald guide](https://joingerald.com/learn/buy-now-pay-later/best-electronics-affirm-financing-2026) |
+| Amazon, vendor stores (OneXPlayer, ACEMAGIC, Bosgame, GMKtec) | Not verified | Check at checkout (often PayPal Pay Later / Affirm / Klarna) | — |
+
+"Special financing" on store cards is usually **deferred interest**: if the balance isn't fully paid by the end of the promo, interest is charged back to the purchase date.
+
+## Payment math (for planning; actual APR depends on credit)
+| Amount | 12 mo @ 0% | 18 mo @ 0% | 24 mo @ 15% APR | 24 mo @ 30% APR |
+|---|---:|---:|---:|---:|
+| $2,999 | $250/mo | $167/mo | $145/mo (total $3,490) | $168/mo (total $4,025) |
+| $2,400 | $200/mo | $133/mo | $116/mo (total $2,793) | $134/mo (total $3,220) |

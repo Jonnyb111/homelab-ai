@@ -6,8 +6,8 @@ Jake Van Clief's **Interpretable Context Methodology (ICM)**
 numbered stage folders, a `CONTEXT.md` contract per stage, plain-markdown handoffs through `output/` folders.
 
 ## Goal
-Run [colibri](https://github.com/Jonnyb111/colibri) and InferSSD-style SSD-streaming MoE inference locally, with a
-**model-correction loop** (drafter → critic → logged corrections → fine-tune), as the brain of a small AI-run company.
+A personal "Jarvis": **Claude** as the interactive front end, local MoE inference ([colibri](https://github.com/Jonnyb111/colibri) + InferSSD)
+for sub-model and long actions, and **local self-review retraining** of a MoE specialist. Main purchase ≤ $3,000, financed.
 
 ## Map
 ```
@@ -36,5 +36,6 @@ homelab-ai/
 6. Never commit device IDs, product keys, credentials or personal data.
 
 ## Current status (update on every session)
-- 2026-11-27: Research R01–R06 done; mapping M01–M05 done; budget drafted; decision **pending owner answers**
-  (`setup/questionnaire.md`). Next: B01, turning the RTX 3060 desktop into a test node (no new box needed yet).
+- 2026-11-27 (session 2): Owner answered Q1–Q10 (local-only MoE retraining, ≤$3k financed, Claude front end, Jarvis).
+  Added research R07–R13 and mapping M06–M08; the recommendation now points to a 128 GB Strix Halo ≤ $3k with a return window, gated by E5.
+  Next: sync the colibri fork (984 commits behind), buy the box, run E5/E6. The desktop is down (specs deferred).

@@ -2,6 +2,8 @@
 
 Sources: R01, R03, R04, R05.
 
+> **Update 2026-11-27:** Claude handles interaction (M06), so local models focus on tool calling/coding sub-actions, the giant-model critic, and a **retrainable 30B-A3B-class specialist** (M07). The "Hybrid note" below is superseded by M06.
+
 ## Two-tier design
 
 | Tier | Job | Speed needed | Candidates (fit in 128 GB) | Expected on Strix Halo |

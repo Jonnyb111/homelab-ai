@@ -1,0 +1,33 @@
+# R09: WiCi One: hardware, wireless link, terms, independent tests
+Researched: 2026-11-27 · Status: current · Provenance: second-hand (press). wici.ai and gizmodo.com were unreachable from the research environment, so press summaries were used.
+
+## Hardware and link
+| Item | Detail | Source |
+|---|---|---|
+| Base edition | RTX 5060 Ti 16 GB + 4 TB SSD | [Engadget](https://www.engadget.com/2269877/this-external-gpu-uses-wi-fi-to-transform-any-device-into-a-gaming-rig/) |
+| High-end edition | RTX 5090 32 GB GDDR7, Core Ultra 7 255H, 4 TB Gen5, **$9,999** | [voltgridnews](https://voltgridnews.com/story/wici-one-gpu-maker-s-rtx-5090-pc-hits-7-27-tok-s-level-with-dgx-spark) |
+| Radio | Router-grade **Wi-Fi 7, 4×4 MIMO, 320 MHz**, ~**11.5 Gbps** PHY (vs 64 Gbps for TB5/OCuLink); WiCi "AirLink" transport | [tbreak](https://tbreak.com/wici-one-wireless-egpu-wi-fi-7/) · [Digital Trends](https://www.digitaltrends.com/computing/wici-unveils-the-first-wireless-external-gpu-for-gaming-and-local-ai/) |
+| Driver mode | Appears as a local GPU on **macOS, Windows, Linux**. The driver does caching, dedup and compression before transmitting. One box can serve several users | Digital Trends · [Gear Diary](https://geardiary.com/2026/10/05/wici-one-wireless-local-gpu/) |
+| API mode | OpenAI- / Ollama-compatible endpoint; runs InferSSD (R08) | [wccftech](https://wccftech.com/wici-one-turns-rtx-5090-into-wireless-gpu-shared-over-wi-fi-7-for-local-ai-gaming/) |
+
+## Price and terms
+- **Sources conflict:** $1,999 preorder → $2,599 retail (Engadget, Gear Diary), while WiCi's own site is reported as "from **$3,499**".
+- Developer preview is planned for **Q4 2026**. **No published deposit or refund terms were found.** Read the checkout terms before paying.
+
+## Performance: vendor claims vs observed
+| Claim / test | 5060 Ti | 5090 | Type |
+|---|---|---|---|
+| Gemma 4 26B | 140 tok/s | 500+ tok/s | vendor |
+| DeepSeek V4.1 Flash (shop page) | 8 tok/s | 20 tok/s | vendor, conditions unstated |
+| DeepSeek V4.1 Flash, InferSSD repo, 4k prompt | 2.55 | 7.27 (on a *desktop* rig, R08) | vendor, documented |
+| NetworkChuck video (Oct 30, **sponsored by WiCi**) | — | ~15 briefly, 3–4 on another run, ~8 "verdict" | sponsored demo |
+| Gizmodo hands-on | Cyberpunk ~10 fps without frame generation; performance varied with distance | | press hands-on |
+
+Sources: [NetworkChuck summary](https://www.ai.joaoqueiros.com/blog/wici-one-networkchuck-wireless-gpu-inferssd-deepseek-local-ai) ·
+[Gizmodo](https://gizmodo.com/wici-one-wireless-gpu-hands-on-2000821866) · [PopularAI](https://www.popularai.org/p/wici-one-wireless-gpu-local-ai-review)
+
+**No measured latency figures and no independent LLM benchmarks exist yet.**
+
+## Related repos
+- `kotoba-lang/wici` (described in search results as a "remote/wireless GPU compute layer") **could not be cloned**: it asks for credentials, so it is private or removed. Unverified; ignore it.
+- [wici-ai/inferssd](https://github.com/wici-ai/inferssd): the open part (R04, R08).

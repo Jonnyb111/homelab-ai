@@ -1,21 +1,21 @@
 # Questionnaire (owner input)
 
-## Answered
-- **WiCi interest (2026-11-27):** interested in the wireless approach as a way to get DGX-Spark-class inference by other means.
-  Mapped in M03.
-- **Owned hardware (2026-11-27):** RTX 3060 desktop (can take a new SSD) + Lenovo laptop (i9-13900HX, 32 GB, RTX 4070 8 GB).
-  Recorded in `_config/owner-profile.md`.
-- **Project tracking (2026-11-27):** new GitHub repo, ICM tree structure (Jake Van Clief style). See D-001.
+## Answered (2026-11-27)
+| # | Question | Answer | Recorded in |
+|---|---|---|---|
+| 1 | Model correction | Investigate **re-training MoE weights under self-review**; **local-only** training | owner-profile, M07, D-006 |
+| 2 | Budget | **≤ $3,000 main purchase**, pay over time; small extras OK | owner-profile, M08, D-008 |
+| 3 | Architecture | **Claude** front end for interaction; sub-model and long actions local | M06, D-007 |
+| 4 | Use | Tool calling + coding; Q&A, building, second brain, custom "Jarvis" | M06 |
+| 5 | Noise/placement | Not a constraint (3D-printed enclosures) | owner-profile |
+| 6 | Network | Wi-Fi 7 router, spare routers (maybe Ubiquiti), can hardwire | owner-profile, M06 |
+| 7 | OS | Undecided; Linux or dual-boot fine | — |
+| 9 | Laptop | Legion Pro 5i Gen 8, i9-13900HX, RTX 4070 8 GB, **32 GB / 1 drive** | owner-profile |
+| 10 | "INTEL #1" | Stray text copy | — |
+| — | WiCi | Interested in the wireless approach to Spark-class inference | M03, R09 |
 
 ## Open
-1. **"Model correction": which do you mean?** (a) fine-tuning on your data, (b) a critic model checking and correcting outputs
-   (M04), or (c) both: logged corrections → periodic DPO.
-2. **Budget ceiling** (~$700 / ~$3,500 / ~$7,000+)? And: buy the Black Friday 128 GB deal now, or prove it on the desktop first? (D-002)
-3. **Hard requirement for 100% local** (no cloud fine-tuning, no frontier-API escalation)?
-4. **What will the company do?** This decides the tool-calling / coding / long-context / vision needs.
-5. **Noise/placement**: office, living room, or closet/rack?
-6. **Network**: Wi-Fi 7 router? 2.5/10GbE switch? Is the desktop wired?
-7. **OS**: OK to put Ubuntu on the desktop (dual-boot is fine)?
-8. **Desktop specs**: CPU, RAM size + DDR4/DDR5, motherboard model, free M.2 slots, PSU watts, RTX 3060 12 GB or 8 GB?
-9. **Laptop**: exact Lenovo model (Legion Pro 5i/7i Gen 8?). Max RAM and USB4/Thunderbolt matter for an external model drive.
-10. **"INTEL #1"** next to the Beelink in your first message: what did it mean?
+1. **Desktop specs** (deferred: desktop is down). CPU, RAM size + type, motherboard, free M.2 slots, PSU watts, RTX 3060 12 GB or 8 GB.
+2. **Credit and financing preference:** store card with 12-month 0% (deferred interest), or Affirm with a fixed APR?
+3. **Which recurring tasks** should the first retrained "specialist" model learn (M07)? A list of 3–5 job types defines the eval set.
+4. **Using Claude as a labeler/critic for training data:** acceptable to you, subject to Anthropic's terms (R12)? Or keep review purely local?

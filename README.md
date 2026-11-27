@@ -1,8 +1,8 @@
 # homelab-ai
 
-Research, decisions and build runbooks for a home AI lab: local **MoE inference** with
-[colibri](https://github.com/Jonnyb111/colibri) and [InferSSD](https://github.com/wici-ai/inferssd), a
-**model-correction loop** (drafter → giant-model critic → logged corrections → fine-tune), and eventually an AI-run small company.
+Research, decisions and build runbooks for a home AI lab: a personal "Jarvis" with **Claude** as the front end, local **MoE inference** with
+[colibri](https://github.com/Jonnyb111/colibri) and [InferSSD](https://github.com/wici-ai/inferssd), and **local self-review retraining**
+of a MoE specialist. Main purchase ≤ $3,000, financed.
 
 Organized with Jake Van Clief's [Interpretable Context Methodology](https://github.com/RinDig/Interpretable-Context-Methodology):
 numbered stages, each with a `CONTEXT.md` contract (inputs → process → outputs) and an `output/` folder that hands off to the next stage.
@@ -15,12 +15,12 @@ homelab-ai/
 ├── shared/glossary.md
 ├── setup/questionnaire.md            open questions
 └── stages/
-    ├── 01-research/output/           R01 colibri · R02 128 GB boxes · R03 Kai video · R04 WiCi/InferSSD · R05 models · R06 prices · INDEX (tree)
-    ├── 02-mapping/output/            M01 colibri fit · M02 owned PCs · M03 WiCi variations · M04 critic loop · M05 model plan
+    ├── 01-research/output/           R01–R13: colibri ×2, InferSSD/WiCi ×3, hardware/prices ×4, models + training ×3, Claude front end · INDEX (tree)
+    ├── 02-mapping/output/            M01 colibri fit · M02 owned PCs · M03 WiCi variations · M04 critic loop · M05 models · M06 Jarvis · M07 retraining loop · M08 ≤$3k hardware
     ├── 03-budget/output/             budget.md
     ├── 04-decision/output/           recommendation.md · decision-log.md
     ├── 05-build/output/              B01 desktop node runbook
-    └── 06-benchmark/output/          results-log.md (experiments E1–E4)
+    └── 06-benchmark/output/          results-log.md (experiments E1–E7)
 ```
 
 **Start here:** [current recommendation](stages/04-decision/output/recommendation.md) ·
