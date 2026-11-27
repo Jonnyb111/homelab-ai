@@ -28,6 +28,12 @@ Sources: R02, R06, R09, R11, R13, M02, M07. Status: comparison; scores are judgm
 **$300 more** (plus an SSD) buys ~5× the memory for models and local training. Option E is only worth it if "wireless GPU for laptop apps/games" becomes a goal,
 and then as a second device. A DIY 5060 Ti in the desktop (~$800) gives the same GPU for API use.
 
+## Option F: AMD Ryzen AI Halo Dev Platform (owner shortlist, 2026-11-27)
+Same chip and memory as A (Ryzen AI Max+ 395, 128 GB), plus a 2 TB SSD and **AMD's own Linux image with its AI software stack preinstalled**.
+That's the strongest answer available to the main A-risk (ROCm correctness on gfx1151), because AMD ships and supports the stack. Cost: **$3,999.99 list**
+(~$1,000 over the cap); the Amazon price must be confirmed in the owner's cart (a $3,399.99 figure is unverified). Payment: 12 mo 0% ≈ $333/mo; 24 mo @15% ≈ $194/mo.
+Versus A ($2,999 + ~$650 SSD ≈ $3,650): F costs ~$350 more at list, and less if the $3,399.99 price is real.
+
 ## Recommendation (within the $3k main-purchase rule)
 **A: ACEMAGIC M1A PRO+ (Ryzen AI Max+ 395, 128 GB, no SSD) at $2,999** (live store price, in stock, 2026-11-27), plus your own NVMe.
 It's the only 128 GB box found under the cap. Runner-up if it sells out: ONEXStation 128 GB/1 TB at $3,199 ($199 over).

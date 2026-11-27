@@ -17,6 +17,7 @@ Researched: 2026-11-27 · Status: current (prices stale after ~2026-12-27) · Pr
 | ONEXStation | 128 GB + 2 TB | $3,499 | $3,599 | ✔ | same |
 | GMKtec EVO-X2 | 128 GB + 1 TB / 2 TB | $3,499.99 / $3,649.99 | $3,999.99 | ✔ | [gmktec.com](https://www.gmktec.com/products/amd-ryzen%e2%84%a2-ai-max-395-evo-x2-ai-mini-pc) |
 | GMKtec EVO-X2 | 64 GB + 1 TB | $2,199.99 | $2,599.99 | ✔ | same (too small, M07) |
+| **AMD Ryzen AI Halo Dev Platform (RAH-001, Linux)** | 128 GB + 2 TB, Linux + AMD software stack preinstalled | **$3,999.99** list (Micro Center, valid to 2026-11-26); Amazon [B0H5RNZ43D](https://www.amazon.com/dp/B0H5RNZ43D) price not readable (bot captcha); one page shows $3,399.99, **unverified** | — | ✔ | [Micro Center](https://www.microcenter.com/product/711961/amd-ryzen-ai-halo-developer-platform-linux-os) · [LTT Labs review](https://www.lttlabs.com/articles/2026/07/06/amd-ryzen-ai-halo) |
 | Used (eBay, undated listings) | 128 GB | ~$2,899 used; AMD Halo Dev auction ~$2,225 with bids | | | [eBay search](https://www.ebay.com/shop/amd-ai-max-395-128gb?_nkw=amd+ai+max+395+128gb) |
 
 Ship date for the M1A PRO+ isn't in the store data (an earlier listing said preorders ship Dec 10, 2026). Confirm at checkout.
