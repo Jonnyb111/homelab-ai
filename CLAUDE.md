@@ -62,3 +62,4 @@ homelab-ai/
   Owner asked laptop + WiCi + ACEMAGIC: WiCi adds no laptop memory; laptop agents use the ACEMAGIC over LAN; $5,998 = 2× ACEMAGIC 128 GB (M08 combo).
   R27 WiCi 800B article: SSD read-disturb wear → run 24/7 work on memory-resident models; giant SSD-streamed models only when needed; 4 TB TLC model drive as a consumable (M09 3c).
   F9A PRO 495 192 GB ($6,499 pre-order): capacity not speed; not worth 2× price (M08 option H, D-021).
+  MS-S1 MAX 128 GB on Amazon ($3,959): same speed as ACEMAGIC, better I/O, +$660; alternative, not default (M08 G2, D-022).

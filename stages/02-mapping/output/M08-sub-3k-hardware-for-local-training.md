@@ -94,6 +94,12 @@ store if it stocks a **128 GB** unit (AMD Halo $3,999.99, or a 128 GB MS-S1 MAX;
 **Cost:** +$3,200, about 2× the price, and $3,499 over the cap. For about the same money, **2× M1A 128 GB ($5,998)** gives 256 GB plus **double the compute and bandwidth** (better for 6+ agents),
 but split across two boxes. A **DGX Spark ($6,950)** gives CUDA. **Verdict:** not worth it for this plan's budget (D-021). Reconsider only if one huge model must stay resident in a single box.
 
+## Option G2: Minisforum MS-S1 MAX 128 GB, 2 TB (Amazon, $3,959; owner question 2026-11-28)
+Same chip and memory as the ACEMAGIC M1A PRO+ (395, 128 GB, ~256 GB/s), so **models run at the same speed**. What the extra $660 buys:
+**2 × 10GbE** (vs 2 × 2.5GbE) for the NAS and phase-3 clustering, **USB4 v2 80 Gbps** (faster box-to-box link), an **internal PCIe slot** (10/25GbE NIC or a small card), well-reviewed cooling, Amazon returns.
+It has 2 M.2 slots vs 3. Against the F9A 192 GB: 64 GB less, **$2,540 cheaper**, the same speed. **Verdict:** a better-built twin of the ACEMAGIC, $959 over the cap.
+Worth it only if 10GbE matters now or the owner prefers Amazon/Minisforum support over ACEMAGIC (R25); an M.2 10GbE adapter in the ACEMAGIC (~$50–100) closes most of the network gap (D-022).
+
 ## Recommendation (within the $3k main-purchase rule)
 **A: ACEMAGIC M1A PRO+ (Ryzen AI Max+ 395, 128 GB, no SSD) at $2,999** (live store price, in stock, 2026-11-27), plus your own NVMe.
 It's the only 128 GB box found under the cap. Runner-up if it sells out: ONEXStation 128 GB/1 TB at $3,199 ($199 over).
