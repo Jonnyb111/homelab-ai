@@ -24,6 +24,15 @@ Gates: E8 (InferSSD tiering), **E14 (6–8 concurrent agents on vLLM, outputs ve
 | Home Assistant box + Zigbee/Thread radio | ~$150–250 *est* | R23 |
 | **Phase 2 total** | **~$2,500–3,000** | |
 
+## Optional: a CUDA media worker (owner question, 2026-11-28)
+**ACEMAGIC M1A PRO (Intel i9-13900HK + RTX 5060, 32 GB DDR5 upgradable to 96 GB, 1 TB): $1,399** (was $1,899; live store data, in stock; variant 50760547008818).
+- **Adds:** CUDA for tools that are NVIDIA-first (ComfyUI image/video, NVENC encoding, Whisper/TTS on CUDA, small-model weight-edit experiments like E9).
+  Also an always-on media worker for the shorts pipeline, so the brain box keeps its memory for agents and the big models.
+- **Doesn't add:** memory to the brain box (no pooling across boxes, D-015). The RTX 5060's small VRAM limits image/video generation.
+- **Overlap:** the owner's laptop (i9-13900HX + RTX 4070 8 GB, 32 GB) is a similar CUDA machine already, and the RTX 3060 desktop would be too if repaired.
+- **Pair cost:** $3,299 (Strix Halo 2 TB) + $1,399 = **$4,698** (or $4,398 with the no-SSD Halo), well over the phase-1 cap.
+- **Recommendation:** phase 2 at the earliest. Buy it only once the shorts pipeline shows which steps need CUDA or a dedicated worker; until then, use the laptop.
+
 ## Phase 3: scale-out (only if E14 shows day-time contention, or a bigger brain model is wanted)
 | Item | Cost | Why |
 |---|---:|---|

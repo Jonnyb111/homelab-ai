@@ -58,3 +58,4 @@ homelab-ai/
   R26 wider sweep: no better platform at budget; ACEMAGIC stays the pick.
   Refurbished Beelink GTR9 Pro on eBay (206697600813, the owner's original listing): comparable to ACEMAGIC if price ≤ ~$3,300 with returns + warranty (R13).
   Distributed inference: ACEMAGIC 2×2.5GbE + USB4 + 3 M.2 slots vs Beelink 2×10GbE; both can cluster (USB4 point-to-point or an M.2 10GbE adapter on ACEMAGIC); phase-3 concern only (R13).
+  Owner asked 2× ACEMAGIC: the second variant is the Intel i9 + RTX 5060 32 GB box ($1,399); optional phase-2 CUDA media worker, overlaps the laptop (M12).
