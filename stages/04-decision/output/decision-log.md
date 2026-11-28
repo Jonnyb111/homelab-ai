@@ -19,4 +19,5 @@
 | D-016 | 2026-11-28 | **Requirements baseline** = `_config/requirements.md` (REQ-01…13) | Accepted (owner answers) | Owner Q&A 2026-11-28 | Requirement changes |
 | D-017 | 2026-11-28 | **Phased build** (M12): P0 laptop experiments → P1 128 GB brain box ≤ $3k → P2 NAS + HA + UPS → P3 second node only if E14 shows contention | Proposed | REQ-05/06/11/12 | After E14 |
 | D-018 | 2026-11-28 | **vLLM is the concurrent serving engine**; colibri/InferSSD handle giant-model jobs in their own queue; avoid llama.cpp HIP multi-slot until PR #27311 | Proposed | R19 | When PR #27311 lands |
+| D-019 | 2026-11-28 | Phase-1 box = **ACEMAGIC M1A PRO+ 128 GB, bought direct from acemagic.com** (warranty), paid via PayPal Pay Monthly if offered, vetted with B02; **or** the AMD Halo **only at MSRP ($3,999.99, Micro Center)**, never at reseller markup | Proposed | R25: positive reviews; 2024 malware incident mitigated by a clean Linux install; 30-day returns from the order date | After the week-one tests |
 | D-010 | 2026-11-27 | Retrain a 30B-A3B specialist, not the 177B daily driver | Proposed | Memory limits (M07) | New methods / more memory |

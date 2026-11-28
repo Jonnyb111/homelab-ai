@@ -1,0 +1,28 @@
+# R25: Vendor vetting (ACEMAGIC), AMD Halo pricing, and pay-over-time terms
+Researched: 2026-11-28 · Status: current · Provenance: direct (acemagic.com warranty/refund/product pages read) + second-hand (reviews, press, PayPal help via search)
+
+## AMD Ryzen AI Halo: is $4,700 a price change? No
+- AMD's price is **$3,999.99** (launch: [Tom's Hardware](https://www.tomshardware.com/desktops/mini-pcs/amd-challenges-nvidias-dgx-spark-with-usd3-999-ryzen-ai-halo-with-windows-11-support-strix-halo-desktop-undercuts-nvidia-by-usd700-packs-128gb-of-unified-memory),
+  [HotHardware](https://hothardware.com/news/amd-ryzen-ai-halo-dev-kits-hit-retail-128gb-ram-3999-price-tag)), sold through **Micro Center** (initially exclusive, in-store pickup) at $3,999.99 (R13).
+- Amazon at ~$4,700 matches the pattern of **third-party reseller markups** already seen: eBay ~$4,380, Walmart $4,759, Newegg $4,999 (R02). The shared link's seller ID isn't Amazon's own.
+- One report mentions lower configurations ($2,699 with 1 TB, $3,399 with 4 TB): **unverified**; check at Micro Center.
+
+## ACEMAGIC M1A PRO+ (Ryzen AI Max+ 395, 128 GB)
+| Topic | Finding | Source |
+|---|---|---|
+| Reviews | TechPowerUp: "one of the most impressive systems" tested; up to 140 W performance mode. ServeTheHome: strong for large models in system memory; **~43 dBA** under load. Up to 96 GB assignable to the iGPU | [TechPowerUp](https://www.techpowerup.com/review/acemagic-tank-m1a-pro/) · [ServeTheHome](https://www.servethehome.com/acemagic-m1a-pro-review-an-amd-powered-128gb-ai-mini-pc/4/) · [Notebookcheck](https://www.notebookcheck.net/Acemagic-M1A-Pro-with-128-GB-RAM-and-AMD-Ryzen-AI-Max-395-Mini-PC-as-a-serious-alternative-to-high-RAM-prices.1249577.0.html) |
+| ⚠ 2024 incident | Some ACEMAGIC mini PCs (AD08, possibly S1/AD15) shipped with **malware in the preinstalled Windows image** (Bladabindi, Redline); the company called it an isolated batch, offered refunds/rebates | [The Register](https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/) · [TechSpot](https://www.techspot.com/news/101796-mini-pcs-sold-amazon-contained-factory-installed-spyware.html) · [Risky Biz](https://news.risky.biz/risky-biz-news-acemagic-mini-pcs-shipped-with-pre-installed-malware/) |
+| Returns | **30-day money-back for any reason, counted from the order date**; undamaged, all accessories + original packaging; buyer pays return shipping for non-defect returns; cancel within 24 h before shipping | [acemagic.com refund policy](https://acemagic.com/pages/refund-policy) (read 2026-11-28) |
+| Warranty | **2 years, official-store purchases only** (3 years for orders before 2025-08-01); third-party purchases go through that seller | [acemagic.com warranty](https://acemagic.com/pages/warranty-policy) |
+| Availability | Product page today: **PRE-ORDER, estimated shipping Dec 10, 2026**; free US shipping (3–5 business days); a free gift Nov 27–Dec 1 | [acemagic.com/products/m1a-395](https://acemagic.com/products/m1a-395) |
+| Return-window math | Order ~Nov 28 → window ends ~Dec 28. Ship Dec 10 + 3–5 days → arrives ~Dec 13–15 → **~2 weeks to test** | derived |
+
+## Pay over time
+| Option | Terms | Source |
+|---|---|---|
+| **PayPal Pay Monthly** (US) | Purchases **$49–$10,000**, **3–24 months**, fixed APR **9.99–35.99%** by credit (issued by WebBank); occasional 0% promos | [PayPal help](https://www.paypal.com/us/cshelp/article/what-are-the-terms-of-my-pay-monthly-installment-loan-help841) · [NerdWallet](https://www.nerdwallet.com/personal-loans/reviews/paypal-buy-now-pay-later) |
+| PayPal Pay in 4 | 0% APR, 4 payments every 2 weeks (short term; suits small amounts) | NerdWallet |
+| WiCi | Owner reports installments are offered | owner |
+| Micro Center (AMD Halo) | Affirm; Insider credit card | R13 |
+Whether ACEMAGIC's checkout offers PayPal Pay Later wasn't confirmed in the store data. Check at checkout.
+**Example:** $2,999 over 24 months is ~$145/mo at 15% APR, ~$168/mo at 30% APR, ~$177/mo at 35.99% APR (R13 math).

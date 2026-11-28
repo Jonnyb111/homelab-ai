@@ -35,6 +35,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R21  external brain memory ................ Graphiti / mem0 / Letta; Qdrant / LanceDB / pgvector; hot index on NVMe, raw on NAS
 │   ├── R22  NAS + RAID ........................... UGREEN DXP4800 Plus 10GbE ~$584–730; 24 TB drives ~$33–36/TB; RAID is not backup
 │   ├── R23  home automation ...................... Home Assistant + official MCP server + Wyoming voice
+│   ├── R25  vendor vetting + financing ........... ACEMAGIC reviews good; 2024 malware incident → wipe OS; 30-day returns from order date; Halo $4,700 = reseller markup; PayPal Pay Monthly 9.99–35.99%
 │   └── R24  24/7 + private VPN ................... Tailscale (6 users free), Headscale; UPS; ~$18/mo power
 │
 └── Front end
@@ -66,6 +67,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R22](R22-nas-raid-storage.md) | 2026-11-28 | second-hand | M12 |
 | [R23](R23-home-automation-stack.md) | 2026-11-28 | direct + second-hand | M11 |
 | [R24](R24-remote-access-247.md) | 2026-11-28 | second-hand | M11, M12 |
+| [R25](R25-vendor-vetting-financing.md) | 2026-11-28 | direct + second-hand | B02, budget |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**

@@ -14,6 +14,9 @@
 | Over the cap: 128 GB deals at $3,299 (ACEMAGIC F9A, MOGINSOK) | $3,299 | $275 | $160 | R02 |
 | Over the cap: DGX Spark 128 GB | $6,950 | — | — | R02 |
 
+> **2026-11-28:** the AMD Halo at ~$4,700 on Amazon is a **reseller markup**; AMD's price is $3,999.99 at Micro Center (R25). Only consider it at MSRP.
+> ACEMAGIC may accept **PayPal Pay Monthly**: $49–$10,000, 3–24 months, 9.99–35.99% APR (R25). Prefer a 0% offer if available.
+
 ## Small extras (outside the cap, as needed)
 | Item | Cost | Why |
 |---|---|---|

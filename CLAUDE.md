@@ -51,3 +51,4 @@ homelab-ai/
   Owner asked about 2× WiCi One: no multi-box pooling in WiCi; $5,398; not recommended (M08 E×2).
   Owner asked Halo + WiCi: no memory pooling; roles split only; $6,699 (M08 combo, D-015).
 - 2026-11-28 (session 4): Requirements refined (`_config/requirements.md`, D-016). Research R19–R24 (concurrency, orchestration, memory, NAS, Home Assistant, VPN), M11 architecture, M12 phases/costs, D-017/D-018, E11–E15.
+  R25 vendor vetting: AMD Halo $4,700 = reseller markup (MSRP $3,999.99); ACEMAGIC OK if bought direct + clean Linux install (2024 malware incident); B02 checklist; D-019.

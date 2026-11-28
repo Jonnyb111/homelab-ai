@@ -13,5 +13,6 @@
 | Artifact | Location |
 |---|---|
 | B01 desktop critic node (3060) | `output/B01-desktop-node.md` |
-| B02 laptop client/drafter | `output/B02-laptop-client.md` (todo) |
-| B03 128 GB box | `output/B03-*.md` (after purchase) |
+| B02 ACEMAGIC buying and vetting checklist | `output/B02-acemagic-vetting-checklist.md` |
+| B03 laptop client/drafter | `output/B03-laptop-client.md` (todo) |
+| B04 128 GB box bring-up | `output/B04-*.md` (after purchase) |
