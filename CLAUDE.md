@@ -54,3 +54,4 @@ homelab-ai/
   R25 vendor vetting: AMD Halo $4,700 = reseller markup (MSRP $3,999.99); ACEMAGIC OK if bought direct + clean Linux install (2024 malware incident); B02 checklist; D-019.
   Minisforum MS-S1 MAX 64 GB (Micro Center $2,599.99–2,999.99): rejected, 64 GB soldered < 128 GB need (M08 option G, D-020).
   AMD Halo Windows 11 Pro SKU (Micro Center 711962): same hardware/price as Linux SKU; prefer Linux SKU (R25).
+  NIMO Mini 395 128 GB: $3,499.99+ on nimopc.com (Amazon B0H9R6V66F price unknown); fits specs, $500 over ACEMAGIC (R13).
