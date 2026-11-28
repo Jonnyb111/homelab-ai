@@ -63,3 +63,4 @@ homelab-ai/
   R27 WiCi 800B article: SSD read-disturb wear → run 24/7 work on memory-resident models; giant SSD-streamed models only when needed; 4 TB TLC model drive as a consumable (M09 3c).
   F9A PRO 495 192 GB ($6,499 pre-order): capacity not speed; not worth 2× price (M08 option H, D-021).
   MS-S1 MAX 128 GB on Amazon ($3,959): same speed as ACEMAGIC, better I/O, +$660; alternative, not default (M08 G2, D-022).
+  R28 Kai 256 GB video: bits > GB; Strix pair mostly buys memory (USB4 ~9.2 Gbps real); hybrid 3090 + DDR4 EPYC ~$6k = phase-3 giant-model option (M12, D-023).

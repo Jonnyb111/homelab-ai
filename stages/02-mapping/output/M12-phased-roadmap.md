@@ -38,7 +38,14 @@ Gates: E8 (InferSSD tiering), **E14 (6–8 concurrent agents on vLLM, outputs ve
 |---|---:|---|
 | Second 128 GB Strix Halo node | ~$3,000–3,300 | 2× concurrency; colibri cluster / llama.cpp RPC for 256 GB giant models (M08 combo) |
 | or a DGX Spark-class node | ~$6,950 | mature CUDA vLLM serving + turnkey training |
+| or a **hybrid giant-model node**: used EPYC + 256 GB DDR4 + RTX 3090 | ~$6,000 (R28 builder estimate) | runs DeepSeek V4.1 Flash 3-bit at ~26 tok/s (41 across 4 users); **4-bit = +$798 RAM**; CUDA. Loud, ~server power: closet/garage only |
 | 10GbE switch/cabling | *est* $150–400 | wire the nodes and the NAS |
+
+**R28 lessons for phase 3:**
+- A second Strix Halo over USB4 **mostly buys memory, not speed**: +23% decode, −13% prefill, ~9.2 Gbps real on a 40 Gbps link. Buy one for **concurrency** (separate agent pools), not to speed up one giant model.
+- For a resident **3–4-bit** giant model, the hybrid DDR4 node has the cheapest upgrade path.
+- On the phase-1 box, giant models stay **SSD-streamed or 1–2-bit**. Pick the bit width first: 2-bit gives one different token every ~11.
+- **Set the Linux GPU-memory kernel parameter** on the Strix Halo box (~120 GB GPU-usable).
 
 ## Running costs vs REQ-10 ($150–400/month)
 | Item | Monthly | Notes |

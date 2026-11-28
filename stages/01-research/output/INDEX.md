@@ -21,6 +21,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R02  128 GB boxes ......................... Strix Halo family, Halo Dev, GTR9 Pro, DGX Spark, Mac
 │   ├── R03  Kai video ............................ Qwen3.8-Flash-Next on 7 setups; Linux > Windows
 │   ├── R06  component prices ..................... 5090, 5060 Ti, 3090, DDR4/5, NVMe
+│   ├── R28  Kai: every route to 256 GB ........... bits > GB (2/3/4-bit = 91/95/98.5% match); Strix pair "mostly buys memory" (USB4 ~9.2 Gbps real); 3090 + 256 GB DDR4 EPYC ~$6k = 26 tok/s DeepSeek; API break-even 6–14 yr
 │   └── R13  financing + ≤ $3k hardware ........... LIVE: ACEMAGIC M1A PRO+ 128 GB no-SSD $2,999; ONEXStation $3,199; Bosgame $3,099 (US OOS); Affirm/store cards; laptop 32 GB max
 │
 ├── Models & training
@@ -72,6 +73,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R25](R25-vendor-vetting-financing.md) | 2026-11-28 | direct + second-hand | B02, budget |
 | [R26](R26-wider-platform-sweep.md) | 2026-11-28 | direct + second-hand | D-019 |
 | [R27](R27-inferssd-800b-article.md) | 2026-11-28 | direct (vendor article) | M09 |
+| [R28](R28-kai-256gb-routes-video.md) | 2026-11-28 | second-hand (YouTube captions) | M12 phase 3 |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**
