@@ -5,6 +5,7 @@ Researched: 2026-11-28 · Status: current · Provenance: direct (acemagic.com wa
 - AMD's price is **$3,999.99** (launch: [Tom's Hardware](https://www.tomshardware.com/desktops/mini-pcs/amd-challenges-nvidias-dgx-spark-with-usd3-999-ryzen-ai-halo-with-windows-11-support-strix-halo-desktop-undercuts-nvidia-by-usd700-packs-128gb-of-unified-memory),
   [HotHardware](https://hothardware.com/news/amd-ryzen-ai-halo-dev-kits-hit-retail-128gb-ram-3999-price-tag)), sold through **Micro Center** (initially exclusive, in-store pickup) at $3,999.99 (R13).
 - Amazon at ~$4,700 matches the pattern of **third-party reseller markups** already seen: eBay ~$4,380, Walmart $4,759, Newegg $4,999 (R02). The shared link's seller ID isn't Amazon's own.
+- **Windows 11 Pro SKU** at Micro Center ([711962](https://www.microcenter.com/product/711962/amd-ryzen-ai-halo-developer-platform-windows-11-pro)): same hardware as the Linux SKU (711961), same **$3,999.99** list (launch coverage). For this project, prefer the **Linux SKU** (AMD's preinstalled Linux AI stack); with the Windows SKU you'd reinstall Linux yourself. Store stock isn't readable automatically.
 - One report mentions lower configurations ($2,699 with 1 TB, $3,399 with 4 TB): **unverified**; check at Micro Center.
 
 ## ACEMAGIC M1A PRO+ (Ryzen AI Max+ 395, 128 GB)
