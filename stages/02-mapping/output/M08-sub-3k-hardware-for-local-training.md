@@ -59,6 +59,18 @@ That's the strongest answer available to the main A-risk (ROCm correctness on gf
 (~$1,000 over the cap); the Amazon price must be confirmed in the owner's cart (a $3,399.99 figure is unverified). Payment: 12 mo 0% ≈ $333/mo; 24 mo @15% ≈ $194/mo.
 Versus A ($2,999 + ~$650 SSD ≈ $3,650): F costs ~$350 more at list, and less if the $3,399.99 price is real.
 
+## Option G: Minisforum MS-S1 MAX 64 GB (Micro Center, owner find 2026-11-28)
+| Need | 64 GB MS-S1 MAX | 128 GB box (ACEMAGIC $2,999) |
+|---|---|---|
+| Overnight weight edit on a 30B MoE (~60 GB bf16 in RAM, M10/E10) | ✘ no headroom | ✔ |
+| Daily-driver model in memory (~94 GB) | ✘ | ✔ |
+| 6–8 agents on vLLM + memory services (~40–60 GB by day, M11) | tight, nothing left for night jobs | ✔ |
+| Giant-model expert cache | ~40 GB | ~100 GB |
+| Networking | **2 × 10GbE** (better) | check |
+| Price | ~$2,599–2,999 | $2,999 (+ SSD) |
+**Verdict:** half the memory for about the same price, and the RAM is soldered, so it can never grow. **Not a fit (D-020).** Its dual 10GbE and USB4 v2 are nice, and Micro Center is a good
+store if it stocks a **128 GB** unit (AMD Halo $3,999.99, or a 128 GB MS-S1 MAX; Newegg had that at $3,959).
+
 ## Recommendation (within the $3k main-purchase rule)
 **A: ACEMAGIC M1A PRO+ (Ryzen AI Max+ 395, 128 GB, no SSD) at $2,999** (live store price, in stock, 2026-11-27), plus your own NVMe.
 It's the only 128 GB box found under the cap. Runner-up if it sells out: ONEXStation 128 GB/1 TB at $3,199 ($199 over).
