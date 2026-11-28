@@ -53,6 +53,15 @@ and then as a second device. A DIY 5060 Ti in the desktop (~$800) gives the same
    (e.g. 2 × ACEMAGIC $2,999 = $5,998 + SSDs) pooled with colibri cluster or llama.cpp RPC over a wired link gives **256 GB** on one software stack.
 7. **Verdict:** buy the Halo (or ACEMAGIC) alone + a 4 TB NVMe. Add the WiCi later only if the wireless GPU becomes a goal (D-015).
 
+## Combo: laptop + WiCi One + ACEMAGIC 128 GB (owner question, 2026-11-28)
+- **The WiCi doesn't add memory to the laptop.** Driver mode lends the laptop a *remote GPU* (RTX 5060 Ti 16 GB) over Wi-Fi; the laptop's 32 GB RAM is unchanged.
+  LLMs over driver mode ran at 33–72% of native speed in WiCi's paper (R15). API mode serves models on the WiCi itself, and only tokens cross the Wi-Fi.
+- **Laptop agents can already use the ACEMAGIC the same way:** call its vLLM/colibri/InferSSD endpoints over the LAN or Tailscale. That's API-style access to **128 GB**, versus 16 GB + SSD on the WiCi.
+- **What WiCi uniquely adds:** a wireless GPU that laptop *apps and games* see as local (driver mode), and a second inference/media node with 16 GB VRAM.
+- **Cost:** $3,299 + $2,699 = **$5,998**. That's the same as **two 128 GB ACEMAGICs** (2 × $2,999 = $5,998; 256 GB, clusterable) and $952 short of a DGX Spark.
+  A wired CUDA helper (ACEMAGIC Intel + RTX 5060, $1,399, M12) costs $1,300 less.
+- **Verdict:** add WiCi only if a wireless GPU for laptop apps/games is a goal. For agents and memory, the ACEMAGIC alone already serves the laptop.
+
 ## Option F: AMD Ryzen AI Halo Dev Platform (owner shortlist, 2026-11-27)
 Same chip and memory as A (Ryzen AI Max+ 395, 128 GB), plus a 2 TB SSD and **AMD's own Linux image with its AI software stack preinstalled**.
 That's the strongest answer available to the main A-risk (ROCm correctness on gfx1151), because AMD ships and supports the stack. Cost: **$3,999.99 list**
