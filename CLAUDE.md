@@ -50,3 +50,4 @@ homelab-ai/
   Owner shortlist: WiCi One vs AMD Ryzen AI Halo Dev Platform (Amazon B0H5RNZ43D, $3,999.99 list). M08 option F; D-014 proposes Halo.
   Owner asked about 2× WiCi One: no multi-box pooling in WiCi; $5,398; not recommended (M08 E×2).
   Owner asked Halo + WiCi: no memory pooling; roles split only; $6,699 (M08 combo, D-015).
+- 2026-11-28 (session 4): Requirements refined (`_config/requirements.md`, D-016). Research R19–R24 (concurrency, orchestration, memory, NAS, Home Assistant, VPN), M11 architecture, M12 phases/costs, D-017/D-018, E11–E15.

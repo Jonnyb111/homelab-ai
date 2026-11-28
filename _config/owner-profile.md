@@ -8,7 +8,12 @@
 - Research is tracked in an ICM tree with live, dated sources.
 
 ## Budget rule
-- **Up to $3,000 for the main purchase, paid over time** (financing). Small extras (SSD, cables) may be on top.
+- **Phased** (2026-11-28): phase 1 ≤ $3,000 main purchase, financed; later phases as needs prove out (M12). Small extras may be on top.
+- **Running budget $150–400/month** (Claude API + electricity).
+
+## System requirements
+See `_config/requirements.md` (REQ-01…13): Claude orchestrator → local agents → external brain (memory + big model + self-improving model);
+6+ concurrent agents; 1 TB+ brain; 24/7 + remote via private VPN; NAS with RAID; Home Assistant from scratch; the owner builds the data-governance supervisor.
 
 ## Hardware owned (as of 2026-11-27)
 

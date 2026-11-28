@@ -29,6 +29,14 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R18  sleep-phase consolidation ............ Google sleep framework (new low-rank MoE experts + dreaming); Lee et al. SSM fast weights
 │   └── R11  local MoE training tooling ........... bf16 LoRA 30B-A3B ≈ 63–69 GB; MoE QLoRA WIP; gfx1151 _grouped_mm risk; GGUF round-trip
 │
+├── System requirements (2026-11-28)
+│   ├── R19  concurrent agent serving ............. vLLM wins at c≥8 on Strix Halo; llama.cpp HIP multi-slot corrupts output; Spark 116–153 tok/s @8
+│   ├── R20  orchestrator → local agents .......... Agent SDK subagents + per-subagent MCP; localagents bridge; no job queue (build one)
+│   ├── R21  external brain memory ................ Graphiti / mem0 / Letta; Qdrant / LanceDB / pgvector; hot index on NVMe, raw on NAS
+│   ├── R22  NAS + RAID ........................... UGREEN DXP4800 Plus 10GbE ~$584–730; 24 TB drives ~$33–36/TB; RAID is not backup
+│   ├── R23  home automation ...................... Home Assistant + official MCP server + Wyoming voice
+│   └── R24  24/7 + private VPN ................... Tailscale (6 users free), Headscale; UPS; ~$18/mo power
+│
 └── Front end
     └── R12  Claude front, local back ............. model IDs and prices; Agent SDK + local MCP; API MCP connector can't reach LAN; cost estimates
 ```
@@ -52,6 +60,12 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R15](R15-wici-dev-docs-and-paper.md) | 2026-11-27 | direct (dev portal + arXiv) | M09 |
 | [R17](R17-weight-space-programming.md) | 2026-11-27 | direct | M10 |
 | [R18](R18-sleep-phase-consolidation.md) | 2026-11-27 | direct | M10 |
+| [R19](R19-concurrent-agent-serving.md) | 2026-11-28 | direct + second-hand | M11, M12 |
+| [R20](R20-orchestrator-local-agents.md) | 2026-11-28 | direct + second-hand | M11 |
+| [R21](R21-external-brain-memory.md) | 2026-11-28 | second-hand | M11 |
+| [R22](R22-nas-raid-storage.md) | 2026-11-28 | second-hand | M12 |
+| [R23](R23-home-automation-stack.md) | 2026-11-28 | direct + second-hand | M11 |
+| [R24](R24-remote-access-247.md) | 2026-11-28 | second-hand | M11, M12 |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**

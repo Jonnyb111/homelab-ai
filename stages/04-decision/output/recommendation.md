@@ -14,6 +14,10 @@ Builds on: M06 (Jarvis), M07 (retraining loop), M08 (≤ $3k hardware), budget.m
    critic-made preference pairs → DPO → merge → GGUF → eval gate → deploy. It retrains a **30B-A3B specialist**; the 177B daily driver stays inference-only.
 4. **Engines:** sync your colibri fork (984 commits behind, v2.2.0 upstream). Use InferSSD for giant-model critic/jobs and colibri for gate, telemetry and tool-calling models.
 
+## System shape (2026-11-28)
+Claude orchestrates → local agents (6+ concurrent, vLLM) → external brain (memory + giant model + self-improving model). Build in phases (M11 architecture, M12 roadmap and costs).
+Running budget: Sonnet orchestrates, Opus for hard work, weight-edit runs weekly or via subscription, about $233–433/mo (M12).
+
 ## Do this in order
 | Step | What | Gate |
 |---|---|---|

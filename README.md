@@ -11,16 +11,16 @@ Agents start at [`CLAUDE.md`](CLAUDE.md), then [`CONTEXT.md`](CONTEXT.md).
 ```
 homelab-ai/
 ├── CLAUDE.md · CONTEXT.md            agent entry points (L0, L1)
-├── _config/                          owner profile, conventions
+├── _config/                          owner profile, conventions, requirements (REQ-01…13)
 ├── shared/glossary.md
 ├── setup/questionnaire.md            open questions
 └── stages/
-    ├── 01-research/output/           R01–R18: colibri ×2, InferSSD/WiCi ×6, hardware/prices ×4, models + training ×3, Claude front end · INDEX (tree)
-    ├── 02-mapping/output/            M01 colibri fit · M02 owned PCs · M03 WiCi variations · M04 critic loop · M05 models · M06 Jarvis · M07 retraining loop · M08 ≤$3k hardware · M09 tiered memory · M10 training while you sleep
+    ├── 01-research/output/           R01–R24: colibri ×2, InferSSD/WiCi ×6, hardware/prices ×4, models + training ×3, Claude front end · INDEX (tree)
+    ├── 02-mapping/output/            M01 colibri fit · M02 owned PCs · M03 WiCi variations · M04 critic loop · M05 models · M06 Jarvis · M07 retraining loop · M08 ≤$3k hardware · M09 tiered memory · M10 sleep training · M11 architecture · M12 phases
     ├── 03-budget/output/             budget.md
     ├── 04-decision/output/           recommendation.md · decision-log.md
     ├── 05-build/output/              B01 desktop node runbook
-    └── 06-benchmark/output/          results-log.md (experiments E1–E10)
+    └── 06-benchmark/output/          results-log.md (experiments E1–E15)
 ```
 
 **Start here:** [current recommendation](stages/04-decision/output/recommendation.md) ·

@@ -14,6 +14,9 @@
 | 10 | "INTEL #1" | Stray text copy | — |
 | — | WiCi | Interested in the wireless approach to Spark-class inference | M03, R09 |
 
+## Answered 2026-11-28 (system requirements)
+Brain role, privacy/governance, agent jobs, uptime, concurrency, brain size, home stack, running budget, hardware phasing, remote access, backups/NAS: see `_config/requirements.md`.
+
 ## Open
 1. **Desktop specs** (deferred: desktop is down). CPU, RAM size + type, motherboard, free M.2 slots, PSU watts, RTX 3060 12 GB or 8 GB.
 2. **Credit and financing preference:** store card with 12-month 0% (deferred interest), or Affirm with a fixed APR?
