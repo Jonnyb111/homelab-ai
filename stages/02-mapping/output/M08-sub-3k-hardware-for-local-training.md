@@ -80,6 +80,20 @@ Versus A ($2,999 + ~$650 SSD ≈ $3,650): F costs ~$350 more at list, and less i
 **Verdict:** half the memory for about the same price, and the RAM is soldered, so it can never grow. **Not a fit (D-020).** Its dual 10GbE and USB4 v2 are nice, and Micro Center is a good
 store if it stocks a **128 GB** unit (AMD Halo $3,999.99, or a 128 GB MS-S1 MAX; Newegg had that at $3,959).
 
+## Option H: ACEMAGIC F9A, Ryzen AI Max+ PRO 495, 192 GB ($6,499)
+| | M1A PRO+ 395, 128 GB ($3,299, 2 TB) | F9A PRO 495, 192 GB ($6,499, 2 TB) |
+|---|---|---|
+| Memory | 128 GB | **192 GB (+50%)** |
+| Memory bandwidth (the speed limit for LLMs) | ~256 GB/s | **up to 256 GB/s (vendor); 8533 vs 8000 MT/s ≈ +6–7% at most** |
+| GPU | 40 CU | 40 CU (8065S, up to 3.0 GHz) |
+| SSD slots | **3** | 2 |
+| Extras | — | OCuLink (external GPU possible), USB4 40 Gbps |
+| Availability | pre-order ~Dec 10 | pre-order mid-December, overseas warehouse |
+**Gains: capacity, not speed.** Tokens/s stay about the same. 192 GB lets you run the ~94 GB daily driver **and** a 30B weight edit at the same time; keep bigger models fully
+**resident** (e.g. ~130 GB Qwen3-235B-class 4-bit), which avoids SSD streaming and its wear (R27); give giant models a ~150 GB expert cache; and fit more agent KV cache.
+**Cost:** +$3,200, about 2× the price, and $3,499 over the cap. For about the same money, **2× M1A 128 GB ($5,998)** gives 256 GB plus **double the compute and bandwidth** (better for 6+ agents),
+but split across two boxes. A **DGX Spark ($6,950)** gives CUDA. **Verdict:** not worth it for this plan's budget (D-021). Reconsider only if one huge model must stay resident in a single box.
+
 ## Recommendation (within the $3k main-purchase rule)
 **A: ACEMAGIC M1A PRO+ (Ryzen AI Max+ 395, 128 GB, no SSD) at $2,999** (live store price, in stock, 2026-11-27), plus your own NVMe.
 It's the only 128 GB box found under the cap. Runner-up if it sells out: ONEXStation 128 GB/1 TB at $3,199 ($199 over).

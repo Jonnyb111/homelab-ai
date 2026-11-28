@@ -61,3 +61,4 @@ homelab-ai/
   Owner asked 2× ACEMAGIC: the second variant is the Intel i9 + RTX 5060 32 GB box ($1,399); optional phase-2 CUDA media worker, overlaps the laptop (M12).
   Owner asked laptop + WiCi + ACEMAGIC: WiCi adds no laptop memory; laptop agents use the ACEMAGIC over LAN; $5,998 = 2× ACEMAGIC 128 GB (M08 combo).
   R27 WiCi 800B article: SSD read-disturb wear → run 24/7 work on memory-resident models; giant SSD-streamed models only when needed; 4 TB TLC model drive as a consumable (M09 3c).
+  F9A PRO 495 192 GB ($6,499 pre-order): capacity not speed; not worth 2× price (M08 option H, D-021).
