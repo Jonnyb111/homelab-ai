@@ -56,3 +56,4 @@ homelab-ai/
   AMD Halo Windows 11 Pro SKU (Micro Center 711962): same hardware/price as Linux SKU; prefer Linux SKU (R25).
   NIMO Mini 395 128 GB: $3,499.99+ on nimopc.com (Amazon B0H9R6V66F price unknown); fits specs, $500 over ACEMAGIC (R13).
   R26 wider sweep: no better platform at budget; ACEMAGIC stays the pick.
+  Refurbished Beelink GTR9 Pro on eBay (206697600813, the owner's original listing): comparable to ACEMAGIC if price ≤ ~$3,300 with returns + warranty (R13).
