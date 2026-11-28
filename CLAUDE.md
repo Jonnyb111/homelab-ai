@@ -57,3 +57,4 @@ homelab-ai/
   NIMO Mini 395 128 GB: $3,499.99+ on nimopc.com (Amazon B0H9R6V66F price unknown); fits specs, $500 over ACEMAGIC (R13).
   R26 wider sweep: no better platform at budget; ACEMAGIC stays the pick.
   Refurbished Beelink GTR9 Pro on eBay (206697600813, the owner's original listing): comparable to ACEMAGIC if price ≤ ~$3,300 with returns + warranty (R13).
+  Distributed inference: ACEMAGIC 2×2.5GbE + USB4 + 3 M.2 slots vs Beelink 2×10GbE; both can cluster (USB4 point-to-point or an M.2 10GbE adapter on ACEMAGIC); phase-3 concern only (R13).

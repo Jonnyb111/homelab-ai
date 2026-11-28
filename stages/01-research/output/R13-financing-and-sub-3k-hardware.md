@@ -9,6 +9,8 @@ Researched: 2026-11-27 · Status: current (prices stale after ~2026-12-27) · Pr
 | Box (Ryzen AI Max+ 395) | Config | Price | Was | In stock (US) | Store |
 |---|---|---:|---:|---|---|
 | **ACEMAGIC M1A PRO+** | **128 GB, no SSD (add your own)** | **$2,999** | $3,299 | ✔ | [acemagic.com/products/m1a-395](https://acemagic.com/products/m1a-395) |
+> **ACEMAGIC M1A PRO+ (395) ports** (product page, read 2026-11-28): **2 × 2.5GbE**, USB4 Type-C (front/rear) + Thunderbolt 4 listed, **three PCIe 4.0×4 M.2 slots (up to 12 TB)**, internal room for M.2 adapters (OCuLink, 10Gb fiber). Beelink GTR9 Pro: **2 × 10GbE** (R02).
+
 | ACEMAGIC M1A PRO+ | 128 GB + 2 TB | $3,299 | $3,699 | ✔ | same |
 | ACEMAGIC F9A | 128 GB + 2 TB | $3,299 | $3,899 | ✔ | [acemagic.com](https://acemagic.com/products/acemagic-f9a-395-minipc) |
 | Bosgame M5 | 128 GB + 2 TB | $3,099 | — | **✘ US** (✔ EU/UK/AU) | [bosgame.com](https://www.bosgame.com/products/bosgame-m5-ai-mini-desktop-ryzen-ai-max-395-96gb-128gb-2tb) |
