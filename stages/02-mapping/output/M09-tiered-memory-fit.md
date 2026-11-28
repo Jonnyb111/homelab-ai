@@ -50,6 +50,15 @@ WiCi One base, and it's the same class of machine as the DGX Spark that produced
 Net result: **unknown until measured.** E8 must log hit rate, SSD GB/s and tok/s, including a topic-switch test. Mitigation on Strix Halo:
 a second NVMe (colibri mirrors / multiple InferSSD expert sources) and InferSSD's aligned expert packs.
 
+## 3c. SSD wear budget (R27): design rule for 24/7
+- **Streaming a giant MoE from SSD all day wears the drive through read disturb**, even with no writes. Our worked examples: months to a few years per 4 TB TLC drive under heavy 24/7 use, and far worse on QLC.
+- **Design rule:**
+  1. Run the **24/7 work** (agents, the shorts pipeline) on **memory-resident models** (Qwen3.6-35B / Qwen3.8-Flash-Next / gpt-oss-120B), which do **zero SSD streaming**.
+  2. Use **SSD-streamed giant models only when needed** (gated reviews, hard planning, nightly jobs).
+  3. **TLC with DRAM only, never QLC.** Spread reads across drives (the ACEMAGIC's 3 M.2 slots, colibri mirrors).
+  4. Treat the model NVMe as a **consumable** (~$650 per 4 TB) and watch SMART/health counters.
+- **Storage sizing:** DeepSeek V4.1 GGUF ~473 GiB (+~269 GiB optional pack). A 2 TB system drive is tight with the OS + daily models + one giant model, so plan a dedicated **4 TB model drive**.
+
 ## 4. What to borrow from WiCi
 | WiCi feature | Use it? | How |
 |---|---|---|

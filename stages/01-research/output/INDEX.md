@@ -14,6 +14,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R04  WiCi One summary
 │   ├── R09  WiCi One deep dive ................... Wi-Fi 7 4×4 320 MHz ~11.5 Gbps; driver/API modes; official: $3,499 − $800 = $2,699 (5060 Ti, 1 TB, Core 3 100U); NetworkChuck video
 │   ├── R16  NetworkChuck video, claim by claim ... 4 SSD tricks match InferSSD; ~1 GB/token from SSD; 15→3–4 tok/s on topic switch; park 17 s→4 s
+│   ├── R27  WiCi 800B InferSSD article ........... DeepSeek GGUF ~473 GiB (+269 GiB pack); read-disturb SSD wear: heavy 24/7 streaming can wear a TLC drive in months–years
 │   └── R15  WiCi dev docs + arXiv paper .......... API path: weights stay on box (SSD Llama + Multitask Scheduler); driver path: CUDA remoting, 33–72% native
 │
 ├── Hardware & prices
@@ -70,6 +71,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R24](R24-remote-access-247.md) | 2026-11-28 | second-hand | M11, M12 |
 | [R25](R25-vendor-vetting-financing.md) | 2026-11-28 | direct + second-hand | B02, budget |
 | [R26](R26-wider-platform-sweep.md) | 2026-11-28 | direct + second-hand | D-019 |
+| [R27](R27-inferssd-800b-article.md) | 2026-11-28 | direct (vendor article) | M09 |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**
