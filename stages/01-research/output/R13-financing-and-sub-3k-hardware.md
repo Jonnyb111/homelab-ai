@@ -78,6 +78,19 @@ Ship date for the M1A PRO+ isn't in the store data (an earlier listing said preo
 | $3,299 (ACEMAGIC 2 TB) | $275/mo | $160/mo (total $3,839) | $184/mo (total $4,427) |
 | $3,999 (AMD Halo / MS-S1 MAX) | $333/mo | $194/mo (total $4,654) | $224/mo (total $5,366) |
 
+**Affirm check, 2026-11-29** (live pages in a headless browser):
+
+| Store | Box | Price | Affirm? | Other pay-over-time |
+|---|---|---:|---|---|
+| **Micro Center** | AMD Ryzen AI Halo (Linux) | $3,999.99, **in-store pickup only**, limit 2 | **Yes**: "0% APR or as low as $130/mo with Affirm" on the page | Insider card |
+| **Minisforum store** (direct) | MS-S1 MAX 128 GB / 2 TB, 4 TB | **$3,959 / $4,199**, in stock | **Yes**: Affirm messaging on the product page | PayPal installments, Klarna, Zip |
+| **GMKtec store** | EVO-X3 128 GB | $3,799.99 / $3,999.99 | **Yes**: Affirm in the accepted-payments list | Klarna, Zip, PayPal |
+| ACEMAGIC store | M1A PRO+ 128 GB | $2,999 / $3,299 | **No** | PayPal (installments) only |
+| NIMO store | NIMO Mini 395 | (R13 above) | **No** | Klarna, Afterpay, Zip, PayPal |
+| Newegg, Best Buy, Amazon | various | — | not checked (pages blocked the browser); Newegg lists Affirm store-wide (table above) | — |
+
+Affirm's own app/virtual card can also pay at stores without the integration (e.g. ACEMAGIC), subject to Affirm approval.
+
 **Any store:** PayPal Pay Monthly (R25) at PayPal checkouts. **Klarna "one-time card"** (monthly financing, or bi-weekly with a fee; [Klarna](https://www.klarna.com/us/shopping/mi/317481/GMKtec/)) and Affirm's virtual card can pay at stores that don't offer financing themselves.
 **Best Buy Marketplace caveat:** Marketplace items are excluded from Best Buy's extended returns and protection plans ([Geek Squad terms](https://storage.bestbuy.com/geeksquad/terms/bestbuy_total/bby_total_2025_05_11_to_present_english.pdf)). Financing eligibility for Marketplace items is unconfirmed.
 **Avoid lease-to-own** (Acima, Katapult, Snap): no credit check, but the total cost is often far above the price.

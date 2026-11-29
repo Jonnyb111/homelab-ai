@@ -67,3 +67,4 @@ homelab-ai/
 - 2026-11-29: Owner can't pay for ACEMAGIC directly. R13 adds 128 GB boxes with pay-over-time: Best Buy NIMO 2 TB $2,799 / GEEKOM $2,999 (12-mo card financing, Marketplace caveat), Newegg Bosgame $2,999, Klarna/Affirm virtual cards.
   GMKtec EVO-X3 128 GB: $3,799.99 (2 TB) / $3,999.99 (4 TB); same chip, 1 × 2.5GbE, OCuLink, 7-day returns; worse value than the NIMO at Best Buy ($2,799) (R13).
   Owner: NIMO at Best Buy is now ~$3,800 (the $2,799 was stale), MS-S1 MAX ~$4k. Live: ACEMAGIC still $2,999/$3,299 with a PayPal installments button; Bosgame US out of stock (R13).
+  Affirm check: yes at Micro Center (AMD Halo $3,999.99, "0% APR or from $130/mo", pickup only), Minisforum direct (MS-S1 MAX $3,959), GMKtec (EVO-X3 $3,799.99); no at ACEMAGIC (PayPal only) or NIMO (R13).
