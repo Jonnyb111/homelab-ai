@@ -69,6 +69,15 @@ Ship date for the M1A PRO+ isn't in the store data (an earlier listing said preo
 | Minisforum MS-S1 MAX, 128 GB / 2 TB | Amazon | $3,959 | Amazon installment widget present (terms not parsed) | [Amazon](https://www.amazon.com/dp/B0G31Z6WQ7) |
 | AMD Ryzen AI Halo | Micro Center | $3,999.99 | Affirm / Insider card (store-wide); in-store pickup | [AMD blog](https://www.amd.com/en/blogs/2026/amd-ryzen-ai-halo-now-available-at-micro-center.html) |
 
+> **Update 2026-11-29 (owner + live check):** the Best Buy NIMO $2,799 above was a **stale snapshot**. The owner sees it at **~$3,800**, and the MS-S1 MAX at **~$4,000**.
+> Live store JSON on the same day: **ACEMAGIC M1A PRO+ still $2,999 (no SSD) / $3,299 (2 TB), in stock**, and its product page has a **PayPal button with an installments panel**. Bosgame M5 128 GB is $3,099 and **out of stock in the US**. Newegg and Framework pages blocked the check.
+> So the market for a financed 128 GB box is ~$3,800–4,000. ACEMAGIC is ~$700–1,000 cheaper if it can be financed through PayPal or a general-purpose card.
+
+| Financed amount | 12 mo @ 0% | 24 mo @ 15% APR | 24 mo @ 30% APR |
+|---|---:|---:|---:|
+| $3,299 (ACEMAGIC 2 TB) | $275/mo | $160/mo (total $3,839) | $184/mo (total $4,427) |
+| $3,999 (AMD Halo / MS-S1 MAX) | $333/mo | $194/mo (total $4,654) | $224/mo (total $5,366) |
+
 **Any store:** PayPal Pay Monthly (R25) at PayPal checkouts. **Klarna "one-time card"** (monthly financing, or bi-weekly with a fee; [Klarna](https://www.klarna.com/us/shopping/mi/317481/GMKtec/)) and Affirm's virtual card can pay at stores that don't offer financing themselves.
 **Best Buy Marketplace caveat:** Marketplace items are excluded from Best Buy's extended returns and protection plans ([Geek Squad terms](https://storage.bestbuy.com/geeksquad/terms/bestbuy_total/bby_total_2025_05_11_to_present_english.pdf)). Financing eligibility for Marketplace items is unconfirmed.
 **Avoid lease-to-own** (Acima, Katapult, Snap): no credit check, but the total cost is often far above the price.

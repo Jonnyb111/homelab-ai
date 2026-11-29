@@ -66,3 +66,4 @@ homelab-ai/
   R28 Kai 256 GB video: bits > GB; Strix pair mostly buys memory (USB4 ~9.2 Gbps real); hybrid 3090 + DDR4 EPYC ~$6k = phase-3 giant-model option (M12, D-023).
 - 2026-11-29: Owner can't pay for ACEMAGIC directly. R13 adds 128 GB boxes with pay-over-time: Best Buy NIMO 2 TB $2,799 / GEEKOM $2,999 (12-mo card financing, Marketplace caveat), Newegg Bosgame $2,999, Klarna/Affirm virtual cards.
   GMKtec EVO-X3 128 GB: $3,799.99 (2 TB) / $3,999.99 (4 TB); same chip, 1 × 2.5GbE, OCuLink, 7-day returns; worse value than the NIMO at Best Buy ($2,799) (R13).
+  Owner: NIMO at Best Buy is now ~$3,800 (the $2,799 was stale), MS-S1 MAX ~$4k. Live: ACEMAGIC still $2,999/$3,299 with a PayPal installments button; Bosgame US out of stock (R13).
