@@ -57,6 +57,21 @@ Ship date for the M1A PRO+ isn't in the store data (an earlier listing said preo
 | Best Buy | Affirm, incl. **0% APR promos on select items**; store card | | [Gerald guide](https://joingerald.com/learn/buy-now-pay-later/best-electronics-affirm-financing-2026) |
 | Amazon, vendor stores (OneXPlayer, ACEMAGIC, Bosgame, GMKtec) | Not verified | Check at checkout (often PayPal Pay Later / Affirm / Klarna) | — |
 
+### 128 GB boxes sold where pay-over-time is offered (search snapshots 2026-11-29; live pages block automated reads, so confirm price, seller and "Finance options" on the page)
+| Box | Store | Price | Financing shown | Source |
+|---|---|---:|---|---|
+| NIMO Mini 395, 128 GB / 2 TB | Best Buy (likely **Marketplace** seller) | **$2,799** | "$233.25/mo, 12-month financing" (My Best Buy card, Citi, deferred interest) | [Best Buy](https://www.bestbuy.com/product/nimo-mini-pc-desktop-amd-ryzen-ai-max-395-128gb-lpddr5-8000mhz-ram-2tb-ssd-radeon-8060s-4k-usb4-0-bt5-2-wifi7-5-1ghz-silver/JJGHQYTG5H) |
+| NIMO Mini 395, 128 GB, Linux preinstalled, 1 TB / 4 TB | Best Buy | not shown | same card | [1 TB](https://www.bestbuy.com/product/nimo-mini-pc-amd-ryzen-ai-max-395-16c-pre-installed-linux-os-128gb-lpddr5x-8000mhz-1tb-radeon-8060s-40cu-dual-usb4-white/JJGHQYV7KL/sku/12884007) · [4 TB](https://www.bestbuy.com/product/nimo-mini-pc-amd-ryzen-ai-max-395-16c-pre-installed-linux-os-128gb-lpddr5x-8000mhz-4tb-radeon-8060s-40cu-dual-usb4-white/JJGHQYV7WC/sku/12884010) |
+| GEEKOM A9 Mega, 128 GB / 2 TB | Best Buy (Marketplace) | $2,999 (white $3,199) | "$249.92/mo, 12-month financing" | [Best Buy](https://www.bestbuy.com/product/geekom-a9-mega-mini-pc-amd-ryzen-ai-max-series-395-processor-radeon-8060s-graphics128gb-quad-channel-ram-2tb-ssd-storage-silver/J3GW668YJL) |
+| ASUS ROG Flow Z13 (laptop/tablet), 128 GB / 1 TB | Best Buy | $2,799.99 (Cyber Monday snapshot) | same card | [Best Buy](https://www.bestbuy.com/product/asus-rog-flow-z13-13-4-2-5k-180hz-touch-screen-gaming-laptop-copilot-pc-amd-ryzen-ai-max-395-128gb-ram-1tb-ssd-off-black/JJGGLHC84R) |
+| Bosgame M5, 128 GB / 2 TB | Newegg | $2,999 | Affirm / Newegg store card (R13 table above), not confirmed on this listing | [Newegg](https://www.newegg.com/p/2W1-003S-00009) |
+| Minisforum MS-S1 MAX, 128 GB / 2 TB | Amazon | $3,959 | Amazon installment widget present (terms not parsed) | [Amazon](https://www.amazon.com/dp/B0G31Z6WQ7) |
+| AMD Ryzen AI Halo | Micro Center | $3,999.99 | Affirm / Insider card (store-wide); in-store pickup | [AMD blog](https://www.amd.com/en/blogs/2026/amd-ryzen-ai-halo-now-available-at-micro-center.html) |
+
+**Any store:** PayPal Pay Monthly (R25) at PayPal checkouts. **Klarna "one-time card"** (monthly financing, or bi-weekly with a fee; [Klarna](https://www.klarna.com/us/shopping/mi/317481/GMKtec/)) and Affirm's virtual card can pay at stores that don't offer financing themselves.
+**Best Buy Marketplace caveat:** Marketplace items are excluded from Best Buy's extended returns and protection plans ([Geek Squad terms](https://storage.bestbuy.com/geeksquad/terms/bestbuy_total/bby_total_2025_05_11_to_present_english.pdf)). Financing eligibility for Marketplace items is unconfirmed.
+**Avoid lease-to-own** (Acima, Katapult, Snap): no credit check, but the total cost is often far above the price.
+
 "Special financing" on store cards is usually **deferred interest**: if the balance isn't fully paid by the end of the promo, interest is charged back to the purchase date.
 
 ## Payment math (for planning; actual APR depends on credit)

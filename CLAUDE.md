@@ -64,3 +64,4 @@ homelab-ai/
   F9A PRO 495 192 GB ($6,499 pre-order): capacity not speed; not worth 2× price (M08 option H, D-021).
   MS-S1 MAX 128 GB on Amazon ($3,959): same speed as ACEMAGIC, better I/O, +$660; alternative, not default (M08 G2, D-022).
   R28 Kai 256 GB video: bits > GB; Strix pair mostly buys memory (USB4 ~9.2 Gbps real); hybrid 3090 + DDR4 EPYC ~$6k = phase-3 giant-model option (M12, D-023).
+- 2026-11-29: Owner can't pay for ACEMAGIC directly. R13 adds 128 GB boxes with pay-over-time: Best Buy NIMO 2 TB $2,799 / GEEKOM $2,999 (12-mo card financing, Marketplace caveat), Newegg Bosgame $2,999, Klarna/Affirm virtual cards.
