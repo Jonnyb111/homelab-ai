@@ -18,3 +18,13 @@ feeding local worker processes, exposed to Claude as MCP tools (`submit_job`, `j
 - The **orchestrator** (Claude via the Agent SDK) runs on the always-on box, as a service, not on the laptop, so it's reachable 24/7 over the VPN.
 - **Agent registry:** one folder per agent/tool (manifest + MCP server). New owner projects register by adding a manifest. This mirrors the ICM convention.
 - **Governance hook (REQ-03):** every call that sends data to Claude passes through one local function/proxy (`gate(payload) → allow/redact/deny`). The owner implements it later.
+
+## Hermes Agent and n8n with a local server (2026-11-30)
+- **Hermes Agent (Nous Research):** uses any **local OpenAI-compatible endpoint**: vLLM (`http://localhost:8000/v1`, key blank), Ollama (`:11434/v1`), LM Studio, llama.cpp. Choose "Custom endpoint" (or `hermes --provider custom --model <id>`); the model list comes from `/v1/models`.
+  - Playbooks exist from NVIDIA ([DGX Spark/Station](https://build.nvidia.com/playbooks/hermes-agent), vLLM 0.31, validated 2026-10-21) and **AMD ROCm** ([ATOM guide](https://rocm.docs.amd.com/projects/atom/en/main/hermes_agent_guide.html), [AMD Developer Cloud + vLLM](https://www.amd.com/en/developer/resources/technical-articles/2026/deploying-hermes-agent-for-free-on-amd-developer-cloud-with-open.html)).
+  - [Ollama integration](https://docs.ollama.com/integrations/hermes.md).
+- **n8n (self-hosted, Docker):**
+  - Local models go through the **OpenAI Chat Model node with a custom base URL** (vLLM / Ollama `/v1`; from Docker use `host.docker.internal`).
+  - The **Ollama Model node has no tool support**, so it can't drive the AI Agent node; use it only with Basic LLM Chain ([guide](https://massivegrid.com/blog/n8n-flowise-local-llm-instead-of-api/)).
+  - Reported problems: AI Agent node + some OpenAI-compatible servers ([vLLM thread](https://community.n8n.io/t/ai-agent-node-doesnt-work-with-vllm-openai-api/139060), [llama-cpp-python 404s](https://community.n8n.io/t/feature-request-help-need-a-generic-http-chat-model-node-to-connect-llama-cpp-python-to-ai-agent-openai-node-throws-404/226146)). Tool calling needs the server's tool-call parser enabled.
+  - The Anthropic Chat Model node is supported for Claude.

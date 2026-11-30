@@ -72,3 +72,4 @@ homelab-ai/
   Weak-yen check (¥159.54/USD): JP prices for the same boxes ≈ US prices or higher with 10% tax; import duty, no warranty/returns/financing → not cheaper (R13).
   R25: AMD Halo vs MS-S1 MAX 128 GB review comparison (same speed; Halo = preinstalled AMD stack + Micro Center 0% Affirm + in-person returns; MS-S1 = more I/O, 2×10GbE, PCIe slot).
   Owner found MS-S1 MAX 128 GB at Micro Center (702314): $3,599.99, 0% APR Affirm, pickup → D-025 supersedes D-024 (now the pick over the AMD Halo).
+  R20: Hermes Agent + n8n work with the box via a local OpenAI-compatible endpoint (vLLM/Ollama); AMD ROCm has a Hermes Agent guide; n8n Ollama node lacks tools → use the OpenAI Chat Model node.
