@@ -37,6 +37,22 @@ Ship date for the M1A PRO+ isn't in the store data (an earlier listing said preo
 | Bosgame M5 128 GB/2 TB | $2,399 in **March 2026 (stale)**; ~$3,300+ now | | [Liliputing](https://liliputing.com/more-ryzen-ai-max-395-mini-pcs-with-128gb-are-now-available-if-you-can-afford-one/) |
 | ACEMAGIC F9A / MOGINSOK MG01 | $3,299 (BF) | $299 over the cap | R02 |
 
+## Buying from Japan (weak yen check, 2026-11-30)
+Rate **¥159.54/USD** ([open.er-api.com](https://open.er-api.com/v6/latest/USD), 2026-11-30). Japanese prices include 10% consumption tax; read from the brands' JP stores (store JSON).
+
+| Box (128 GB / 2 TB) | JP price | = USD with tax | USD without tax | US price | Difference (without tax) |
+|---|---:|---:|---:|---:|---:|
+| ACEMAGIC M1A PRO+ ([acemagic.jp](https://acemagic.jp)) | ¥549,800 | $3,446 | $3,133 | $3,299 | −$166 |
+| GMKtec EVO-X2 ([jp.gmktec.com](https://jp.gmktec.com)) | ¥583,000 | $3,654 | $3,322 | $3,650 | −$328 |
+| GMKtec EVO-X3 (same store) | ¥607,999 | $3,811 | $3,465 | $3,800 | −$335 |
+| MS-S1 MAX ([minisforum.jp](https://www.minisforum.jp)) | ¥691,999 | $4,337 | $3,943 | $3,959 | −$16 |
+
+**Takeaways:**
+- **The weak yen is already priced in.** The yen-priced boxes cost about the same as in the US, or more once the 10% tax is included.
+- The tax-free figure assumes an export sale, which online JP stores generally don't offer (tax-free shopping is in person).
+- Buying from Japan also adds forwarding/shipping, US import duty (based on **country of origin: China**, not Japan), no US warranty, impractical returns, and no US financing (no Affirm/PayPal Pay Monthly on JP stores).
+- **Not cheaper.**
+
 ## GPUs and parts for the owned desktop
 | Part | Price | Source |
 |---|---|---|

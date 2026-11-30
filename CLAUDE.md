@@ -69,3 +69,4 @@ homelab-ai/
   Owner: NIMO at Best Buy is now ~$3,800 (the $2,799 was stale), MS-S1 MAX ~$4k. Live: ACEMAGIC still $2,999/$3,299 with a PayPal installments button; Bosgame US out of stock (R13).
   Affirm check: yes at Micro Center (AMD Halo $3,999.99, "0% APR or from $130/mo", pickup only), Minisforum direct (MS-S1 MAX $3,959), GMKtec (EVO-X3 $3,799.99); no at ACEMAGIC (PayPal only) or NIMO (R13).
 - 2026-11-30: D-024: Affirm pick = AMD Halo at Micro Center (if 0% APR + pickup) else MS-S1 MAX direct from Minisforum ($3,959).
+  Weak-yen check (¥159.54/USD): JP prices for the same boxes ≈ US prices or higher with 10% tax; import duty, no warranty/returns/financing → not cheaper (R13).
