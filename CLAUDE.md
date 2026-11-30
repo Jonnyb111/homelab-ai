@@ -71,3 +71,4 @@ homelab-ai/
 - 2026-11-30: D-024: Affirm pick = AMD Halo at Micro Center (if 0% APR + pickup) else MS-S1 MAX direct from Minisforum ($3,959).
   Weak-yen check (¥159.54/USD): JP prices for the same boxes ≈ US prices or higher with 10% tax; import duty, no warranty/returns/financing → not cheaper (R13).
   R25: AMD Halo vs MS-S1 MAX 128 GB review comparison (same speed; Halo = preinstalled AMD stack + Micro Center 0% Affirm + in-person returns; MS-S1 = more I/O, 2×10GbE, PCIe slot).
+  Owner found MS-S1 MAX 128 GB at Micro Center (702314): $3,599.99, 0% APR Affirm, pickup → D-025 supersedes D-024 (now the pick over the AMD Halo).

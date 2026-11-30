@@ -101,7 +101,8 @@ Rate **¥159.54/USD** ([open.er-api.com](https://open.er-api.com/v6/latest/USD),
 | **Micro Center** | AMD Ryzen AI Halo (Linux) | $3,999.99, **in-store pickup only**, limit 2 | **Yes**: "0% APR or as low as $130/mo with Affirm" on the page | Insider card |
 | **Minisforum store** (direct) | MS-S1 MAX 128 GB / 2 TB, 4 TB | **$3,959 / $4,199**, in stock | **Yes**: Affirm messaging on the product page | PayPal installments, Klarna, Zip |
 | **GMKtec store** | EVO-X3 128 GB | $3,799.99 / $3,999.99 | **Yes**: Affirm in the accepted-payments list | Klarna, Zip, PayPal |
-| Micro Center | MS-S1 MAX **64 GB** / 2 TB (product 711753) | $2,999.99, ships in 5–7 days, limited availability (live 2026-11-30) | Yes: "0% APR or as low as $139/mo" | **64 GB, rejected (D-020)**. Micro Center search shows no 128 GB MS-S1 MAX |
+| **Micro Center** | **MS-S1 MAX 128 GB / 2 TB** (product [702314](https://www.microcenter.com/product/702314/minisforum-ms-s1-max-next-gen-ai-workstation), store SKU 937524) | **$3,599.99** (save $400 from $3,999.99), **in-store pickup only** (live 2026-11-30) | **Yes: "0% APR or as low as $117/mo"** | 128 GB, dual 10GbE. **Cheapest 128 GB + 0% Affirm option found** |
+| Micro Center | MS-S1 MAX **64 GB** / 2 TB (product 711753) | $2,999.99, ships in 5–7 days, limited availability (live 2026-11-30) | Yes: "0% APR or as low as $139/mo" | **64 GB, rejected (D-020)**. (Micro Center's site search missed the 128 GB listing; the owner found it, see the row above) |
 | ACEMAGIC store | M1A PRO+ 128 GB | $2,999 / $3,299 | **No** | PayPal (installments) only |
 | NIMO store | NIMO Mini 395 | (R13 above) | **No** | Klarna, Afterpay, Zip, PayPal |
 | Newegg, Best Buy, Amazon | various | — | not checked (pages blocked the browser); Newegg lists Affirm store-wide (table above) | — |
