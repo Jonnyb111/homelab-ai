@@ -74,3 +74,4 @@ homelab-ai/
   Owner found MS-S1 MAX 128 GB at Micro Center (702314): $3,599.99, 0% APR Affirm, pickup → D-025 supersedes D-024 (now the pick over the AMD Halo).
   R20: Hermes Agent + n8n work with the box via a local OpenAI-compatible endpoint (vLLM/Ollama); AMD ROCm has a Hermes Agent guide; n8n Ollama node lacks tools → use the OpenAI Chat Model node.
   Cyber Monday re-check 05:03 UTC: no price changes; ACEMAGIC code M1APRO395 = −$200 (no Affirm); Micro Center MS-S1 MAX 128 GB $3,599.99 0% Affirm remains the pick (R13).
+  Re-check 14:59 UTC: no price changes; Minisforum code MSBFCM100 (−3% ≥ $2,500) → ~$3,840, still above Micro Center $3,599.99 (R13).

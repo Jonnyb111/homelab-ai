@@ -111,6 +111,9 @@ Rate **¥159.54/USD** ([open.er-api.com](https://open.er-api.com/v6/latest/USD),
 - ACEMAGIC promo: code **M1APRO395** = $200 off the 128 GB / 2 TB, Nov 4 – Dec 8 ([ACEMAGIC blog](https://acemagic.com/blogs/about-ace-mini-pc/black-friday-2026-acemagic-price-history)), which would make it ~$3,099. Still **no Affirm** (PayPal only).
 - **Best 128 GB + Affirm option is unchanged:** Micro Center MS-S1 MAX 128 GB, $3,599.99, 0% APR, pickup.
 
+**Re-check 2026-11-30 14:59 UTC:** still no price changes.
+- Minisforum added a Cyber Monday page: code **MSBFCM100** = extra 3% off orders ≥ $2,500 on eligible products ([page](https://store.minisforum.com/pages/minisforum-black-friday)), plus 50% off selected add-ons. On the MS-S1 MAX 128 GB that's ~$3,840 (if eligible), **still above Micro Center's $3,599.99**.
+
 Affirm's own app/virtual card can also pay at stores without the integration (e.g. ACEMAGIC), subject to Affirm approval.
 
 **Any store:** PayPal Pay Monthly (R25) at PayPal checkouts. **Klarna "one-time card"** (monthly financing, or bi-weekly with a fee; [Klarna](https://www.klarna.com/us/shopping/mi/317481/GMKtec/)) and Affirm's virtual card can pay at stores that don't offer financing themselves.
