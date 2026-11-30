@@ -27,3 +27,15 @@ Researched: 2026-11-28 · Status: current · Provenance: direct (acemagic.com wa
 | Micro Center (AMD Halo) | Affirm; Insider credit card | R13 |
 Whether ACEMAGIC's checkout offers PayPal Pay Later wasn't confirmed in the store data. Check at checkout.
 **Example:** $2,999 over 24 months is ~$145/mo at 15% APR, ~$168/mo at 30% APR, ~$177/mo at 35.99% APR (R13 math).
+
+## AMD Ryzen AI Halo vs Minisforum MS-S1 MAX 128 GB: what the reviews say (2026-11-30)
+Same chip (Ryzen AI Max+ 395), same 128 GB / ~256 GB/s, so token generation speed is the same. The differences:
+
+| | AMD Ryzen AI Halo | Minisforum MS-S1 MAX |
+|---|---|---|
+| Power | 120 W TDP; boost 140 W drops to 120 W after ~5 min; under 200 W at the wall ([Linux Compatible](https://www.linuxcompatible.org/story/amd-ryzen-ai-halo-the-pocketsized-developer-kit-for-local-llms/), LTT via [Gigazine](https://gigazine.net/gsc_news/en/20260707-amd-ryzen-ai-halo)); idle 11–13 W ([STH](https://www.servethehome.com/amd-ryzen-ai-halo-developer-system-review-amd-goes-for-local-ai/)) | Performance mode, internal PSU; STH: "the best Ryzen AI Max mini PC yet" ([STH](https://www.servethehome.com/minisforum-ms-s1-max-review-the-best-ryzen-ai-max-mini-pc-yet/)) |
+| Noise | Split: [Tom's](https://www.tomshardware.com/pc-components/gpus/embargo-mon-july-6-8am-pt-1100-edt-amd-ryzen-ai-halo-review) says blowers are audible even at idle and louder than a GB10 under load; [HotHardware](https://hothardware.com/reviews/amd-ryzen-ai-halo-hands-on-review?page=4) and LTT say mild | Fans ramp under load; BIOS 1.03 made idle much quieter; tunable in UEFI ([Notebookcheck](https://www.notebookcheck.net/Minisforum-MS-S1-Max-mini-PC-review-Performance-modes-compared-performance-balanced-quiet.1126035.0.html)); STH "not loud" |
+| Network / ports | **1 × 10GbE**, 2 × USB4, 1 × USB 3.2, HDMI; 240 W brick; no QSFP ([The Register](https://www.theregister.com/a/5266711)) | **2 × 10GbE**, 2 × USB4 + **2 × USB4 v2 (80 Gbps)**, HDMI; **PCIe x16 slot (x4)**; 2 M.2 (R13) |
+| Software | **Linux + AMD's local-AI stack and playbooks preinstalled** (validated ROCm) | Windows 11 preinstalled; you install Linux + ROCm yourself |
+| Buying | **Micro Center, in-store pickup, $3,999.99, Affirm "0% APR"** (R13); return in person | Minisforum direct $3,959 shipped, Affirm (rate per approval); mail-in returns |
+| LLM tests | HotHardware: slowest of 3 (vs GB10, Mac) on large models, but acceptable | TechRadar: two units ran 235B models at 10+ tok/s |

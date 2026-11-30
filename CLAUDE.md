@@ -70,3 +70,4 @@ homelab-ai/
   Affirm check: yes at Micro Center (AMD Halo $3,999.99, "0% APR or from $130/mo", pickup only), Minisforum direct (MS-S1 MAX $3,959), GMKtec (EVO-X3 $3,799.99); no at ACEMAGIC (PayPal only) or NIMO (R13).
 - 2026-11-30: D-024: Affirm pick = AMD Halo at Micro Center (if 0% APR + pickup) else MS-S1 MAX direct from Minisforum ($3,959).
   Weak-yen check (¥159.54/USD): JP prices for the same boxes ≈ US prices or higher with 10% tax; import duty, no warranty/returns/financing → not cheaper (R13).
+  R25: AMD Halo vs MS-S1 MAX 128 GB review comparison (same speed; Halo = preinstalled AMD stack + Micro Center 0% Affirm + in-person returns; MS-S1 = more I/O, 2×10GbE, PCIe slot).
