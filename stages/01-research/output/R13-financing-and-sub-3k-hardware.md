@@ -85,6 +85,7 @@ Ship date for the M1A PRO+ isn't in the store data (an earlier listing said preo
 | **Micro Center** | AMD Ryzen AI Halo (Linux) | $3,999.99, **in-store pickup only**, limit 2 | **Yes**: "0% APR or as low as $130/mo with Affirm" on the page | Insider card |
 | **Minisforum store** (direct) | MS-S1 MAX 128 GB / 2 TB, 4 TB | **$3,959 / $4,199**, in stock | **Yes**: Affirm messaging on the product page | PayPal installments, Klarna, Zip |
 | **GMKtec store** | EVO-X3 128 GB | $3,799.99 / $3,999.99 | **Yes**: Affirm in the accepted-payments list | Klarna, Zip, PayPal |
+| Micro Center | MS-S1 MAX **64 GB** / 2 TB (product 711753) | $2,999.99, ships in 5–7 days, limited availability (live 2026-11-30) | Yes: "0% APR or as low as $139/mo" | **64 GB, rejected (D-020)**. Micro Center search shows no 128 GB MS-S1 MAX |
 | ACEMAGIC store | M1A PRO+ 128 GB | $2,999 / $3,299 | **No** | PayPal (installments) only |
 | NIMO store | NIMO Mini 395 | (R13 above) | **No** | Klarna, Afterpay, Zip, PayPal |
 | Newegg, Best Buy, Amazon | various | — | not checked (pages blocked the browser); Newegg lists Affirm store-wide (table above) | — |
