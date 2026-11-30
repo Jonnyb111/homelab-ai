@@ -114,6 +114,15 @@ Rate **¥159.54/USD** ([open.er-api.com](https://open.er-api.com/v6/latest/USD),
 **Re-check 2026-11-30 14:59 UTC:** still no price changes.
 - Minisforum added a Cyber Monday page: code **MSBFCM100** = extra 3% off orders ≥ $2,500 on eligible products ([page](https://store.minisforum.com/pages/minisforum-black-friday)), plus 50% off selected add-ons. On the MS-S1 MAX 128 GB that's ~$3,840 (if eligible), **still above Micro Center's $3,599.99**.
 
+**Shipped (not pickup) options with Affirm, 2026-11-30:**
+
+| Option | Price | Affirm | Returns |
+|---|---:|---|---|
+| **Minisforum direct, MS-S1 MAX 128 GB / 2 TB** | $3,959, ~$3,840 with MSBFCM100 if eligible; in stock | yes | **30 days from delivery** per the US store's [refund policy](https://store.minisforum.com/policies/refund-policy); another Minisforum page says [7 days](https://www.minisforum.com/pages/warranty-return), so confirm |
+| Amazon, same box | $3,959 | Amazon checkout options | Amazon's |
+| GMKtec EVO-X2 128 GB / 2 TB | $3,649.99 (1 TB $3,499.99) | yes | **7 days, up to 15% restocking fee**; exchange only after 7 days ([policy](https://www.gmktec.com/pages/warranty-returns-refund)) |
+| AMD Halo at Newegg | — | — | listing shows Auto-Notify (likely out of stock) ([Newegg](https://www.newegg.com/amd-rah-001-linux-os-mini-pc/p/N82E16859992001)) |
+
 Affirm's own app/virtual card can also pay at stores without the integration (e.g. ACEMAGIC), subject to Affirm approval.
 
 **Any store:** PayPal Pay Monthly (R25) at PayPal checkouts. **Klarna "one-time card"** (monthly financing, or bi-weekly with a fee; [Klarna](https://www.klarna.com/us/shopping/mi/317481/GMKtec/)) and Affirm's virtual card can pay at stores that don't offer financing themselves.
