@@ -7,6 +7,7 @@
 |---|---|---|
 | Accepted decisions | `../04-decision/output/decision-log.md` | Accepted only |
 | Owned hardware fit | `../02-mapping/output/M02-owned-hardware-fit.md` | the machine's section |
+| Bring-up facts (MS-S1 MAX, ROCm, kernel, vLLM, Hermes) | `../01-research/output/R29-ms-s1-max-linux-bring-up-facts.md` | all |
 | Engine install facts | `../01-research/output/R01-colibri.md`, `R04-wici-inferssd.md` | install sections |
 
 ## Outputs
@@ -15,4 +16,4 @@
 | B01 desktop critic node (3060) | `output/B01-desktop-node.md` |
 | B02 ACEMAGIC buying and vetting checklist | `output/B02-acemagic-vetting-checklist.md` |
 | B03 laptop client/drafter | `output/B03-laptop-client.md` (todo) |
-| B04 128 GB box bring-up | `output/B04-*.md` (after purchase) |
+| B04 MS-S1 MAX 128 GB bring-up (pickup → agent platform, gated) | `output/B04-ms-s1-max-bring-up.md` |

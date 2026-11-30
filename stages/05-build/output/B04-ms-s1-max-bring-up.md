@@ -1,0 +1,488 @@
+# B04: Minisforum MS-S1 MAX 128 GB, from pickup to working agent platform
+
+Box: Minisforum MS-S1 MAX, Ryzen AI Max+ 395, 128 GB, 2 TB (Micro Center product 702314, SKU 937524), per **D-025**.
+Facts and sources: **R29** (bring-up facts), R19 (serving), R20 (Hermes/n8n), R24 (VPN), M11 (target architecture), E-tests in `../../06-benchmark/CONTEXT.md`.
+Status: runbook, not yet executed. Write results in `../../06-benchmark/output/results-log.md`. **Never write serials, keys, passwords or API keys into this repo** (CLAUDE.md rule 6).
+
+**Goal of this runbook (primary goal, phase 1):**
+- Claude orchestrates.
+- Local agents run on this box: Hermes Agent and n8n.
+- They are served by a local model through an OpenAI-compatible API (vLLM).
+- The box runs 24/7 and is reachable only over the VPN (Tailscale).
+
+Giant-model streaming (E8) and nightly weight edits (E10) come after, in week 2.
+
+**How to use it:** every phase ends with a **Gate**. Don't start the next phase until the gate passes. Each gate says what to do if it fails. Tick the boxes as you go.
+
+## Timeline (fits a 15-day return window; 29 days with a Micro Center account)
+| Day | Phases | Time needed |
+|---|---|---|
+| 0 | P0 store pickup | trip |
+| 1 | P1 physical check → P2 firmware → P3 Ubuntu → P4 base OS | ~3–4 h (more if Windows first-run blocks setup) |
+| 2 | P5 GPU memory → P6 GPU containers → P7 first model | ~3 h + downloads |
+| 3 | P8 vLLM server → P9 services | ~3 h |
+| 4 | P10 Hermes → P11 n8n → P12 Claude round trip | ~3 h |
+| 5–10 | P13 24/7 and soak tests, E14 load test | mostly waiting |
+| **≤ day 12** | **P14 keep/return decision** (return by day 15, or day 29 with an account) | 30 min |
+
+---
+
+## P0: At the store (physical)
+- [ ] **Before checkout, create or sign in to a free Micro Center account.** It adds +14 days, turning the 15-day desktop return window into 29 days (R29). Ask whether the holiday extended returns apply.
+- [ ] Box label: **MS-S1 MAX, 128GB, 2TB, SKU 937524**. Not the 64 GB (product 711753, $2,999.99).
+- [ ] Price **$3,599.99** (honored from your reservation).
+- [ ] Pay with **Affirm**: confirm **0% APR**, the number of months and that the total equals the price. Screenshot the Affirm terms.
+- [ ] Factory seal intact. Ask what accessories are included; the power cord is all that's required (internal PSU).
+- [ ] Keep the receipt; write the return deadline in your calendar, 3 days early.
+- [ ] Optional purchases:
+  - USB stick (≥ 8 GB) for the Ubuntu installer if you don't have one.
+  - A second **TLC** NVMe (4 TB, not QLC) for model files. It can wait.
+  - A Cat6 cable if your switch/router has a free port.
+
+**Gate P0:** right SKU in hand, Affirm 0% confirmed, return deadline in the calendar. *Fail:* wrong SKU → swap before leaving; Affirm not 0% → decide before signing (see R13 payment table).
+
+## P1: Unbox and first look (physical)
+- [ ] Open carefully; keep **all packaging** (needed for a return).
+- [ ] Inspect: no dents or rattles; all ports clean.
+  - Front: 2 × USB4 40 Gbps.
+  - Rear: 2 × USB4 v2 80 Gbps, 2 × 10GbE RJ45, HDMI, USB-A.
+- [ ] Photograph the bottom label and serial for **your own records** (not the repo).
+- [ ] Placement: on a hard surface, ≥ 10 cm of free air at the vents, not in a closed cabinet.
+- [ ] Connect monitor (HDMI), USB keyboard, **Ethernet** (rear 10GbE port 1 → router/switch) and power.
+
+**Gate P1:** it powers on, fans spin, the Minisforum logo appears. *Fail:* no power or no picture → try the other display output (USB4 Alt-DP) and another outlet. Still dead → return as defective (DOA).
+
+## P2: Firmware setup (BIOS/UEFI)
+**Don't let the box get to the Windows desktop online.** We'll wipe Windows. If you must pass through Windows setup, **unplug Ethernet first**.
+1. [ ] Power on and **tap DEL repeatedly** as soon as the logo shows (F2 as an alternative).
+   - **If the keys are ignored** (Fast Boot; reported by owners): let Windows first-run finish **offline**, then click Restart while holding **Shift** → *Troubleshoot* → *Advanced options* → **UEFI Firmware Settings**. Windows first-run took ~90 min for one owner.
+2. [ ] Note the **BIOS version** (your records).
+3. [ ] **Update the BIOS first** (on the laptop):
+   - Download the latest MS-S1 MAX BIOS from Minisforum's support page.
+   - Unzip it to the **root** of a FAT32 USB stick.
+   - Plug it in and reboot. The box offers the update; accept, and **don't power off during the flash**.
+4. [ ] After the update, re-enter setup. **The update can reset settings, re-enable Secure Boot and rename network ports** (R29), so set everything below after the update:
+   - [ ] **UMA / iGPU frame buffer / dedicated VRAM → smallest value (0.5 GB / 512 MB).** AMD's advice is a small VRAM reservation plus a large shared GTT. Linux will still use ~120 GB for the GPU (P5).
+   - [ ] **AC Power Loss → Power On** (Advanced > Power). Needed for 24/7 recovery.
+   - [ ] **Power / performance mode → Balanced** to start. Try Performance in P13 if thermals and noise are fine.
+   - [ ] **Fast Boot → Off** (so DEL works next time).
+   - [ ] **Secure Boot → leave On for now.** Ubuntu 26.04 boots with Secure Boot, and this guide needs no out-of-tree drivers. Turn it off only if the USB installer won't boot.
+   - [ ] Boot order: USB first (for P3).
+5. [ ] Save and exit.
+
+**Gate P2:** BIOS at the latest version; VRAM = 512 MB; AC Power Loss = Power On; Fast Boot off. *Fail:* the BIOS update doesn't start → check the files are at the stick's root (not in a folder) and that the stick is FAT32. The flash fails or bricks → stop; that's a warranty/return case.
+
+## P3: Install Ubuntu 26.04 LTS (software)
+Why 26.04 (R29):
+- AMD lists **Ubuntu 26.04 generic** as fully supported for ROCm 10.x on gfx1151 and says it carries the required kernel fixes.
+- Its kernel includes the RTL8127 10GbE driver, so no DKMS and Secure Boot can stay on.
+- The installer auto-picks the right kernel on this box.
+
+1. [ ] On the laptop, download **Ubuntu Server 26.04.x LTS** (or Desktop, if you want a GUI) from ubuntu.com. **Verify the SHA256** against ubuntu.com's checksum list. Write it to the USB stick with balenaEtcher or Rufus.
+2. [ ] Boot the box from the USB.
+3. [ ] Install options:
+   - Use the **entire 2 TB NVMe** (this erases Windows).
+   - LVM: yes.
+   - **Disk encryption: no for the system disk, for now.** A passphrase at boot would stop the box coming back by itself after a power cut (REQ-07). Sensitive data gets its own encrypted folder later.
+   - Hostname: e.g. `brain`.
+   - User: your admin account.
+   - **Install OpenSSH server: yes.** Import your SSH key from GitHub if offered.
+   - Don't select extra snaps.
+4. [ ] Reboot and remove the USB.
+
+**Gate P3.** Log in at the console and run:
+```bash
+uname -r
+```
+```bash
+lsb_release -ds
+```
+```bash
+lspci -k | grep -A3 -i ethernet
+```
+```bash
+ip -br addr
+```
+```bash
+free -g
+```
+- [ ] Kernel **≥ 6.18.4**: required for the GPU (AMD).
+- [ ] Ubuntu 26.04.x.
+- [ ] Both RTL8127 ports show `Kernel driver in use: r8169`, and one has an IP address.
+- [ ] `free -g` shows ~**120+ GB** total.
+
+*Fail:*
+- Kernel < 6.18.4 → `sudo apt update && sudo apt full-upgrade`, reboot, re-check.
+- No 10GbE driver or IP → check `sudo dmesg | grep -i r8169` for a missing `rtl8127a-1.fw`, update `linux-firmware`, and use Wi-Fi or a USB Ethernet dongle meanwhile.
+- RAM shows ~60–64 GB → BIOS VRAM is set large; go back to P2 step 4.
+
+## P4: Base OS, remote access and safety net (software)
+1. [ ] Update:
+   ```bash
+   sudo apt update && sudo apt full-upgrade -y && sudo reboot
+   ```
+2. [ ] Basics:
+   ```bash
+   sudo apt install -y curl git jq htop nvtop lm-sensors pipx unattended-upgrades
+   ```
+   ```bash
+   sudo dpkg-reconfigure -plow unattended-upgrades
+   ```
+   This enables security updates only. Don't auto-upgrade kernels blindly; see "Updates policy" below.
+3. [ ] On the router, give the box a **fixed DHCP reservation** (stable IP).
+4. [ ] SSH from the laptop: `ssh you@brain` works. Then harden SSH by setting `PasswordAuthentication no` in `/etc/ssh/sshd_config.d/10-local.conf` and running `sudo systemctl reload ssh`, but **only after key login works**.
+5. [ ] Firewall: allow SSH from the LAN only, deny other incoming.
+   ```bash
+   sudo ufw default deny incoming
+   ```
+   ```bash
+   sudo ufw allow from 192.168.0.0/16 to any port 22 proto tcp
+   ```
+   ```bash
+   sudo ufw enable
+   ```
+   Adjust the subnet to your LAN.
+6. [ ] **Tailscale** (private VPN, REQ-08; R24):
+   ```bash
+   curl -fsSL https://tailscale.com/install.sh | sh
+   ```
+   ```bash
+   sudo tailscale up --ssh
+   ```
+   Log in with the link it prints. Install Tailscale on your phone and laptop.
+   ```bash
+   sudo ufw allow in on tailscale0
+   ```
+7. [ ] Record the provenance for later results (in `results-log.md`, no serials):
+   ```bash
+   uname -r; lsb_release -ds; dpkg -l | grep -E "linux-firmware|linux-image" | awk '{print $2,$3}'
+   ```
+
+**Gate P4:**
+- [ ] SSH from the laptop works over the LAN **and** over Tailscale (`ssh you@brain` via the tailnet name). Test with phone data: Wi-Fi off, Tailscale on.
+- [ ] `sudo ufw status` shows deny-incoming plus the two allows.
+
+*Fail:* Tailscale doesn't connect → check `tailscale status` and confirm the device is approved in the admin console.
+
+**Updates policy (from here on):**
+- Before upgrading the **kernel, linux-firmware or Mesa**, note the versions.
+- After upgrading, re-run Gates P5–P7.
+- linux-firmware-20251125 was reported bad for ROCm on this chip (R29). If a GPU gate fails after an update, roll back the package.
+
+## P5: Give the GPU ~120 GB (software)
+1. [ ] GPU device permissions:
+   ```bash
+   sudo usermod -aG video,render $USER
+   ```
+   ```bash
+   echo -e 'SUBSYSTEM=="kfd", KERNEL=="kfd", MODE="0666"\nSUBSYSTEM=="drm", KERNEL=="renderD*", MODE="0666"' | sudo tee /etc/udev/rules.d/70-kfd.rules
+   ```
+2. [ ] AMD's memory tool:
+   ```bash
+   pipx ensurepath && pipx install amd-debug-tools
+   ```
+   Open a new shell, then:
+   ```bash
+   amd-ttm
+   ```
+   ```bash
+   amd-ttm --set 120
+   ```
+   It may ask for your sudo password, since it writes `/etc/modprobe.d/ttm.conf`. Reboot when it asks. Why 120 GB, not 124: this box also runs agents, databases and n8n, so leave the OS ~8 GB.
+3. [ ] Optional, skip for now: `amd_iommu=off` gives +5–12% but removes protection against malicious USB4 devices (R29). Revisit after P14.
+
+**Gate P5.** After the reboot:
+```bash
+amd-ttm
+```
+```bash
+cat /sys/module/ttm/parameters/pages_limit
+```
+```bash
+for c in /sys/class/drm/card*/device; do [ -f $c/mem_info_gtt_total ] && echo "$c GTT=$(( $(cat $c/mem_info_gtt_total)/1024**3 ))GiB VRAM=$(( $(cat $c/mem_info_vram_total)/1024**2 ))MiB"; done
+```
+```bash
+ls -l /dev/kfd /dev/dri/renderD*
+```
+```bash
+groups
+```
+- [ ] TTM limit ≈ **120 GB** (`pages_limit` ≈ 31457280).
+- [ ] GTT ≈ **120 GiB**; VRAM ≈ **512 MiB**.
+- [ ] `/dev/kfd` exists; `groups` includes `video` and `render`.
+
+*Fail:*
+- GTT is still ~62 GiB → `/etc/modprobe.d/ttm.conf` is missing; re-run `amd-ttm --set 120` and reboot.
+- No `/dev/kfd` → kernel too old; back to Gate P3.
+
+## P6: GPU containers and the GPU sanity check (software)
+Inference runs in **containers**, which bundle the right ROCm userland. The host keeps only the kernel, firmware and Docker, which keeps upgrades safe.
+1. [ ] Docker:
+   ```bash
+   sudo apt install -y docker.io docker-compose-v2
+   ```
+   ```bash
+   sudo usermod -aG docker $USER
+   ```
+   Log out and back in.
+2. [ ] Pull the images:
+   ```bash
+   docker pull docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv
+   ```
+   ```bash
+   docker pull docker.io/kyuz0/amd-strix-halo-toolboxes:rocm-10.0
+   ```
+   ```bash
+   docker pull docker.io/kyuz0/vllm-therock-gfx1151:latest
+   ```
+3. [ ] Make a shell alias for GPU containers (add it to `~/.bashrc`):
+   ```bash
+   alias gpu-run='docker run --rm -it --device /dev/kfd --device /dev/dri --group-add video --group-add render --security-opt seccomp=unconfined --ipc=host -v $HOME/models:/models -v $HOME/.cache/huggingface:/root/.cache/huggingface'
+   ```
+   ```bash
+   mkdir -p ~/models
+   ```
+
+**Gate P6:**
+```bash
+gpu-run docker.io/kyuz0/amd-strix-halo-toolboxes:rocm-10.0 rocminfo | grep -m1 -A2 gfx1151
+```
+```bash
+gpu-run docker.io/kyuz0/amd-strix-halo-toolboxes:rocm-10.0 rocm-smi
+```
+```bash
+gpu-run docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-cli --list-devices
+```
+- [ ] `rocminfo` shows a **gfx1151** agent.
+- [ ] `rocm-smi` names the Radeon 8060S.
+- [ ] The Vulkan image lists the GPU.
+
+*Fail:*
+- "Failed to load a library" or no device → re-check Gate P5 (groups, udev, `/dev/kfd`).
+- `rocminfo` hangs → check `journalctl -k | grep -i amdgpu` for errors and the kernel version (≥ 6.18.4).
+
+## P7: First model, speed and correctness (software)
+Model: **Qwen3.6-35B-A3B** (M05, ~70 tok/s class; MoE, so fast on this box). Use a **Q4_K_M GGUF** from Hugging Face, e.g. an Unsloth or bartowski upload.
+1. [ ] Download it into `~/models/` and record its **SHA-256** (`sha256sum`) in results-log. A model name alone isn't reproducible.
+2. [ ] Speed test (both backends; always `-fa 1`):
+   ```bash
+   gpu-run docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-bench -m /models/<file>.gguf -ngl 999 -fa 1 -p 512 -n 128
+   ```
+   ```bash
+   gpu-run docker.io/kyuz0/amd-strix-halo-toolboxes:rocm-10.0 llama-bench -m /models/<file>.gguf -ngl 999 -fa 1 -p 512 -n 128
+   ```
+   Run each twice: the first ROCm run can be slow (warm-up).
+3. [ ] Watch memory while it runs (second SSH window):
+   ```bash
+   watch -n1 'cat /sys/class/drm/card*/device/mem_info_gtt_used 2>/dev/null | numfmt --to=iec'
+   ```
+4. [ ] **Correctness check.** Start a server on the faster backend:
+   ```bash
+   gpu-run -p 127.0.0.1:8080:8080 docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-server -m /models/<file>.gguf -ngl 999 -fa 1 --load-mode none -c 16384 --host 0.0.0.0 --port 8080
+   ```
+   Then ask 10 questions with known answers, at temperature 0:
+   - arithmetic, e.g. 37×43 = 1591;
+   - capitals;
+   - "write a Python function that reverses a string", then run the code;
+   - the same question twice, which must give the identical answer.
+   ```bash
+   curl -s localhost:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"What is 37*43? Answer with the number only."}],"temperature":0}' | jq -r '.choices[0].message.content'
+   ```
+
+**Gate P7 (E1/E4-style; log every number):**
+- [ ] The log shows **all layers offloaded** to the GPU; GTT-used rises by about the model size.
+- [ ] Decode speed is in the expected range: **~50–80 tok/s** for a 3B-active MoE at Q4 (R03/M05). Record prompt and decode tok/s for **both** backends; pick the faster one for llama.cpp jobs.
+- [ ] **10/10 known answers right.** Repeated prompts are identical. No garbage, repeated tokens or random languages.
+
+*Fail:*
+- Garbage output → try the other backend. If both are garbled, check firmware/kernel versions (R29) before blaming the box.
+- Speed < 50% of expected → check the BIOS power mode, `-fa 1`, and that `-ngl 999` took effect.
+- Crash on load → check `journalctl -k` for amdgpu errors.
+- Then stop the test server (Ctrl-C).
+
+## P8: vLLM, the concurrent model server for agents (software; E14)
+llama.cpp is great for one user. For **6+ agents at once** we use vLLM (D-018; R19 warns llama.cpp's ROCm/HIP multi-slot mode can corrupt output).
+1. [ ] Start the image interactively and use its **`start-vllm` wizard** to launch **Qwen3.6-35B-A3B**. It has a gfx1151-verified profile and sets the right attention backend.
+   ```bash
+   gpu-run -p 127.0.0.1:8000:8000 docker.io/kyuz0/vllm-therock-gfx1151:latest bash
+   ```
+   Inside, run `start-vllm` and pick the model. **Context ≥ 65,536** (Hermes Agent needs ≥ 64K, R29).
+   - **Never set `VLLM_ROCM_USE_AITER=1`**: it crashes on this chip (R29).
+2. [ ] In a second shell, **capture the exact command** the wizard launched, and save it for P9:
+   ```bash
+   docker exec $(docker ps -q --filter ancestor=docker.io/kyuz0/vllm-therock-gfx1151:latest) ps -eo args | grep "vllm serve"
+   ```
+3. [ ] Make sure tool calling is on. The serve command must include `--enable-auto-tool-choice --tool-call-parser <parser>`. Use the parser named on the model's Hugging Face card for vLLM (Qwen3-family models use `hermes`; Qwen3-Coder uses `qwen3_coder`). If it's missing, relaunch with it added.
+
+**Gate P8.** Run each test from the host.
+
+(a) The API is up:
+```bash
+curl -s localhost:8000/v1/models | jq -r '.data[].id'
+```
+
+(b) Tool calling works, i.e. the reply contains `tool_calls` with `get_weather` and `{"city":"Paris"}`:
+```bash
+curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{
+ "model":"'"$(curl -s localhost:8000/v1/models | jq -r '.data[0].id')"'",
+ "messages":[{"role":"user","content":"What is the weather in Paris?"}],
+ "tools":[{"type":"function","function":{"name":"get_weather","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}}}],
+ "temperature":0}' | jq '.choices[0].message.tool_calls'
+```
+
+(c) Concurrency without corruption (E14): 8 identical requests at once must all equal a single request's answer.
+```bash
+M=$(curl -s localhost:8000/v1/models | jq -r '.data[0].id')
+ask(){ curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d "{\"model\":\"$M\",\"messages\":[{\"role\":\"user\",\"content\":\"List the first 15 prime numbers, comma-separated, nothing else.\"}],\"temperature\":0,\"max_tokens\":80}" | jq -r '.choices[0].message.content'; }
+ask > single.txt
+for i in $(seq 1 8); do ask > par_$i.txt & done; wait
+for i in $(seq 1 8); do diff -q single.txt par_$i.txt >/dev/null && echo "stream $i OK" || echo "stream $i DIFFERENT"; done; cat single.txt
+```
+
+- [ ] (a) lists the model.
+- [ ] (b) returns a proper `tool_calls` entry.
+- [ ] (c) all 8 streams **OK** and the answer is correct (2, 3, 5, …, 47). Tiny wording differences in long answers can happen with batching. Garbage or wrong numbers are a **fail**.
+- [ ] Throughput: send 8 long requests (e.g. "write 400 words about X") at once and record aggregate and per-stream tok/s and time-to-first-token in results-log. Target (REQ-05): **per-agent ≥ ~10–15 tok/s with 6–8 streams.**
+- [ ] `journalctl -k --since -30min | grep -iE 'amdgpu.*(reset|fault|timeout)'` prints **nothing**.
+
+*Fail:*
+- GPU reset during load (reported for an experimental fused-MoE vLLM path, R29) → retry with `:latest` (not `:dev`) and AITER off. If it still resets, fall back to **llama.cpp Vulkan `llama-server --parallel 4`**, re-run test (c) on it, and record which engine passed. That's still a keep if outputs are clean.
+- Tool calls come back as plain text → wrong or missing `--tool-call-parser`.
+
+## P9: Make it a 24/7 service (software)
+1. [ ] Run vLLM detached with auto-restart, using **your captured command** from P8 step 2:
+   ```bash
+   docker run -d --name vllm --restart unless-stopped \
+     --device /dev/kfd --device /dev/dri --group-add video --group-add render \
+     --security-opt seccomp=unconfined --ipc=host \
+     -p 127.0.0.1:8000:8000 -v $HOME/.cache/huggingface:/root/.cache/huggingface \
+     docker.io/kyuz0/vllm-therock-gfx1151:latest  <paste the captured "vllm serve ..." command here>
+   ```
+   **Bind to 127.0.0.1 only.** Agents on the box use localhost. Remote devices go through Tailscale (P11), never an open port. (Docker's published ports bypass ufw, which is another reason to bind 127.0.0.1.)
+   If the container exits right away, run `docker logs vllm`. If the image's entrypoint rejects the pasted command, add `--entrypoint ""` before the image name, or wrap the command as `bash -lc '<command>'`.
+2. [ ] Pin the image you validated: `docker image inspect docker.io/kyuz0/vllm-therock-gfx1151:latest --format '{{.Id}}'`, and record the ID in results-log. Don't pull `:latest` again without re-running Gate P8.
+
+**Gate P9:**
+```bash
+sudo reboot
+```
+Then, after it comes back:
+```bash
+docker ps
+```
+```bash
+until curl -sf localhost:8000/v1/models >/dev/null; do sleep 10; done; echo READY
+```
+- [ ] After a reboot, vLLM comes back by itself and answers; note how many minutes that takes.
+- [ ] Gate P8 (c) passes again.
+
+## P10: Hermes Agent on the local model (software)
+Run agents as a **separate, non-admin user**, so an agent mistake can't touch your admin account or system files.
+1. [ ] `sudo adduser agent`, then `sudo -iu agent`.
+2. [ ] Install:
+   ```bash
+   curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+   ```
+   This is the official script. Read it first if you like (`curl ... -o install.sh; less install.sh`).
+3. [ ] Point it at vLLM: `hermes model`, then choose **Custom endpoint**:
+   - base URL `http://127.0.0.1:8000/v1`;
+   - API key blank (or `none`);
+   - model = the ID from `/v1/models`;
+   - context **65536**.
+4. [ ] `hermes doctor`.
+
+**Gate P10:**
+- [ ] `hermes doctor` passes.
+- [ ] (Optional, safer) In Hermes settings, run its terminal/commands inside a Docker sandbox if offered, rather than directly on the host.
+- [ ] Give Hermes a task that needs tools, e.g. *"Create a folder ~/hermes-test, write a Python script there that prints the first 10 Fibonacci numbers, run it, and show the output."*
+- [ ] The folder, script and correct output exist (0 1 1 2 3 5 8 13 21 34).
+- [ ] `docker logs --tail 50 vllm` shows the requests arriving, which proves it used the **local** model, not a cloud one.
+
+*Fail:*
+- Poor or empty replies → wrong base URL, model name or context (R29).
+- Context errors → raise vLLM `--max-model-len` to ≥ 65536 (P8).
+
+## P11: n8n on the local model and Claude (software)
+1. [ ] As your admin user, create `~/n8n/docker-compose.yml`:
+   ```yaml
+   services:
+     n8n:
+       image: docker.n8n.io/n8nio/n8n:latest
+       restart: unless-stopped
+       network_mode: host            # so n8n can reach vLLM on 127.0.0.1:8000
+       environment:
+         - N8N_LISTEN_ADDRESS=127.0.0.1   # n8n listens on the box only; remote access via Tailscale (step 2)
+         - GENERIC_TIMEZONE=America/New_York
+         - N8N_SECURE_COOKIE=false
+       volumes: ["./data:/home/node/.n8n"]
+   ```
+   Set your own time zone. Then start it:
+   ```bash
+   cd ~/n8n && mkdir -p data && sudo chown 1000:1000 data && docker compose up -d
+   ```
+2. [ ] Reach it privately from your laptop or phone over Tailscale:
+   ```bash
+   sudo tailscale serve --bg 5678
+   ```
+   This makes it available at `https://brain.<your-tailnet>.ts.net` to **your devices only**. Create the n8n owner account in the browser.
+3. [ ] Credentials, entered in the n8n UI and **never stored in the repo**:
+   - **OpenAI** credential with base URL **`http://127.0.0.1:8000/v1`** (works because n8n uses the host network) and any placeholder key.
+   - **Anthropic** credential with your Claude API key.
+4. [ ] Build a test workflow:
+   - **Chat Trigger** → **AI Agent** node.
+   - Chat model: **OpenAI Chat Model** node (your vLLM model). **Not the Ollama node**, which has no tool support (R20).
+   - Add one tool, e.g. **Calculator**.
+
+**Gate P11:**
+- [ ] Ask in the chat: *"Use the calculator: what is 1234 × 5678?"* The agent calls the Calculator tool (shown in the execution log) and answers **7,006,652**.
+- [ ] `docker logs --tail 20 vllm` shows the request.
+- [ ] Swap the chat model to **Anthropic Chat Model** and run it again: it works (proves the Claude path).
+
+*Fail:* "Error in sub-node OpenAI Chat Model" → check the base URL ends in `/v1`, check that `curl 127.0.0.1:8000/v1/models` works on the box, and check that vLLM has tool calling on (P8 step 3).
+
+## P12: Claude orchestrates a local agent: first round trip (software; E11)
+The minimum proof of REQ-01: Claude hands work to the local side and gets a checked result back.
+1. [ ] In n8n, make a workflow:
+   - **Webhook** (POST, path `local-agent`);
+   - **AI Agent** (vLLM model, tools as needed);
+   - **Respond to Webhook** with the agent's output.
+   - Activate it. The production URL is `http://127.0.0.1:5678/webhook/local-agent` on the box.
+2. [ ] Install Claude Code on the box (follow Anthropic's current install instructions) and sign in **as the `agent` user**. Then ask:
+   *"Send a POST with JSON {"task":"Summarize the files in ~/hermes-test"} to http://127.0.0.1:5678/webhook/local-agent, then check the reply against the actual files and tell me if it is correct."*
+
+**Gate P12:**
+- [ ] Claude calls the webhook.
+- [ ] The local model does the work (the vLLM log shows the request).
+- [ ] Claude reviews the answer against the files and reports it correct.
+
+That's the full loop **Claude → local agent → result → Claude review**. The proper orchestrator (Agent SDK + MCP + job queue, M11/R20) is built next, on this proven base.
+
+## P13: 24/7, recovery and soak (physical + software; E15)
+- [ ] **Power-cut test:** while idle, **pull the power cord** for 30 s, then plug it back in.
+  - Pass: the box powers on by itself (BIOS AC Power Loss = On), and vLLM, n8n and Tailscale come back without you touching it.
+  - Check from your phone over Tailscale.
+- [ ] **No open ports from outside:** on your phone, **Tailscale off, mobile data on**, check that nothing on your home IP answers (e.g. an online port-check site for 22, 5678, 8000). Pass: all closed. Inside the tailnet, n8n works.
+- [ ] **Thermals and noise:** 1 hour of the P8 8-stream load in a loop.
+  - Watch `sensors` and `nvtop`; CPU/GPU temperature should stay below ~95 °C, with no throttling crashes.
+  - Is the noise acceptable where the box lives? If yes, try **Performance** mode in the BIOS and compare tok/s.
+- [ ] **24-hour soak:** leave a light agent workload running overnight (e.g. an n8n schedule that calls the agent every 5 minutes).
+  - Pass: no crashes, no GPU resets (`journalctl -k | grep -iE 'amdgpu.*(reset|fault)'` is empty), and memory doesn't creep up (`free -g`).
+- [ ] Optional now, required for phase 2: a **UPS** (R24).
+
+## P14: Keep or return (decide by day 12; earlier is better)
+| Must pass | Gate | Result |
+|---|---|---|
+| Right box, 0% Affirm | P0 | ☐ |
+| Hardware and ~120 GB GPU memory working | P1, P3, P5 | ☐ |
+| Correct model output, expected speed | P7 | ☐ |
+| **6–8 concurrent streams, clean outputs, tool calls** (REQ-05) | P8 | ☐ |
+| Survives reboot and power cut; services auto-start | P9, P13 | ☐ |
+| Hermes + n8n + Claude round trip | P10–P12 | ☐ |
+| No GPU resets over 24 h; acceptable noise/heat | P13 | ☐ |
+
+- **All pass → keep.** Then update D-025 to *Accepted*, log the results in results-log, and move to week-2 work:
+  - E8: giant model with colibri/InferSSD and the SSD-wear counters;
+  - E9/E10: nightly weight edits;
+  - the memory store (E12);
+  - Home Assistant (E13).
+- **Any must-pass fails and one retry doesn't fix it → return it before the deadline.** There's no restocking fee at Micro Center (R29). Note exactly which gate failed, so the next choice (AMD Halo or another 128 GB box, D-024/R13) avoids it.

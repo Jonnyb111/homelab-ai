@@ -39,6 +39,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R23  home automation ...................... Home Assistant + official MCP server + Wyoming voice
 │   ├── R25  vendor vetting + financing ........... ACEMAGIC reviews good; 2024 malware incident → wipe OS; 30-day returns from order date; Halo $4,700 = reseller markup; PayPal Pay Monthly 9.99–35.99%
 │   ├── R26  wider platform sweep ................. nothing beats ACEMAGIC at budget; Z13 laptop $2,969.99 w/ ID.me; Mac Studio used $4.2k+; GB10 $5,999+
+│   ├── R29  MS-S1 MAX Linux bring-up facts ....... Ubuntu 26.04 = AMD-supported (kernel ≥ 6.18.4); BIOS VRAM 0.5 GB + amd-ttm 120 GB; RTL8127 in r8169; kyuz0 llama.cpp/vLLM containers; Hermes needs ≥64K ctx; Micro Center 15 (+14) day returns
 │   └── R24  24/7 + private VPN ................... Tailscale (6 users free), Headscale; UPS; ~$18/mo power
 │
 └── Front end
@@ -74,6 +75,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R26](R26-wider-platform-sweep.md) | 2026-11-28 | direct + second-hand | D-019 |
 | [R27](R27-inferssd-800b-article.md) | 2026-11-28 | direct (vendor article) | M09 |
 | [R28](R28-kai-256gb-routes-video.md) | 2026-11-28 | second-hand (YouTube captions) | M12 phase 3 |
+| [R29](R29-ms-s1-max-linux-bring-up-facts.md) | 2026-11-30 | direct (AMD docs, READMEs) + community | B04 |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**

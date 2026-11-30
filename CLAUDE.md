@@ -76,3 +76,4 @@ homelab-ai/
   Cyber Monday re-check 05:03 UTC: no price changes; ACEMAGIC code M1APRO395 = −$200 (no Affirm); Micro Center MS-S1 MAX 128 GB $3,599.99 0% Affirm remains the pick (R13).
   Re-check 14:59 UTC: no price changes; Minisforum code MSBFCM100 (−3% ≥ $2,500) → ~$3,840, still above Micro Center $3,599.99 (R13).
   Shipped option: Minisforum direct MS-S1 MAX 128 GB $3,959 (~$3,840 w/ MSBFCM100), Affirm, 30-day returns per US policy (confirm); GMKtec EVO-X2 $3,649.99 has 7-day/15% restocking; Newegg Halo out of stock (R13).
+  R29 bring-up facts + B04 runbook (MS-S1 MAX: store → BIOS → Ubuntu 26.04 → 120 GB GTT → containers → model → vLLM → services → Hermes → n8n → Claude round trip → 24/7 → keep/return), gates per phase.
