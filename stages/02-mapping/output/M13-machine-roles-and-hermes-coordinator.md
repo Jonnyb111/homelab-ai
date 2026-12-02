@@ -35,6 +35,8 @@ Sources: R31 (Hermes features), R20/R29 (Hermes on vLLM), R30 (network), R24 (Ta
 | **Desktop** (RTX 3060, down) | **Worker**, when repaired | Linux, an `agent` account Hermes reaches over SSH, and a small model server (8–12 GB VRAM: 7–14B at 4-bit) for cheap child tasks or CUDA-only tools | Adds a second, CUDA worker. It does **not** add memory to the box (D-015). |
 | **VPS** | **Not needed now** | — | Tailscale already gives remote access to the box. A VPS would be a second place your data lives (REQ-03) and costs money every month. Revisit only for an always-on watcher outside the home. |
 | **Raspberry Pi** | Optional LAN watchdog | ping and alert | R30 |
+| **Galaxy S21** (spare) | **Watchdog + alert relay**, preferred over the Pi | Termux: a ping loop that checks the box and router; texts or pushes you over cellular when home power or internet is down. Optional: hosts the Signal bot's number | Battery = UPS, cellular = an outside path. Not a second coordinator (one brain only) |
+| **Galaxy S23+** | Your daily phone: client only | Tailscale, SSH app, chat app; approve `claude-gate` requests | Never reflashed |
 
 **"Orchestrate from the laptop, VPS or desktop"** means each of those machines **attaches** to the one Hermes gateway on the box. Work keeps running when you close the window (R31). There is never a second coordinator, so there's no split brain.
 

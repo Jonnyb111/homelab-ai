@@ -33,3 +33,14 @@ Researched: 2026-12-02 · Status: current · Provenance: direct (vendor and ISP 
 ## Other owner items (2026-12-02)
 - **Cat 8 Ethernet cable:** rated beyond 10GBASE-T, so it's fine for 10GbE over short runs. Cat 8 is overkill; Cat 6/6A also does 10G at home lengths.
 - **Desktop (RTX 3060):** still down. Its **monitor, keyboard and mouse** can serve the brain box for BIOS and install, because the MS-S1 MAX has no screen and the laptop can't act as a monitor.
+
+## Phones (owner, 2026-12-02)
+- **Samsung Galaxy S23+**: the owner's daily phone; **don't reflash it or turn it into a server**. Role: client only (Tailscale, an SSH app, the Hermes chat app, approvals).
+- **Samsung Galaxy S21 (spare)**: arm64 (aarch64) Android. Usable as a small always-on helper:
+  - **Hermes runs on aarch64 Android through its Termux APT package** ([Hermes install docs](https://hermes-agent.nousresearch.com/docs/getting-started/installation); Termux from F-Droid/GitHub, not the old Play Store build).
+  - It has a **built-in battery (a free UPS)**, Wi-Fi, and **cellular if a SIM is fitted**. So it can still alert you when the home internet or power fails. The Pi can't.
+  - With a cheap prepaid SIM it can provide the **separate phone number a Signal bot needs** (R31: signal-cli). Registering that number needs a one-time SMS/voice code.
+  - Caveats:
+    - It is past or near the end of Samsung's security updates (*unverified for this exact unit*), so don't store keys on it beyond what its job needs.
+    - Keep it plugged in with Samsung's **battery protection (charge limit ~85%)** on, to avoid battery swelling.
+    - Android may kill background apps. Exempt Termux from battery optimization and use `termux-wake-lock`.
