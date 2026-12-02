@@ -1,0 +1,360 @@
+<title>Jarvis Home Lab Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a bench schematic. Status LED strip → wiring diagram of the lab → the setup track by day → what comes after → the research desk (what's moving, what waits on you). */
+:root{
+  --bg:#f3f5f4; --panel:#ffffff; --ink:#18212b; --muted:#56636f; --line:#cfd8dd;
+  --wire:#7d8d99; --brain:#e6eef7; --brain-edge:#2f5f8f;
+  --led:#c77700; --led-soft:#fbeed8; --done:#2e7d55; --done-soft:#e1f1e8; --wait:#8a4fb0; --wait-soft:#f1e8f7;
+  --later:#eef1f3;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161b; --panel:#182028; --ink:#e3e9ee; --muted:#9aa8b4; --line:#2b3641;
+  --wire:#6f8291; --brain:#1a2838; --brain-edge:#77a7d6;
+  --led:#f0a640; --led-soft:#3a2b14; --done:#6fcf9c; --done-soft:#17322a; --wait:#c99be6; --wait-soft:#2e2238;
+  --later:#1d252d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161b; --panel:#182028; --ink:#e3e9ee; --muted:#9aa8b4; --line:#2b3641;
+  --wire:#6f8291; --brain:#1a2838; --brain-edge:#77a7d6;
+  --led:#f0a640; --led-soft:#3a2b14; --done:#6fcf9c; --done-soft:#17322a; --wait:#c99be6; --wait-soft:#2e2238;
+  --later:#1d252d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700}
+h2{font-size:24px;font-weight:600}
+h3{font-size:17px;font-weight:600}
+p{margin:0;max-width:68ch}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+.lede{color:var(--muted);font-size:16px}
+section{display:flex;flex-direction:column;gap:14px}
+a{color:var(--brain-edge)}
+:focus-visible{outline:2px solid var(--brain-edge);outline-offset:2px}
+
+/* status strip */
+.now{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.led{width:14px;height:14px;border-radius:50%;background:var(--led);box-shadow:0 0 0 4px var(--led-soft)}
+@media (prefers-reduced-motion: no-preference){.led{animation:blink 1.6s ease-in-out infinite}}
+@keyframes blink{50%{opacity:.35}}
+.now strong{font-family:var(--display);font-size:19px}
+.now .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+
+/* diagram */
+.diagram{overflow-x:auto;background:var(--panel);border:1px solid var(--line)}
+.diagram svg{display:block;width:100%;min-width:760px;height:auto}
+svg .n{fill:var(--panel);stroke:var(--wire);stroke-width:1.2}
+svg .n.later{fill:var(--later);stroke-dasharray:5 4}
+svg .n.hot{fill:var(--led-soft);stroke:var(--led);stroke-width:1.6}
+svg .n.gate{fill:var(--wait-soft);stroke:var(--wait)}
+svg .n.cloud{fill:var(--panel);stroke:var(--wait);stroke-dasharray:3 3}
+svg .brainbox{fill:var(--brain);stroke:var(--brain-edge);stroke-width:2}
+svg .t{fill:var(--ink);font-family:var(--body);font-size:14px;font-weight:600}
+svg .s{fill:var(--muted);font-family:var(--mono);font-size:10.5px}
+svg .bt{fill:var(--brain-edge);font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.02em}
+svg .w{stroke:var(--wire);stroke-width:1.6;fill:none}
+svg .w.dash{stroke-dasharray:5 4}
+svg .w.vpn{stroke:var(--brain-edge)}
+svg .w.ok{stroke:var(--wait);stroke-width:2}
+svg .dot{fill:var(--wire)}
+svg .dot.vpn{fill:var(--brain-edge)}
+svg .dot.ok{fill:var(--wait)}
+svg .el{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:12px;border:1.5px solid var(--wire);background:var(--panel)}
+.sw.later{border-style:dashed;background:var(--later)}
+.sw.hot{border-color:var(--led);background:var(--led-soft)}
+.sw.gate{border-color:var(--wait);background:var(--wait-soft)}
+
+/* setup track */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.day{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.day h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.day h3 .label{font-size:11px}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;min-width:0}
+.step .id{font-family:var(--mono);font-size:12.5px;font-weight:500;padding-top:2px}
+.step .what{font-weight:600}
+.step .gate{grid-column:2;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.p-done{background:var(--done-soft);color:var(--done)}
+.p-now{background:var(--led-soft);color:var(--led)}
+.p-next{background:var(--later);color:var(--muted)}
+.p-wait{background:var(--wait-soft);color:var(--wait)}
+.step.is-now .id{color:var(--led)}
+.step.is-done .id{color:var(--done)}
+
+/* after setup */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.phase{border-top:3px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.phase.p1{border-top-color:var(--led)}
+.phase ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.phase .cost{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* research desk */
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.col{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.col.you{border-color:var(--wait)}
+.col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.col li{display:flex;flex-direction:column;gap:1px;min-width:0}
+.col li b{font-weight:600}
+.col li span{font-size:13px;color:var(--muted)}
+.ref{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="label">homelab-ai · as of 2026-12-02 · box on the desk, BIOS next</span>
+    <h1>Jarvis Home Lab Map</h1>
+    <p class="lede">The goal: a personal assistant that runs 24/7 on your own box. Hermes coordinates a local model and a team of helper agents. Claude steps in for hard planning or review, but only after you approve each request. You reach it from your laptop or phone over a private network, and at night it learns from the day's mistakes.</p>
+  </header>
+
+  <section aria-label="Where you are now">
+    <div class="now">
+      <span class="led" aria-hidden="true"></span>
+      <strong>You are here: P2, firmware (BIOS) setup</strong>
+      <div class="meta">
+        <span>Box: MS-S1 MAX · 128 GB · 2 TB</span>
+        <span>Return window: decide by day 12</span>
+        <span>Installer: Ubuntu Server 26.04.1</span>
+        <span>Runbook: B04</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sys">
+    <h2 id="sys">How the lab fits together</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 980 540" role="img" aria-label="Lab wiring: laptop and phones reach the MS-S1 MAX over Tailscale; inside the box Hermes coordinates helper agents and n8n on a local vLLM model; Claude is reached only through an approval gate; desktop, NAS and Home Assistant are later additions.">
+        <!-- left column: ways in -->
+        <text class="el" x="16" y="34">WAYS IN</text>
+        <rect class="n" x="16" y="48" width="190" height="66" rx="6"/>
+        <text class="t" x="30" y="72">Laptop (Windows)</text>
+        <text class="s" x="30" y="90">your terminal: SSH,</text>
+        <text class="s" x="30" y="104">Hermes Desktop, Claude Code</text>
+
+        <rect class="n" x="16" y="132" width="190" height="66" rx="6"/>
+        <text class="t" x="30" y="156">Galaxy S23+</text>
+        <text class="s" x="30" y="174">daily phone: chat app,</text>
+        <text class="s" x="30" y="188">approve Claude requests</text>
+
+        <rect class="n later" x="16" y="216" width="190" height="66" rx="6"/>
+        <text class="t" x="30" y="240">Galaxy S21 (spare)</text>
+        <text class="s" x="30" y="258">watchdog: alerts you over</text>
+        <text class="s" x="30" y="272">cellular if power/internet drop</text>
+
+        <text class="el" x="16" y="326">NETWORK</text>
+        <rect class="n" x="16" y="340" width="190" height="66" rx="6"/>
+        <text class="t" x="30" y="364">Router + Google Fiber</text>
+        <text class="s" x="30" y="382">now: current router</text>
+        <text class="s" x="30" y="396">later: Archer BE800, 10G port</text>
+
+        <rect class="n later" x="16" y="424" width="190" height="52" rx="6"/>
+        <text class="t" x="30" y="446">Raspberry Pi (2014)</text>
+        <text class="s" x="30" y="463">optional; can't run Home Asst.</text>
+
+        <!-- brain box -->
+        <rect class="brainbox" x="262" y="28" width="440" height="496" rx="10"/>
+        <text class="bt" x="282" y="54">MS-S1 MAX · 128 GB · UBUNTU SERVER</text>
+        <text class="s" x="282" y="72">always on · ~120 GB usable by the GPU · only reachable over Tailscale</text>
+
+        <rect class="n hot" x="282" y="88" width="400" height="62" rx="6"/>
+        <text class="t" x="298" y="113">Hermes Agent: the coordinator</text>
+        <text class="s" x="298" y="132">splits work · runs helpers · memory + skills · asks you first</text>
+
+        <rect class="n" x="282" y="178" width="190" height="62" rx="6"/>
+        <text class="t" x="296" y="203">Helper agents ×6</text>
+        <text class="s" x="296" y="222">parallel subtasks</text>
+
+        <rect class="n" x="492" y="178" width="190" height="62" rx="6"/>
+        <text class="t" x="506" y="203">n8n workflows</text>
+        <text class="s" x="506" y="222">webhooks · automations</text>
+
+        <rect class="n" x="282" y="268" width="400" height="62" rx="6"/>
+        <text class="t" x="298" y="293">vLLM: the local model</text>
+        <text class="s" x="298" y="312">Qwen3.6-35B-A3B · many requests at once · free per token</text>
+
+        <rect class="n later" x="282" y="358" width="190" height="62" rx="6"/>
+        <text class="t" x="296" y="383">Memory store</text>
+        <text class="s" x="296" y="402">second brain · later</text>
+
+        <rect class="n later" x="492" y="358" width="190" height="62" rx="6"/>
+        <text class="t" x="506" y="383">Nightly learning</text>
+        <text class="s" x="506" y="402">weight edits · week 2+</text>
+
+        <rect class="n gate" x="282" y="448" width="400" height="56" rx="6"/>
+        <text class="t" x="298" y="472">ask-claude gate</text>
+        <text class="s" x="298" y="490">queues each request · you read it · y/n · logged</text>
+
+        <!-- right column -->
+        <text class="el" x="758" y="34">ADD LATER</text>
+        <rect class="n later" x="758" y="48" width="206" height="66" rx="6"/>
+        <text class="t" x="772" y="72">Desktop · RTX 3060</text>
+        <text class="s" x="772" y="90">worker over SSH, small model</text>
+        <text class="s" x="772" y="104">after repair</text>
+
+        <rect class="n later" x="758" y="150" width="206" height="66" rx="6"/>
+        <text class="t" x="772" y="174">NAS (phase 2)</text>
+        <text class="s" x="772" y="192">RAID mirror · backups</text>
+        <text class="s" x="772" y="206">raw archive for the brain</text>
+
+        <rect class="n later" x="758" y="252" width="206" height="66" rx="6"/>
+        <text class="t" x="772" y="276">Home Assistant (phase 2)</text>
+        <text class="s" x="772" y="294">own 64-bit box + radio</text>
+        <text class="s" x="772" y="308">Hermes controls the home</text>
+
+        <rect class="n cloud" x="758" y="440" width="206" height="66" rx="6"/>
+        <text class="t" x="772" y="464">Claude (cloud)</text>
+        <text class="s" x="772" y="482">on call: hard planning,</text>
+        <text class="s" x="772" y="496">reviews · API key, spend cap</text>
+
+        <!-- wires: ways in → Hermes (Tailscale) -->
+        <path class="w vpn" d="M206 81 C236 81 248 110 282 112"/>
+        <path class="w vpn" d="M206 165 C238 165 250 128 282 126"/>
+        <circle class="dot vpn" cx="282" cy="112" r="3.2"/><circle class="dot vpn" cx="282" cy="126" r="3.2"/>
+        <text class="el" x="214" y="132">Tailscale</text>
+        <path class="w dash" d="M206 249 C236 249 240 290 262 300"/>
+        <text class="el" x="212" y="300">pings</text>
+        <path class="w" d="M206 373 H262"/><circle class="dot" cx="262" cy="373" r="3.2"/>
+        <text class="el" x="214" y="366">10GbE</text>
+
+        <!-- inside box -->
+        <path class="w" d="M377 150 V178"/><path class="w" d="M587 150 V178"/>
+        <path class="w" d="M377 240 V268"/><path class="w" d="M587 240 V268"/>
+        <circle class="dot" cx="377" cy="268" r="3"/><circle class="dot" cx="587" cy="268" r="3"/>
+        <path class="w dash" d="M377 330 V358"/><path class="w dash" d="M587 330 V358"/>
+        <path class="w" d="M682 119 C694 119 694 476 682 476"/>
+        <text class="el" x="604" y="440">only path out</text>
+
+        <!-- right wires -->
+        <path class="w dash" d="M702 100 C728 100 732 81 758 81"/>
+        <text class="el" x="708" y="80">SSH</text>
+        <path class="w dash" d="M702 183 H758"/>
+        <path class="w dash" d="M702 285 H758"/>
+        <text class="el" x="712" y="278">MCP</text>
+        <path class="w ok" d="M682 476 C716 476 724 473 758 473"/><circle class="dot ok" cx="758" cy="473" r="3.4"/>
+        <text class="el" x="706" y="462">your OK</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="sw hot"></i>coordinator</span>
+      <span><i class="sw"></i>in the first setup</span>
+      <span><i class="sw later"></i>later / optional</span>
+      <span><i class="sw gate"></i>approval gate to Claude</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="track">
+    <h2 id="track">Initial setup, step by step</h2>
+    <p class="lede">Every step ends in a check. Don't start the next step until the check passes, and paste me the output when you're unsure.</p>
+    <div class="days">
+      <div class="day">
+        <h3>Before power-on <span class="label">done</span></h3>
+        <ol class="steps">
+          <li class="step is-done"><span class="id">P-1</span><span class="what">Laptop prep and accounts <span class="pill p-done">done</span></span><span class="gate">Password manager, GitHub SSH key, Tailscale on laptop + phone, Ubuntu USB (GPT, UEFI, DD mode). Router swap moved to a separate day.</span></li>
+          <li class="step is-done"><span class="id">P0</span><span class="what">Store pickup <span class="pill p-done">done</span></span><span class="gate">128 GB / 2 TB unit, 0% Affirm, return date on your calendar.</span></li>
+          <li class="step is-done"><span class="id">P1</span><span class="what">Unbox and desk setup <span class="pill p-done">done</span></span><span class="gate">Monitor, keyboard and mouse connected; packaging kept; Ethernet unplugged for now.</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>Day 1 <span class="label">~3–4 h</span></h3>
+        <ol class="steps">
+          <li class="step is-now"><span class="id">P2</span><span class="what">BIOS <span class="pill p-now">now</span></span><span class="gate">Tap DEL at power-on. Optional update. Graphics memory 512 MB, AC Power Loss → On, Fast Boot off, Secure Boot on, USB first.</span></li>
+          <li class="step"><span class="id">P3</span><span class="what">Install Ubuntu Server <span class="pill p-next">next</span></span><span class="gate">Whole 2 TB drive, no disk encryption, OpenSSH on, import key from GitHub. Check: kernel ≥ 6.18.4, ~120 GB RAM, both 10GbE ports seen.</span></li>
+          <li class="step"><span class="id">P4</span><span class="what">Updates, SSH, firewall, Tailscale</span><span class="gate">SSH from the laptop works at home and over phone data.</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>Day 2 <span class="label">~3 h + downloads</span></h3>
+        <ol class="steps">
+          <li class="step"><span class="id">P5</span><span class="what">Give the GPU ~120 GB</span><span class="gate">GTT ≈ 120 GiB, VRAM ≈ 512 MiB.</span></li>
+          <li class="step"><span class="id">P6</span><span class="what">GPU containers</span><span class="gate">The GPU (gfx1151) shows up inside Docker.</span></li>
+          <li class="step"><span class="id">P7</span><span class="what">First model</span><span class="gate">50–80 tokens/s; 10 of 10 known answers right.</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>Day 3 <span class="label">~3 h</span></h3>
+        <ol class="steps">
+          <li class="step"><span class="id">P8</span><span class="what">vLLM model server</span><span class="gate">Tool calls work; 8 requests at once give the same answers as one.</span></li>
+          <li class="step"><span class="id">P9</span><span class="what">Run it 24/7</span><span class="gate">Comes back by itself after a reboot.</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>Day 4 <span class="label">~3 h</span></h3>
+        <ol class="steps">
+          <li class="step"><span class="id">P10</span><span class="what">Hermes as coordinator</span><span class="gate">Three helpers run in parallel and the tests pass. Then the daily habits (P10b): quality check on 5 of your real tasks, Desktop app, /sethome.</span></li>
+          <li class="step"><span class="id">P11</span><span class="what">n8n workflows</span><span class="gate">Calculator test: 1234 × 5678 = 7,006,652.</span></li>
+          <li class="step"><span class="id">P12</span><span class="what">Claude gate</span><span class="gate">Approve one request and deny one; both are in the log. The agent account can't read the key.</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>Days 5–12 <span class="label">mostly waiting</span></h3>
+        <ol class="steps">
+          <li class="step"><span class="id">P13</span><span class="what">Power-cut, port scan, 24 h soak</span><span class="gate">Recovers on its own; nothing open to the internet; no GPU resets.</span></li>
+          <li class="step"><span class="id">P14</span><span class="what">Keep or return</span><span class="gate">Decide by day 12 (window: 15 days, 29 with a Micro Center account).</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="after">
+    <h2 id="after">After the initial setup</h2>
+    <div class="phases">
+      <div class="phase p1"><span class="label">Week 2</span><h3>Prove the brain</h3><ul><li>6–8 agents at once (E14)</li><li>Giant models streamed from SSD (E8)</li><li>First overnight weight edit (E10)</li><li>Router swap to the BE800</li></ul><span class="cost">4 TB model drive only if E8 needs it (~$650–700)</span></div>
+      <div class="phase"><span class="label">Phase 2</span><h3>Storage, home, power</h3><ul><li>NAS with 2 × 24 TB mirrored</li><li>UPS for box, router, NAS</li><li>Home Assistant box + radio</li><li>Memory store, S21 watchdog</li></ul><span class="cost">~$2,500–3,000 (estimate)</span></div>
+      <div class="phase"><span class="label">Phase 3 · only if needed</span><h3>Scale out</h3><ul><li>Second 128 GB box for more agents</li><li>or a giant-model node</li><li>10GbE switch</li></ul><span class="cost">only if E14 shows the box is overloaded</span></div>
+      <div class="phase"><span class="label">Every month</span><h3>Running cost</h3><ul><li>Claude through the gate, with a cap</li><li>Electricity, ~$12–18</li><li>Local model: free per token</li></ul><span class="cost">budget $150–400/month</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="desk">
+    <h2 id="desk">The research desk</h2>
+    <p class="lede">What's already researched, what's queued, and what needs an answer from you before it can move.</p>
+    <div class="desk">
+      <div class="col">
+        <span class="label">Researched and in the runbook</span>
+        <ul>
+          <li><b>Box bring-up on Linux</b><span>Kernel, GPU memory, containers, vLLM, 10GbE driver</span><span class="ref">R29 · B04</span></li>
+          <li><b>Hermes as coordinator</b><span>Helpers, SSH workers, approvals, chat apps, Desktop app, daily habits</span><span class="ref">R31 · R32 · M13</span></li>
+          <li><b>Home network</b><span>BE800 ports, Google Fiber with your own router, the Pi's limits</span><span class="ref">R30 · D-026</span></li>
+          <li><b>Claude approval gate</b><span>ask-claude / claude-gate scripts, tested in a simulation</span><span class="ref">B04 P12</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <span class="label">Queued: research next</span>
+        <ul>
+          <li><b>Memory store pick</b><span>Graphiti, mem0 or Letta; where the index lives</span><span class="ref">R21 → after P12</span></li>
+          <li><b>NAS, drives and UPS sizing</b><span>Re-check prices; size the UPS to the box's real power draw</span><span class="ref">R22 · R24 → phase 2</span></li>
+          <li><b>Home Assistant hardware</b><span>A 64-bit box and a Zigbee/Thread radio; Hermes control</span><span class="ref">R23 → phase 2</span></li>
+          <li><b>S21 watchdog</b><span>Termux ping loop, alerts over cellular</span><span class="ref">R30 → P13</span></li>
+          <li><b>Engines</b><span>Sync the colibri fork; InferSSD on this box</span><span class="ref">R01 · R14 → week 2</span></li>
+          <li><b>Overnight weight edits</b><span>Run on a 30B MoE once the box is stable</span><span class="ref">R17 · M10 → E10</span></li>
+        </ul>
+      </div>
+      <div class="col you">
+        <span class="label">Waiting on you</span>
+        <ul>
+          <li><b>Google Fiber plan speed</b><span>Decides how the BE800 connects</span><span class="ref">Q6</span></li>
+          <li><b>Phone chat app</b><span>Signal (encrypted, needs a number) or Telegram (easiest)</span><span class="ref">Q8</span></li>
+          <li><b>Claude billing</b><span>API key with a monthly cap, or your subscription only</span><span class="ref">Q9</span></li>
+          <li><b>Hermes's first 3–5 jobs</b><span>Also sets what the nightly learning targets</span><span class="ref">Q11 · Q3</span></li>
+          <li><b>Desktop</b><span>Repair, specs, and which admin jobs the agent may do there</span><span class="ref">Q1 · Q10</span></li>
+          <li><b>Raspberry Pi model</b><span>Printed on the board</span><span class="ref">Q7</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Full notes: <a href="https://github.com/Jonnyb111/homelab-ai">github.com/Jonnyb111/homelab-ai</a> · runbook <span class="ref">stages/05-build/output/B04-ms-s1-max-bring-up.md</span> · open questions <span class="ref">setup/questionnaire.md</span></span>
+    <span>Speeds are community numbers until your own tests replace them.</span>
+  </footer>
+</div>
