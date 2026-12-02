@@ -1,4 +1,6 @@
-# Budget (USD, before tax; updated 2026-11-27)
+# Budget (USD, before tax; updated 2026-12-02)
+
+> **Bought 2026-12-02: Minisforum MS-S1 MAX 128 GB / 2 TB, Micro Center, $3,599.99, 0% APR Affirm** (D-025). That is $599.99 over the original ≤ $3,000 rule (D-008), by owner choice: ACEMAGIC (option A) couldn't be financed. At 12 months that's ~$300/mo, at 0% if the Affirm terms hold (check your plan). The table below is the pre-purchase comparison, kept for the record.
 
 **Rule (D-008):** the main purchase must be **≤ $3,000**, financed. Small extras may go on top. Monthly figures assume
 12-month 0% promo / 24-month 15% APR (R13). Actual terms depend on credit.
@@ -6,7 +8,7 @@
 ## Main purchase options (≤ $3,000)
 | Option | Total | 12 mo @ 0% | 24 mo @ 15% | Sources |
 |---|---:|---:|---:|---|
-| **A. ACEMAGIC M1A PRO+ 128 GB, no SSD** (recommended, M08) | **$2,999** | $250 | $145 | R13 (live store, 2026-11-27) |
+| A. ACEMAGIC M1A PRO+ 128 GB, no SSD (earlier pick; no Affirm) | **$2,999** | $250 | $145 | R13 (live store, 2026-11-27) |
 | A-alt. ONEXStation 128 GB / 1 TB (if A sells out; over the cap) | $3,199 | $267 | $155 | R13 |
 | E. WiCi One 5060 Ti (BF code); misses local training | $2,699 | $225 | $131 | R09 |
 | B. Used RTX 3090 24 GB + 4 TB Gen4 NVMe (+ PSU if needed) in the desktop | ~$2,250–2,450 | ~$195 | ~$113 | R06, R13 |

@@ -8,6 +8,8 @@ Researched: 2026-11-30 · Status: current (re-check versions before each step; s
   - Without them, "GPU compute workloads might fail to initialize or exhibit unpredictable behavior" ([AMD RDNA3.5 system optimization](https://rocm.docs.amd.com/en/latest/how-to/system-optimization/strixhalo.html)).
 - **Support table** (AMD pre-built binaries): ROCm **10.0/10.1, 7.14.x, 7.2.1–7.2.4** are ✅ on Ubuntu 24.04 HWE/OEM (versions above) **and Ubuntu 26.04 generic**. ROCm 7.1.x and 6.4.x are ❌ there. Kernels below 6.18.4 on other distributions are ⚠️.
   - Ubuntu 26.04, Fedora 43 and Arch 2026.02.01 carry the fixes in their native packaging (same page).
+- **Installer image (checked 2026-12-02):** current point release **26.04.1**: `ubuntu-26.04.1-live-server-amd64.iso`, SHA-256 `cc8a95cde20f6ced61a322420de00f10cc3c90ced545daa46cb9c1a117f1d927` ([releases.ubuntu.com/26.04](https://releases.ubuntu.com/26.04/), [SHA256SUMS](https://releases.ubuntu.com/26.04/SHA256SUMS)).
+  - USB with [Rufus](https://rufus.ie): partition scheme **GPT**, target **UEFI (non CSM)**, then **DD Image mode** when asked.
 - **Ubuntu 26.04's own `rocm` package** (universe) was ROCm 7.1 when one guide was written: too old, so use AMD's packages or containers (*community*, [nabe2030](https://github.com/nabe2030/faster-whisper-rocm-strix-halo)).
 - **Memory model** (AMD): keep the **BIOS VRAM reservation small (~0.5 GB)** and raise the shared **TTM/GTT** limit.
   - The default GTT is ~50% of RAM.

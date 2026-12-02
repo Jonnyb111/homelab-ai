@@ -38,12 +38,17 @@ Everything here happens on the **Windows laptop** or the home network. None of i
 - [ ] A power strip near the router. Later, a UPS (M12 phase 2).
 
 ### B. Laptop downloads and tools (PowerShell is enough)
-1. [ ] **Ubuntu Server 26.04.x LTS ISO** from ubuntu.com, plus the `SHA256SUMS` file from the same folder. Verify:
+1. [ ] **Ubuntu Server 26.04.1 LTS ISO:** `https://releases.ubuntu.com/26.04/ubuntu-26.04.1-live-server-amd64.iso` (expected SHA-256 in R29; or use the `SHA256SUMS` file in the same folder). Verify:
    ```powershell
    Get-FileHash .\ubuntu-26.04*-live-server-amd64.iso -Algorithm SHA256
    ```
    The hash must equal the ISO's line in `SHA256SUMS`.
-2. [ ] **Write the ISO** to stick 1 with **Rufus** (partition scheme GPT, target UEFI; choose "DD image" if it asks) or balenaEtcher.
+2. [ ] **Write the ISO** to stick 1 with **Rufus**:
+   - partition scheme **GPT** (Rufus may default to MBR, so change it), target **UEFI (non CSM)**;
+   - leave the file system, cluster size and label as they are; persistent partition off;
+   - Start → **DD Image mode** → OK.
+
+   Any stick ≥ 8 GB works; it gets wiped.
 3. [ ] **BIOS:** from Minisforum's support/download page for the **MS-S1 MAX**, download the latest BIOS zip. Unzip it so the files (e.g. `EfiFlash.nsh`, `SHWSA*.BIN`) sit at the **root** of stick 2, formatted **FAT32** (R29). Note the version for P2.
 4. [ ] **SSH key** (Windows has OpenSSH built in):
    ```powershell
@@ -136,7 +141,7 @@ Why 26.04 (R29):
 - Its kernel includes the RTL8127 10GbE driver, so no DKMS and Secure Boot can stay on.
 - The installer auto-picks the right kernel on this box.
 
-1. [ ] On the laptop, download **Ubuntu Server 26.04.x LTS** (or Desktop, if you want a GUI) from ubuntu.com. **Verify the SHA256** against ubuntu.com's checksum list. Write it to the USB stick with balenaEtcher or Rufus.
+1. [ ] The USB stick from P-1 B1–B2: **Ubuntu Server 26.04.1 LTS**, hash verified, written by Rufus with GPT/UEFI/DD. **Server, not Desktop:** the box runs headless and you use it over SSH. **Ubuntu only: no dual boot, no WSL** (D-028).
 2. [ ] Boot the box from the USB.
 3. [ ] Install options:
    - Use the **entire 2 TB NVMe** (this erases Windows).

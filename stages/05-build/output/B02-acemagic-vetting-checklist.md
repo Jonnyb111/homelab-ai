@@ -1,5 +1,7 @@
 # B02: Buying and vetting the ACEMAGIC M1A PRO+ (phase-1 brain box)
 
+> **Status: superseded (2026-11-30, D-025).** The MS-S1 MAX was bought instead; use [B04](B04-ms-s1-max-bring-up.md).
+
 Source facts: R25 (policies, reviews, 2024 malware incident), R13 (price), E8/E10/E14 (week-one tests). Status: checklist.
 
 ## Before you order

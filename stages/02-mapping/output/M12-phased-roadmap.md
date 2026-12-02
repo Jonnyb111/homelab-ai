@@ -9,10 +9,11 @@ Sources: R13 (live box prices), R22 (NAS/drives), R24 (power), R12/R17 (Claude c
 ## Phase 1: brain box (≤ $3,000 main purchase, REQ-11)
 | Item | Cost | Source |
 |---|---:|---|
-| **ACEMAGIC M1A PRO+, Ryzen AI Max+ 395, 128 GB, no SSD** | **$2,999** | R13 (live) |
-| 4 TB Gen4 NVMe (small extra) | ~$650 | R06 |
+| **Minisforum MS-S1 MAX, Ryzen AI Max+ 395, 128 GB / 2 TB: bought 2026-12-02** | **$3,599.99** (0% Affirm) | R13 (Micro Center 702314) |
+| ~~ACEMAGIC M1A PRO+ 128 GB, no SSD~~ (earlier pick; no Affirm) | $2,999 | R13 |
+| 4 TB Gen4 TLC NVMe (optional, for E8 giant models) | ~$650–700 | R06 |
 | *Alt:* AMD Ryzen AI Halo Dev Platform (supported AMD stack + 2 TB) | $3,999.99 list | R13 |
-| Financing | 12 mo 0% ≈ $250/mo · 24 mo 15% ≈ $145/mo (box) | R13 |
+| Financing | Affirm 0% APR (12 mo ≈ $300/mo; check the plan) | R13 |
 Gates: E8 (InferSSD tiering), **E14 (6–8 concurrent agents on vLLM, outputs verified)**, E10 (weight edit on a MoE) inside the return window.
 
 ## Phase 2: storage, home, resilience (after phase 1 proves out)

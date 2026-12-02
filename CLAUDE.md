@@ -7,7 +7,8 @@ numbered stage folders, a `CONTEXT.md` contract per stage, plain-markdown handof
 
 ## Goal
 A personal "Jarvis": **Claude** as the interactive front end, local MoE inference ([colibri](https://github.com/Jonnyb111/colibri) + InferSSD)
-for sub-model and long actions, and **local self-review retraining** of a MoE specialist. Main purchase ≤ $3,000, financed.
+for sub-model and long actions, and **local self-review retraining** of a MoE specialist. Main purchase: **MS-S1 MAX 128 GB, $3,599.99, 0% Affirm** (D-025; the ≤ $3,000 cap was exceeded by owner choice).
+**Now:** Hermes Agent on the box coordinates, Claude is on call behind an approval gate (D-027); Ubuntu Server 26.04.1 only (D-028); setup runbook B04.
 
 ## Map
 ```
@@ -81,3 +82,4 @@ homelab-ai/
 - 2026-12-02 (later): **Box picked up**; spare monitor, keyboard and mouse on hand. Owner: **Hermes = local coordinator, Claude on call behind an approval gate**; laptop = terminal; desktop = SSH worker; no VPS for now. R31 (Hermes features), M13 (roles + topology), D-027, REQ-01 updated, E11 redefined, B04 P10 (coordinator settings, delegation test) + P12 (ask-claude/claude-gate tested in a simulation; through-Claude route), questionnaire Q8–Q11.
 - 2026-12-02 (later): Phones added: S23+ = daily phone (client only), spare S21 = watchdog/alert relay (battery + cellular; Hermes runs in Termux on aarch64; can hold the Signal-bot number) (R30, M13, owner-profile). Owner is clearing the desk to start B04 P1.
 - 2026-12-02 (later): R32 Hermes beginner video (Metics Media) reviewed: our plan already covers always-on/separate/reachable + approvals; added B04 P10b (coordinator quality check, Desktop remote gateway over Tailscale, /sethome, /new, separate agent accounts, cron paused + pinned model, backups, Kanban later).
+- 2026-12-02 (later): Owner in BIOS, Ubuntu USB being written (Rufus: GPT/UEFI, DD mode; ubuntu-26.04.1-live-server-amd64.iso, SHA-256 in R29). D-028: Ubuntu Server only, no dual boot/WSL. Synced stale files to the current choices: recommendation.md rewritten, options-layout.html (artifact) shows the bought MS-S1 MAX, README, budget, M12 phase 1, B02 marked superseded, B04 P-1/P3 exact ISO + Rufus settings.
