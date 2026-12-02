@@ -17,4 +17,4 @@
 ## Outputs
 | Artifact | Location |
 |---|---|
-| M01 colibri fit · M02 owned hardware · M03 WiCi variations · M04 critic loop · M05 model plan · M06 Jarvis architecture · M07 self-review retraining loop · M08 ≤ $3k hardware · M09 tiered-memory fit · M10 training while you sleep · M11 target architecture · M12 phased roadmap | `output/` |
+| M01 colibri fit · M02 owned hardware · M03 WiCi variations · M04 critic loop · M05 model plan · M06 Jarvis architecture · M07 self-review retraining loop · M08 ≤ $3k hardware · M09 tiered-memory fit · M10 training while you sleep · M11 target architecture · M12 phased roadmap · M13 machine roles + Hermes coordinator | `output/` |

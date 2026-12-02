@@ -4,7 +4,7 @@ Target shape: **Claude (Anthropic API, heavy model) orchestrates local server ag
 
 | ID | Requirement | Owner's answer / source | Verified by |
 |---|---|---|---|
-| REQ-01 | Claude is the orchestrator; it delegates work to local agents | Refinement message, 2026-11-28 (D-007) | E11 (orchestrator → local agent round trip) |
+| REQ-01 | **Hermes Agent on the brain box is the coordinator**; it delegates to local child agents and workers. **Claude is on call** for hard planning/review, and only after the owner approves what leaves the house. The laptop, phone, desktop or a VPS are terminals attached to that one coordinator | Owner answers 2026-12-02 (was: "Claude orchestrates", 2026-11-28, D-007); D-027, M13 | E11 (Hermes → local child round trip + gated ask-claude round trip) |
 | REQ-02 | External brain = **(a) memory/knowledge store + (b) big local model + (c) self-improving model** | Q: brain role, all three | E12 (memory recall), E8 (big model), E9/E10 (self-improving) |
 | REQ-03 | A **local data-governance supervisor** decides what may leave the home. The owner designs and builds it; we provide a **hook on every outbound path** | Q: privacy | M11 traceability: every Claude-bound call passes the gate interface |
 | REQ-04 | Local agents do **code & build**, **home/device control**, and run **future owner projects/tools** (an extensible registry) | Q: agent jobs | E11, E13 |

@@ -25,3 +25,7 @@ Brain role, privacy/governance, agent jobs, uptime, concurrency, brain size, hom
 5. **Using Claude to edit the local model's weights (M10):** check Anthropic's usage policy/commercial terms for this use. OK to proceed once confirmed?
 6. **Google Fiber plan tier** (1 Gig, 2 Gig, 5/8 Gig) and **what is plugged into the Fiber Jack today** (a Google router/Network Box, or nothing). Decides whether the BE800 replaces it or sits behind it in bridge mode (R30, D-026).
 7. **Raspberry Pi model** (printed on the board: "Model B+" or "Pi 2 Model B") and whether you have a microSD card + micro-USB supply for it.
+8. **Phone chat app for Hermes** (R31): Signal (end-to-end encrypted; the bot needs its own phone number), Telegram (easiest; Telegram's servers see bot chats), or Discord/Matrix?
+9. **Claude billing for `ask-claude`:** an API key with a monthly cap (pay per use, counts toward REQ-10), or only Claude Code under your subscription, used by you (route B)?
+10. **Desktop sudo allowlist** for the `agent` account (M13): which admin jobs should the agent be allowed to do there (restart its model service, install updates, reboot)?
+11. **First 3–5 jobs for Hermes** (also seeds Q3): e.g. code projects, research digests, home control, the shorts pipeline, file/NAS chores.

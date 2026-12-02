@@ -32,7 +32,7 @@ Giant-model streaming (E8) and nightly weight edits (E10) come after, in week 2.
 Everything here happens on the **Windows laptop** or the home network. None of it needs the box. Doing it now saves ~2 h on day 1 and keeps the home-network change **separate** from the box bring-up (one variable at a time; D-026).
 
 ### A. Things to have on the table (physical)
-- [ ] **Monitor + USB keyboard (+ mouse)**: borrow them from the down RTX 3060 desktop. The box has HDMI (and USB4 Alt-DP); the laptop **can't** be used as a monitor.
+- [x] **Monitor + USB keyboard (+ mouse)**: the owner has spares (2026-12-02). The box has HDMI (and USB4 Alt-DP); the laptop **can't** be used as a monitor.
 - [ ] **Two USB sticks, ≥ 8 GB each:** one for the BIOS update (FAT32), one for the Ubuntu installer. One stick works if you redo it between P2 and P3. Everything on them gets erased.
 - [ ] **Cat 8 cable:** box ↔ router. Fine for 10G (R30).
 - [ ] A power strip near the router. Later, a UPS (M12 phase 2).
@@ -106,7 +106,7 @@ Not on the critical path, and it **can't run Home Assistant** (32-bit; R30).
   - Rear: 2 × USB4 v2 80 Gbps, 2 × 10GbE RJ45, HDMI, USB-A.
 - [ ] Photograph the bottom label and serial for **your own records** (not the repo).
 - [ ] Placement: on a hard surface, ≥ 10 cm of free air at the vents, not in a closed cabinet.
-- [ ] Connect the desktop's monitor (HDMI), USB keyboard, **Ethernet** (rear 10GbE port 1 → **BE800 10G LAN port** via the Cat 8 cable) and power.
+- [ ] Connect the spare monitor (HDMI), USB keyboard, **Ethernet** (rear 10GbE port 1 → **BE800 10G LAN port** via the Cat 8 cable) and power.
 
 **Gate P1:** it powers on, fans spin, the Minisforum logo appears. *Fail:* no power or no picture → try the other display output (USB4 Alt-DP) and another outlet. Still dead → return as defective (DOA).
 
@@ -434,7 +434,9 @@ until curl -sf localhost:8000/v1/models >/dev/null; do sleep 10; done; echo READ
 - [ ] After a reboot, vLLM comes back by itself and answers; note how many minutes that takes.
 - [ ] Gate P8 (c) passes again.
 
-## P10: Hermes Agent on the local model (software)
+## P10: Hermes Agent on the local model: the coordinator (software)
+Hermes is the **single local coordinator** (M13, R31). Claude is on call only through the gated `ask-claude` tool (P12). For now, **don't give Hermes an Anthropic key.**
+
 Run agents as a **separate, non-admin user**, so an agent mistake can't touch your admin account or system files.
 1. [ ] `sudo adduser agent`, then `sudo -iu agent`.
 2. [ ] Install:
@@ -448,13 +450,31 @@ Run agents as a **separate, non-admin user**, so an agent mistake can't touch yo
    - model = the ID from `/v1/models`;
    - context **65536**.
 4. [ ] `hermes doctor`.
+5. [ ] Coordinator settings (as `agent`; names from R31, so check `hermes config` if one was renamed):
+   ```bash
+   hermes config set approvals.mode manual
+   ```
+   ```bash
+   hermes config set terminal.backend local
+   ```
+   ```bash
+   hermes config set delegation.max_concurrent_children 6
+   ```
+   Children inherit the local vLLM route (no `delegation.provider` set), so all 6 run on the box (E14).
+   - The sandbox **is** the unprivileged `agent` account.
+   - **Don't add `agent` to the `docker` group.** It's root-equivalent and would defeat the Claude gate (P12).
+   - A Docker sandbox with egress isolation (R31) comes later, with rootless Docker.
+6. [ ] Gateway as a service, so it survives reboots and you can attach from anywhere: `hermes gateway install`. Then on the **laptop**, install **Hermes Desktop** (Windows) and add the box as an SSH connection over Tailscale, or just `ssh agent@brain` and run `hermes`.
+7. [ ] Optional, after the gate: the phone chat app with `hermes gateway setup` (Signal or Telegram; set the allowlist to **your** user ID only; questionnaire Q8).
 
 **Gate P10:**
 - [ ] `hermes doctor` passes.
-- [ ] (Optional, safer) In Hermes settings, run its terminal/commands inside a Docker sandbox if offered, rather than directly on the host.
+- [ ] `id agent` shows **no** `sudo` or `docker` group.
 - [ ] Give Hermes a task that needs tools, e.g. *"Create a folder ~/hermes-test, write a Python script there that prints the first 10 Fibonacci numbers, run it, and show the output."*
 - [ ] The folder, script and correct output exist (0 1 1 2 3 5 8 13 21 34).
 - [ ] `docker logs --tail 50 vllm` shows the requests arriving, which proves it used the **local** model, not a cloud one.
+- [ ] **Delegation check (E11 part 1):** *"Use 3 subagents in parallel: one writes `fib.py`, one writes `primes.py` (first 10 primes), one writes tests for both; then run the tests."* All 3 children show up, the tests pass, and vLLM's log shows concurrent requests.
+- [ ] Detach test: close the laptop terminal mid-task, re-attach with `hermes`, and the task has finished.
 
 *Fail:*
 - Poor or empty replies → wrong base URL, model name or context (R29).
@@ -498,22 +518,100 @@ Run agents as a **separate, non-admin user**, so an agent mistake can't touch yo
 
 *Fail:* "Error in sub-node OpenAI Chat Model" → check the base URL ends in `/v1`, check that `curl 127.0.0.1:8000/v1/models` works on the box, and check that vLLM has tool calling on (P8 step 3).
 
-## P12: Claude orchestrates a local agent: first round trip (software; E11)
-The minimum proof of REQ-01: Claude hands work to the local side and gets a checked result back.
+## P12: Claude on call: the approval gate, plus "through Claude" (software; E11)
+Two routes to Claude, both under your control (M13):
+- **A. Hermes asks Claude.** Requests queue up, and nothing leaves until **you** approve each one.
+- **B. You talk to Claude**, from Claude Code on the laptop, and Claude hands work to the box.
+
+### A. The `ask-claude` gate (REQ-03 stub; your governance supervisor replaces it later)
+1. [ ] As **admin**, create the folders and the key file (`agent` can write requests and read replies, but **can't read the key**):
+   ```bash
+   sudo mkdir -p /srv/claude-gate/outbox /srv/claude-gate/inbox /srv/claude-gate/done /etc/claude-gate
+   ```
+   ```bash
+   sudo chown $USER:agent /srv/claude-gate/outbox /srv/claude-gate/inbox && sudo chmod 2770 /srv/claude-gate/outbox && sudo chmod 2750 /srv/claude-gate/inbox
+   ```
+   ```bash
+   sudo chown $USER:$USER /srv/claude-gate/done && sudo chmod 700 /srv/claude-gate/done
+   ```
+   ```bash
+   sudo install -m 600 -o root -g root /dev/null /etc/claude-gate/key && sudo nano /etc/claude-gate/key
+   ```
+   Paste the Anthropic API key (P-1 B7), save. It never goes into the repo or into Hermes.
+2. [ ] `/usr/local/bin/ask-claude` (run by Hermes as `agent`; it queues a request and waits up to 30 min for your decision):
+   ```bash
+   #!/usr/bin/env bash
+   # usage: ask-claude "question"   or   echo "question" | ask-claude
+   set -euo pipefail
+   q="${1:-$(cat)}"
+   id="$(date +%s)-$$"
+   jq -n --arg q "$q" '{q:$q}' > "/srv/claude-gate/outbox/$id.json"
+   echo "Queued $id for owner approval; waiting..." >&2
+   for _ in $(seq 1 360); do
+     if [ -f "/srv/claude-gate/inbox/$id.txt" ]; then cat "/srv/claude-gate/inbox/$id.txt"; exit 0; fi
+     sleep 5
+   done
+   echo "No decision within 30 min; continue without Claude." >&2
+   exit 2
+   ```
+3. [ ] `/usr/local/bin/claude-gate` (run by **you**; shows each pending request, sends only on `y`, logs everything):
+   ```bash
+   #!/usr/bin/env bash
+   set -euo pipefail
+   G=/srv/claude-gate
+   MODEL="${CLAUDE_MODEL:-claude-sonnet-5-5}"
+   KEY="$(sudo cat /etc/claude-gate/key)"
+   shopt -s nullglob
+   pending=("$G"/outbox/*.json)
+   [ ${#pending[@]} -gt 0 ] || { echo "Nothing pending."; exit 0; }
+   for f in "${pending[@]}"; do
+     id="$(basename "$f" .json)"
+     echo "=== request $id ($(wc -c < "$f") bytes) ==="
+     jq -r .q "$f"
+     echo
+     read -rp "Send this to Claude? [y/N] " a
+     if [ "$a" = "y" ]; then
+       jq --arg m "$MODEL" '{model:$m, max_tokens:4000, messages:[{role:"user", content:.q}]}' "$f" \
+         | curl -sS https://api.anthropic.com/v1/messages \
+             -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" -d @- \
+         | jq -r '.content[0].text // ("ERROR: " + .error.message)' > "$G/inbox/$id.txt"
+       echo "$(date -Is) SENT $id $(wc -c < "$f")B model=$MODEL" | sudo tee -a /var/log/claude-gate.log > /dev/null
+     else
+       echo "DENIED by owner; continue without Claude." > "$G/inbox/$id.txt"
+       echo "$(date -Is) DENIED $id" | sudo tee -a /var/log/claude-gate.log > /dev/null
+     fi
+     mv "$f" "$G/done/"
+   done
+   ```
+   ```bash
+   sudo chmod 755 /usr/local/bin/ask-claude /usr/local/bin/claude-gate
+   ```
+4. [ ] Tell Hermes about it. As `agent`, in a Hermes chat: *"Remember: you have no direct access to Claude. When a task needs stronger reasoning or a review, run `ask-claude` with a short, self-contained question that contains no personal data unless it's needed, then continue with the answer. If it exits 2, continue without it."* Hermes saves this to memory. Making it a skill is better (`skill_manage`; `skills.write_approval` asks you first).
+5. [ ] Optional: phone alert. In `ask-claude`, after queuing, add `hermes send "<your chat>" "Claude request $id waiting"` (R31 "pipe script output"). Approve from the phone with Tailscale + an SSH app, by running `claude-gate`.
+
+**Gate P12-A:**
+- [ ] As `agent`, `cat /etc/claude-gate/key` → *Permission denied*.
+- [ ] Ask Hermes: *"Ask Claude for a one-line review of ~/hermes-test/fib.py."* It runs `ask-claude` and waits.
+- [ ] You run `claude-gate`, see the exact text, and answer `y`. Hermes continues with Claude's reply.
+- [ ] Repeat and answer `n`. Hermes continues without Claude, and the log shows `DENIED`.
+- [ ] `/var/log/claude-gate.log` has both lines.
+
+### B. Through Claude (you → Claude → the box)
 1. [ ] In n8n, make a workflow:
    - **Webhook** (POST, path `local-agent`);
    - **AI Agent** (vLLM model, tools as needed);
    - **Respond to Webhook** with the agent's output.
    - Activate it. The production URL is `http://127.0.0.1:5678/webhook/local-agent` on the box.
-2. [ ] Install Claude Code on the box (follow Anthropic's current install instructions) and sign in **as the `agent` user**. Then ask:
-   *"Send a POST with JSON {"task":"Summarize the files in ~/hermes-test"} to http://127.0.0.1:5678/webhook/local-agent, then check the reply against the actual files and tell me if it is correct."*
+2. [ ] Install Claude Code on the box (follow Anthropic's current install instructions) and sign in as **your admin user, not `agent`**, so the agent account never holds Claude credentials. From the laptop: `ssh you@brain`, run `claude`, then ask:
+   *"Send a POST with JSON {"task":"Summarize the files in /home/agent/hermes-test"} to http://127.0.0.1:5678/webhook/local-agent, then check the reply against the actual files and tell me if it is correct."*
+   (Give your admin user read access to that folder, or copy the files.)
 
-**Gate P12:**
+**Gate P12-B:**
 - [ ] Claude calls the webhook.
 - [ ] The local model does the work (the vLLM log shows the request).
 - [ ] Claude reviews the answer against the files and reports it correct.
 
-That's the full loop **Claude → local agent → result → Claude review**. The proper orchestrator (Agent SDK + MCP + job queue, M11/R20) is built next, on this proven base.
+Here **you** chose to involve Claude, so no gate is needed: you see everything Claude sees. Later, Claude can also reach Hermes's own API server (R31, `API_SERVER_ENABLED`, bound to 127.0.0.1 with a key) to hand whole tasks to the coordinator.
 
 ## P13: 24/7, recovery and soak (physical + software; E15)
 - [ ] **Power-cut test:** while idle, **pull the power cord** for 30 s, then plug it back in.

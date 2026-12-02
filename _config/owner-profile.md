@@ -17,7 +17,7 @@ See `_config/requirements.md` (REQ-01…13): Claude orchestrator → local agent
 
 ## Hardware owned (as of 2026-11-27)
 
-### Laptop: Lenovo Legion Pro 5i Gen 8 (16IRX8), main daily machine, Windows 11
+### Laptop: Lenovo Legion Pro 5i Gen 8 (16IRX8), main daily machine, Windows 11; role: **terminal** (M13)
 | Part | Spec |
 |---|---|
 | CPU | Intel Core i9-13900HX (8P+16E, 32 threads) |
@@ -28,9 +28,10 @@ See `_config/requirements.md` (REQ-01…13): Claude orchestrator → local agent
 
 ### Desktop: RTX 3060 (**currently down**; specs deferred)
 - Can take a new SSD. CPU/RAM/motherboard/PSU/VRAM variant: unknown, to revisit when it's back up.
-- Its **monitor, keyboard and mouse** are the console for the brain box's BIOS/install (B04 P-1).
+- Role when repaired: **worker** with a small model, reached by the coordinator over SSH (M13). The owner has separate spare peripherals for the brain box.
 
-### Brain box: Minisforum MS-S1 MAX 128 GB / 2 TB (reserved at Micro Center, D-025; pickup pending)
+### Brain box: Minisforum MS-S1 MAX 128 GB / 2 TB (Micro Center, D-025): **picked up 2026-12-02**; spare monitor, keyboard and mouse on hand
+- Role: workhorse (models) and host of the Hermes coordinator (M13).
 
 ### Raspberry Pi, 2014 (unconfigured)
 - HDMI, micro-USB power, AV jack, Ethernet, 4 × USB → Pi 1 Model B+ or Pi 2 Model B (check the board print). 32-bit only, 100 Mbit.
