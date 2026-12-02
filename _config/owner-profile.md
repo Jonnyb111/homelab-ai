@@ -41,6 +41,9 @@ See `_config/requirements.md` (REQ-01…13): Claude orchestrator → local agent
 - **Galaxy S23+**: daily phone, client only (not to be reflashed).
 - **Galaxy S21**: spare; candidate **watchdog / alert relay** (battery + optional cellular), and the Signal-bot number holder (R30, M13).
 
+### Wearables
+- **Even Realities G2** smart glasses. The owner is developing an Even Hub app similar to Conversate, to run on **local** models (R33, M13).
+
 ### Network gear
 - **TP-Link Archer BE800** (Wi-Fi 7, 2 × 10G + 4 × 2.5G), owned, **not in use** (R30).
 - Cat 8 Ethernet cable (10G-capable).

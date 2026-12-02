@@ -62,6 +62,8 @@ Everything here happens on the **Windows laptop** or the home network. None of i
 9. [ ] Read P0–P4 once, start to finish.
 
 ### C. Home network: put the Archer BE800 in charge (D-026; R30)
+> **Superseded by the dedicated runbook [B05](B05-archer-be800-router.md)** (2026-12-02): Stage A = reset + configure with the house untouched; Stage B = swap day. Install the box on the **current** router; it moves to the BE800 in B05 Stage B.
+
 **First find out** what's connected now. Check the Google Fiber account (plan tier) and look at the Fiber Jack: does it go to a Google router/Network Box, or nothing?
 
 | What you have | Do this |
@@ -142,16 +144,33 @@ Why 26.04 (R29):
 - The installer auto-picks the right kernel on this box.
 
 1. [ ] The USB stick from P-1 B1–B2: **Ubuntu Server 26.04.1 LTS**, hash verified, written by Rufus with GPT/UEFI/DD. **Server, not Desktop:** the box runs headless and you use it over SSH. **Ubuntu only: no dual boot, no WSL** (D-028).
-2. [ ] Boot the box from the USB.
-3. [ ] Install options:
-   - Use the **entire 2 TB NVMe** (this erases Windows).
-   - LVM: yes.
-   - **Disk encryption: no for the system disk, for now.** A passphrase at boot would stop the box coming back by itself after a power cut (REQ-07). Sensitive data gets its own encrypted folder later.
-   - Hostname: e.g. `brain`.
-   - User: your admin account.
-   - **Install OpenSSH server: yes.** Import your SSH key from GitHub if offered.
-   - Don't select extra snaps.
-4. [ ] Reboot and remove the USB.
+2. [ ] **Order: BIOS first (P2), then Ubuntu.** Before booting the installer, **plug Ethernet in** (rear 10GbE port → your **current** working router; it moves to the BE800 on swap day, B05). The installer needs the network to import your GitHub SSH key and fetch updates. Windows is about to be erased, so being online is fine now.
+3. [ ] Boot from the USB: rely on "USB first" from P2, or tap the boot-menu key at power-on (often **F7** on Minisforum; confirm on screen). At the GRUB menu choose **Try or Install Ubuntu Server**.
+   - It doesn't boot (Secure Boot error) → BIOS → Secure Boot **Off**, install, then turn it back on and confirm it still boots.
+4. [ ] **Installer screens, in order** (labels can differ slightly between point releases):
+
+   | Screen | Answer |
+   |---|---|
+   | Language | **English** |
+   | Installer update available | **Update to the new installer** if offered (online); "Continue without updating" is fine too |
+   | Keyboard | **English (US)** / English (US), or your layout |
+   | Choose type of install | **Ubuntu Server** (not "minimized"). **Search for third-party drivers: leave unchecked** (nothing needed; the GPU and 10GbE drivers are in the kernel) |
+   | Network | The plugged-in 10GbE port shows an address from DHCP (e.g. `enp…` `192.168.x.x`). Leave **DHCP**; the second port and Wi-Fi stay unconfigured. **Done** |
+   | Proxy | leave **blank** |
+   | Ubuntu archive mirror | default; wait for "This mirror location passed tests" → **Done** |
+   | Guided storage | **Use an entire disk** → pick the **~2 TB NVMe** (check the size, **not** the USB stick). **Set up this disk as an LVM group: ✔**. **Encrypt the LVM group with LUKS: ✘** (it would block unattended reboots, REQ-07) |
+   | Storage summary | Under USED DEVICES, look at `ubuntu-lv`. **If it's much smaller than the disk** (often ~100 GB), select `ubuntu-lv` → **Edit** → set **Size** to the maximum shown → **Save**. Then **Done** → **Continue** on the "destructive action" warning (this erases Windows) |
+   | Profile | Your name; **server name `brain`**; username = your admin name (not `agent`); a strong password (password manager) |
+   | Upgrade to Ubuntu Pro | **Skip for now** |
+   | SSH | **Install OpenSSH server: ✔**. **Import SSH identity: from GitHub**, then your GitHub username, and confirm the key it shows matches your laptop key. **Allow password authentication over SSH: leave ✔ for now** (P4 turns it off once key login works) |
+   | Featured server snaps | **select none** → Done |
+   | Installing / "Install complete!" | wait (security updates download if online) → **Reboot Now** → remove the USB when asked → Enter |
+
+   If you skipped the `ubuntu-lv` edit, fix it after the first login:
+   ```bash
+   sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+   ```
+5. [ ] First login at the console with your username and password.
 
 **Gate P3.** Log in at the console and run:
 ```bash
@@ -169,10 +188,14 @@ ip -br addr
 ```bash
 free -g
 ```
+```bash
+df -h /
+```
 - [ ] Kernel **≥ 6.18.4**: required for the GPU (AMD).
 - [ ] Ubuntu 26.04.x.
 - [ ] Both RTL8127 ports show `Kernel driver in use: r8169`, and one has an IP address.
 - [ ] `free -g` shows ~**120+ GB** total.
+- [ ] `df -h /` shows ~**1.8 TB** for `/` (the whole disk, not ~100 GB).
 
 *Fail:*
 - Kernel < 6.18.4 → `sudo apt update && sudo apt full-upgrade`, reboot, re-check.

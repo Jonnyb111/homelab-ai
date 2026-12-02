@@ -16,6 +16,7 @@
 | Artifact | Location |
 |---|---|
 | B01 desktop critic node (3060) | `output/B01-desktop-node.md` |
+| B05 Archer BE800 router: reset, staged setup, swap day | `output/B05-archer-be800-router.md` |
 | B02 ACEMAGIC buying and vetting checklist (**superseded** by B04) | `output/B02-acemagic-vetting-checklist.md` |
 | B03 laptop client/drafter | `output/B03-laptop-client.md` (todo) |
 | B04 MS-S1 MAX 128 GB bring-up (pickup → agent platform, gated) | `output/B04-ms-s1-max-bring-up.md` |

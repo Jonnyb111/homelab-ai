@@ -29,3 +29,4 @@ Brain role, privacy/governance, agent jobs, uptime, concurrency, brain size, hom
 9. **Claude billing for `ask-claude`:** an API key with a monthly cap (pay per use, counts toward REQ-10), or only Claude Code under your subscription, used by you (route B)?
 10. **Desktop sudo allowlist** for the `agent` account (M13): which admin jobs should the agent be allowed to do there (restart its model service, install updates, reboot)?
 11. **First 3–5 jobs for Hermes** (also seeds Q3): e.g. code projects, research digests, home control, the shorts pipeline, file/NAS chores.
+12. **Even G2 app:** what should it do live (conversation prompts, transcription, translation, notes)? Does your current build get microphone audio from the glasses or the phone, and does it run through the Even app's web view? Want it on the box's local speech-to-text + model (R33)?

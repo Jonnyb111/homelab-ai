@@ -112,7 +112,7 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
 
 <div class="wrap">
   <header>
-    <span class="label">homelab-ai · as of 2026-12-02 · box on the desk, BIOS next</span>
+    <span class="label">homelab-ai · as of 2026-12-02 · powering on: BIOS, then Ubuntu · router staging in parallel</span>
     <h1>Jarvis Home Lab Map</h1>
     <p class="lede">The goal: a personal assistant that runs 24/7 on your own box. Hermes coordinates a local model and a team of helper agents. Claude steps in for hard planning or review, but only after you approve each request. You reach it from your laptop or phone over a private network, and at night it learns from the day's mistakes.</p>
   </header>
@@ -120,12 +120,12 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
   <section aria-label="Where you are now">
     <div class="now">
       <span class="led" aria-hidden="true"></span>
-      <strong>You are here: P2, firmware (BIOS) setup</strong>
+      <strong>You are here: P2 BIOS → P3 Ubuntu install · router: B05 Stage A</strong>
       <div class="meta">
         <span>Box: MS-S1 MAX · 128 GB · 2 TB</span>
         <span>Return window: decide by day 12</span>
         <span>Installer: Ubuntu Server 26.04.1</span>
-        <span>Runbook: B04</span>
+        <span>Runbooks: B04 (box) · B05 (router)</span>
       </div>
     </div>
   </section>
@@ -155,7 +155,7 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
         <rect class="n" x="16" y="340" width="190" height="66" rx="6"/>
         <text class="t" x="30" y="364">Router + Google Fiber</text>
         <text class="s" x="30" y="382">now: current router</text>
-        <text class="s" x="30" y="396">later: Archer BE800, 10G port</text>
+        <text class="s" x="30" y="396">BE800 staged, swap later</text>
 
         <rect class="n later" x="16" y="424" width="190" height="52" rx="6"/>
         <text class="t" x="30" y="446">Raspberry Pi (2014)</text>
@@ -211,6 +211,11 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
         <text class="s" x="772" y="294">own 64-bit box + radio</text>
         <text class="s" x="772" y="308">Hermes controls the home</text>
 
+        <rect class="n later" x="758" y="346" width="206" height="66" rx="6"/>
+        <text class="t" x="772" y="370">Even G2 glasses</text>
+        <text class="s" x="772" y="388">your app via the phone:</text>
+        <text class="s" x="772" y="402">local speech-to-text + model</text>
+
         <rect class="n cloud" x="758" y="440" width="206" height="66" rx="6"/>
         <text class="t" x="772" y="464">Claude (cloud)</text>
         <text class="s" x="772" y="482">on call: hard planning,</text>
@@ -239,6 +244,8 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
         <text class="el" x="708" y="80">SSH</text>
         <path class="w dash" d="M702 183 H758"/>
         <path class="w dash" d="M702 285 H758"/>
+        <path class="w dash vpn" d="M702 379 H758"/>
+        <text class="el" x="706" y="372">Tailscale</text>
         <text class="el" x="712" y="278">MCP</text>
         <path class="w ok" d="M682 476 C716 476 724 473 758 473"/><circle class="dot ok" cx="758" cy="473" r="3.4"/>
         <text class="el" x="706" y="462">your OK</text>
@@ -259,7 +266,8 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
       <div class="day">
         <h3>Before power-on <span class="label">done</span></h3>
         <ol class="steps">
-          <li class="step is-done"><span class="id">P-1</span><span class="what">Laptop prep and accounts <span class="pill p-done">done</span></span><span class="gate">Password manager, GitHub SSH key, Tailscale on laptop + phone, Ubuntu USB (GPT, UEFI, DD mode). Router swap moved to a separate day.</span></li>
+          <li class="step is-done"><span class="id">P-1</span><span class="what">Laptop prep and accounts <span class="pill p-done">done</span></span><span class="gate">Password manager, GitHub SSH key, Tailscale on laptop + phone, Ubuntu USB (GPT, UEFI, DD mode).</span></li>
+          <li class="step is-now"><span class="id">B05</span><span class="what">Router: reset + stage the BE800 <span class="pill p-now">now</span></span><span class="gate">Factory reset, temporary Wi-Fi name, firmware, lockdown, config backup. House untouched; the swap waits for a quiet day.</span></li>
           <li class="step is-done"><span class="id">P0</span><span class="what">Store pickup <span class="pill p-done">done</span></span><span class="gate">128 GB / 2 TB unit, 0% Affirm, return date on your calendar.</span></li>
           <li class="step is-done"><span class="id">P1</span><span class="what">Unbox and desk setup <span class="pill p-done">done</span></span><span class="gate">Monitor, keyboard and mouse connected; packaging kept; Ethernet unplugged for now.</span></li>
         </ol>
@@ -267,8 +275,8 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
       <div class="day">
         <h3>Day 1 <span class="label">~3–4 h</span></h3>
         <ol class="steps">
-          <li class="step is-now"><span class="id">P2</span><span class="what">BIOS <span class="pill p-now">now</span></span><span class="gate">Tap DEL at power-on. Optional update. Graphics memory 512 MB, AC Power Loss → On, Fast Boot off, Secure Boot on, USB first.</span></li>
-          <li class="step"><span class="id">P3</span><span class="what">Install Ubuntu Server <span class="pill p-next">next</span></span><span class="gate">Whole 2 TB drive, no disk encryption, OpenSSH on, import key from GitHub. Check: kernel ≥ 6.18.4, ~120 GB RAM, both 10GbE ports seen.</span></li>
+          <li class="step is-now"><span class="id">P2</span><span class="what">BIOS <span class="pill p-now">now</span></span><span class="gate">BIOS first, then Ubuntu. Tap DEL at power-on. Optional update. Graphics memory 512 MB, AC Power Loss → On, Fast Boot off, Secure Boot on, USB first.</span></li>
+          <li class="step"><span class="id">P3</span><span class="what">Install Ubuntu Server <span class="pill p-next">next</span></span><span class="gate">Ethernet in. Ubuntu Server, whole 2 TB disk with LVM, no encryption, grow ubuntu-lv to full size, server name brain, OpenSSH + GitHub key, no snaps. Check: kernel ≥ 6.18.4, ~120 GB RAM, / ≈ 1.8 TB.</span></li>
           <li class="step"><span class="id">P4</span><span class="what">Updates, SSH, firewall, Tailscale</span><span class="gate">SSH from the laptop works at home and over phone data.</span></li>
         </ol>
       </div>
@@ -326,11 +334,13 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
           <li><b>Hermes as coordinator</b><span>Helpers, SSH workers, approvals, chat apps, Desktop app, daily habits</span><span class="ref">R31 · R32 · M13</span></li>
           <li><b>Home network</b><span>BE800 ports, Google Fiber with your own router, the Pi's limits</span><span class="ref">R30 · D-026</span></li>
           <li><b>Claude approval gate</b><span>ask-claude / claude-gate scripts, tested in a simulation</span><span class="ref">B04 P12</span></li>
+          <li><b>Router reset and swap plan</b><span>Port plan, lockdown settings, swap-day steps and rollback</span><span class="ref">B05 · D-029</span></li>
         </ul>
       </div>
       <div class="col">
         <span class="label">Queued: research next</span>
         <ul>
+          <li><b>Even G2 app on local models</b><span>Mic audio access, web-view networking over Tailscale, live latency</span><span class="ref">R33 → after P12</span></li>
           <li><b>Memory store pick</b><span>Graphiti, mem0 or Letta; where the index lives</span><span class="ref">R21 → after P12</span></li>
           <li><b>NAS, drives and UPS sizing</b><span>Re-check prices; size the UPS to the box's real power draw</span><span class="ref">R22 · R24 → phase 2</span></li>
           <li><b>Home Assistant hardware</b><span>A 64-bit box and a Zigbee/Thread radio; Hermes control</span><span class="ref">R23 → phase 2</span></li>
@@ -348,6 +358,7 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
           <li><b>Hermes's first 3–5 jobs</b><span>Also sets what the nightly learning targets</span><span class="ref">Q11 · Q3</span></li>
           <li><b>Desktop</b><span>Repair, specs, and which admin jobs the agent may do there</span><span class="ref">Q1 · Q10</span></li>
           <li><b>Raspberry Pi model</b><span>Printed on the board</span><span class="ref">Q7</span></li>
+          <li><b>Your G2 app</b><span>What it does live, and where its audio comes from</span><span class="ref">Q12</span></li>
         </ul>
       </div>
     </div>
