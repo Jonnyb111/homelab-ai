@@ -480,6 +480,23 @@ Run agents as a **separate, non-admin user**, so an agent mistake can't touch yo
 - Poor or empty replies → wrong base URL, model name or context (R29).
 - Context errors → raise vLLM `--max-model-len` to ≥ 65536 (P8).
 
+### P10b: Daily-use habits (from R32; do these after Gate P10)
+- [ ] **Coordinator quality check:** the video's presenter says Hermes "feels dramatically better on a flagship model" (R32 #16).
+  - Give the local model 5 real tasks of yours: planning, coding, research.
+  - Score each one: done right / needed fixes / failed.
+  - If ≥ 2 fail, try the bigger local model or higher reasoning effort first. If that doesn't help, route **planning only** through `ask-claude` (P12). Record the scores in `results-log.md` (E11).
+- [ ] **Desktop app (laptop):** Hermes Desktop → Settings → Gateways → **Remote gateway** (or SSH mode, R31) to the box over **Tailscale only**. **Skip the provider screen**, or it creates a second agent on the laptop (R32 #6). Never publish the dashboard or gateway on a public port.
+- [ ] **Chat app:** `/sethome` in your chat, so cron results land there. Allowlist only **your** ID. On Telegram, no passwords or banking details (not end-to-end encrypted).
+- [ ] **Habits:**
+  - `/new` for every new topic: our local model has 64K context, so long threads crowd it out.
+  - `/handoff` to move a thread between devices.
+- [ ] **Accounts:** if Hermes needs Google, email or GitHub, create **separate agent accounts** and share only chosen folders or repos into them. Hand over in this order: read → draft → send (R32 #8).
+- [ ] **Scheduled jobs:** create them **paused**, read them, then resume. Give each job an "already done" marker (a label or a file). **Pin each job's model** (R32 #13–14).
+- [ ] **Skills:** read any Skills Hub skill before installing it. Keep `memory.md`/`user.md` short and point them to an index file (R32 #10–11).
+- [ ] **Backups:** take a dashboard backup (or `tar` of `~agent/.hermes`) before every big change. Later, copy it to the NAS nightly. Update the box's Hermes and the laptop app **separately** (R32 #19).
+- [ ] **If it goes quiet:** 1) vLLM up (`curl 127.0.0.1:8000/v1/models`), 2) gateway status/restart, 3) logs filtered to errors (R32 #5).
+- [ ] Later (after P13): the **Kanban plugin** with researcher/writer/reviewer profiles on the local model. The reviewer may call `ask-claude`. Add a scheduled job that checks blocked cards (R32 #17–18).
+
 ## P11: n8n on the local model and Claude (software)
 1. [ ] As your admin user, create `~/n8n/docker-compose.yml`:
    ```yaml

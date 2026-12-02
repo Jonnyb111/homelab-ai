@@ -42,6 +42,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R29  MS-S1 MAX Linux bring-up facts ....... Ubuntu 26.04 = AMD-supported (kernel ≥ 6.18.4); BIOS VRAM 0.5 GB + amd-ttm 120 GB; RTL8127 in r8169; kyuz0 llama.cpp/vLLM containers; Hermes needs ≥64K ctx; Micro Center 15 (+14) day returns
 │   ├── R30  home network + spare hardware ........ Archer BE800: 2×10G (one WAN, one LAN) + 4×2.5G; Google Fiber own router OK on 1/2 Gig (bridge mode on 2 Gig); 2014 Pi can't run Home Assistant (32-bit dropped)
 │   ├── R31  Hermes as coordinator ................ gateway + many clients (Desktop app on Windows, chat apps, API :8642); delegate_task 10 parallel, per-child model; SSH/Docker backends; approvals smart/manual; no "approve before cloud" switch
+│   ├── R32  Hermes beginner video (Metics Media) .. VPS + Nous Portal setup; habits: progressive trust, own agent accounts, cron created paused + pinned model, /new per topic, fallback chain, Kanban + profiles; "better on a flagship model"
 │   └── R24  24/7 + private VPN ................... Tailscale (6 users free), Headscale; UPS; ~$18/mo power
 │
 └── Front end
@@ -80,6 +81,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R29](R29-ms-s1-max-linux-bring-up-facts.md) | 2026-11-30 | direct (AMD docs, READMEs) + community | B04 |
 | [R30](R30-home-network-and-spare-hardware.md) | 2026-12-02 | direct (vendor/ISP pages) + owner inventory | B04 P-1, D-026, owner-profile |
 | [R31](R31-hermes-agent-coordinator-features.md) | 2026-12-02 | direct (official docs) | M13, B04 P10 |
+| [R32](R32-hermes-beginners-guide-video.md) | 2026-12-02 | second-hand (YouTube captions; sponsored links) | B04 P10b |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
 **Research gaps (next R-notes):**
