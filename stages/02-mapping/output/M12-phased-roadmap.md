@@ -21,7 +21,7 @@ Gates: E8 (InferSSD tiering), **E14 (6–8 concurrent agents on vLLM, outputs ve
 | NAS: UGREEN DXP4800 Plus (4-bay, 10GbE) | ~$584–730 | R22 |
 | Drives: start with **2 × 24 TB mirrored** (24 TB usable), add 2 later | ~$1,600–1,720 | R22 (Exos X24 ~$800, IronWolf Pro 24 TB $859.99) |
 | UPS (brain box + NAS + router) | ~$150–300 *est* | R24 |
-| Home Assistant box + Zigbee/Thread radio | ~$150–250 *est* | R23 |
+| Home Assistant box + Zigbee/Thread radio | ~$150–250 *est* | R23 (the owner's 2014 Pi can't run HA, R30) |
 | **Phase 2 total** | **~$2,500–3,000** | |
 
 ## Optional: a CUDA media worker (owner question, 2026-11-28)
@@ -39,7 +39,7 @@ Gates: E8 (InferSSD tiering), **E14 (6–8 concurrent agents on vLLM, outputs ve
 | Second 128 GB Strix Halo node | ~$3,000–3,300 | 2× concurrency; colibri cluster / llama.cpp RPC for 256 GB giant models (M08 combo) |
 | or a DGX Spark-class node | ~$6,950 | mature CUDA vLLM serving + turnkey training |
 | or a **hybrid giant-model node**: used EPYC + 256 GB DDR4 + RTX 3090 | ~$6,000 (R28 builder estimate) | runs DeepSeek V4.1 Flash 3-bit at ~26 tok/s (41 across 4 users); **4-bit = +$798 RAM**; CUDA. Loud, ~server power: closet/garage only |
-| 10GbE switch/cabling | *est* $150–400 | wire the nodes and the NAS |
+| 10GbE switch/cabling | *est* $150–400 | wire the nodes and the NAS (the BE800 has only 2 × 10G, one used as WAN, R30) |
 
 **R28 lessons for phase 3:**
 - A second Strix Halo over USB4 **mostly buys memory, not speed**: +23% decode, −13% prefill, ~9.2 Gbps real on a 40 Gbps link. Buy one for **concurrency** (separate agent pools), not to speed up one giant model.

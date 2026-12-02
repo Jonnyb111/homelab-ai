@@ -1,7 +1,7 @@
 # B04: Minisforum MS-S1 MAX 128 GB, from pickup to working agent platform
 
 Box: Minisforum MS-S1 MAX, Ryzen AI Max+ 395, 128 GB, 2 TB (Micro Center product 702314, SKU 937524), per **D-025**.
-Facts and sources: **R29** (bring-up facts), R19 (serving), R20 (Hermes/n8n), R24 (VPN), M11 (target architecture), E-tests in `../../06-benchmark/CONTEXT.md`.
+Facts and sources: **R29** (bring-up facts), **R30** (home network, spare hardware), R19 (serving), R20 (Hermes/n8n), R24 (VPN), M11 (target architecture), E-tests in `../../06-benchmark/CONTEXT.md`.
 Status: runbook, not yet executed. Write results in `../../06-benchmark/output/results-log.md`. **Never write serials, keys, passwords or API keys into this repo** (CLAUDE.md rule 6).
 
 **Goal of this runbook (primary goal, phase 1):**
@@ -17,6 +17,7 @@ Giant-model streaming (E8) and nightly weight edits (E10) come after, in week 2.
 ## Timeline (fits a 15-day return window; 29 days with a Micro Center account)
 | Day | Phases | Time needed |
 |---|---|---|
+| before pickup | **P-1 prep on the laptop + home network** | ~2–3 h |
 | 0 | P0 store pickup | trip |
 | 1 | P1 physical check → P2 firmware → P3 Ubuntu → P4 base OS | ~3–4 h (more if Windows first-run blocks setup) |
 | 2 | P5 GPU memory → P6 GPU containers → P7 first model | ~3 h + downloads |
@@ -24,6 +25,63 @@ Giant-model streaming (E8) and nightly weight edits (E10) come after, in week 2.
 | 4 | P10 Hermes → P11 n8n → P12 Claude round trip | ~3 h |
 | 5–10 | P13 24/7 and soak tests, E14 load test | mostly waiting |
 | **≤ day 12** | **P14 keep/return decision** (return by day 15, or day 29 with an account) | 30 min |
+
+---
+
+## P-1: Prep before pickup (laptop + home; do it today)
+Everything here happens on the **Windows laptop** or the home network. None of it needs the box. Doing it now saves ~2 h on day 1 and keeps the home-network change **separate** from the box bring-up (one variable at a time; D-026).
+
+### A. Things to have on the table (physical)
+- [ ] **Monitor + USB keyboard (+ mouse)**: borrow them from the down RTX 3060 desktop. The box has HDMI (and USB4 Alt-DP); the laptop **can't** be used as a monitor.
+- [ ] **Two USB sticks, ≥ 8 GB each:** one for the BIOS update (FAT32), one for the Ubuntu installer. One stick works if you redo it between P2 and P3. Everything on them gets erased.
+- [ ] **Cat 8 cable:** box ↔ router. Fine for 10G (R30).
+- [ ] A power strip near the router. Later, a UPS (M12 phase 2).
+
+### B. Laptop downloads and tools (PowerShell is enough)
+1. [ ] **Ubuntu Server 26.04.x LTS ISO** from ubuntu.com, plus the `SHA256SUMS` file from the same folder. Verify:
+   ```powershell
+   Get-FileHash .\ubuntu-26.04*-live-server-amd64.iso -Algorithm SHA256
+   ```
+   The hash must equal the ISO's line in `SHA256SUMS`.
+2. [ ] **Write the ISO** to stick 1 with **Rufus** (partition scheme GPT, target UEFI; choose "DD image" if it asks) or balenaEtcher.
+3. [ ] **BIOS:** from Minisforum's support/download page for the **MS-S1 MAX**, download the latest BIOS zip. Unzip it so the files (e.g. `EfiFlash.nsh`, `SHWSA*.BIN`) sit at the **root** of stick 2, formatted **FAT32** (R29). Note the version for P2.
+4. [ ] **SSH key** (Windows has OpenSSH built in):
+   ```powershell
+   ssh-keygen -t ed25519 -C "laptop"
+   ```
+   Use a passphrase. Add the **public** key (`~\.ssh\id_ed25519.pub`) to your GitHub account (Settings → SSH keys), so the Ubuntu installer can import it in P3. Never share the private key.
+5. [ ] **Tailscale:** create the account (tailnet). Install it on the **laptop and phone** now; the box joins in P4.
+6. [ ] **Password manager entries** (not this repo): box admin user, router admin, Wi-Fi password, the Affirm and Micro Center logins.
+7. [ ] **Anthropic API key** for n8n and Claude in P11–P12: create it in the Anthropic Console and set a monthly spend limit (REQ-10). It goes into n8n's credential store later, **never into the repo**. The Claude subscription and the API are billed separately (R12).
+8. [ ] Optional: VS Code with the **Remote-SSH** extension, for editing files on the box from the laptop.
+9. [ ] Read P0–P4 once, start to finish.
+
+### C. Home network: put the Archer BE800 in charge (D-026; R30)
+**First find out** what's connected now. Check the Google Fiber account (plan tier) and look at the Fiber Jack: does it go to a Google router/Network Box, or nothing?
+
+| What you have | Do this |
+|---|---|
+| **1 Gig plan** (Fiber Jack → Google Network Box or router) | Replace it: **Fiber Jack → BE800 10G RJ45 WAN port.** Keep the Google box, in case you need to roll back. |
+| **2 Gig or multi-gig** (GFiber router) | Keep the GFiber router and put it in **bridge mode** (GFiber app/site), then **GFiber router LAN → BE800 WAN**. |
+| You'd rather not touch the Google router | BE800 in **Access Point mode**, cabled to the Google router. You get Wi-Fi 7 and the 10G port, but DHCP reservations then live on the Google router. |
+
+Then set up the BE800 (web UI at `tplinkwifi.net` from a device wired to it):
+- [ ] Internet type = **Dynamic IP (DHCP)** (Google Fiber requires this).
+- [ ] **Update the firmware** first, then set a **strong admin password**.
+- [ ] Wi-Fi: WPA3 (WPA2/WPA3 mixed if old devices need it). If you reuse the old Wi-Fi name and password, the house's devices reconnect by themselves.
+- [ ] Security: **WPS off, UPnP off, remote management off, no port forwards.** The box is reached only through Tailscale (REQ-08).
+- [ ] Note the **LAN subnet** (TP-Link default is `192.168.0.0/24`). P4's firewall rule `192.168.0.0/16` already covers it.
+- [ ] Ports:
+  - The **SFP+/RJ45 combo 10G port** = the **brain box** (10 Gbps).
+  - **2.5G ports** = laptop when docked, later the NAS (until a 10G switch), and the Pi.
+- [ ] Speed test from the laptop: wired, then Wi-Fi 7/6E. Write the numbers down.
+
+**Gate P-1:** ISO hash verified; BIOS files on a FAT32 root; SSH key on GitHub; Tailscale on laptop + phone; monitor/keyboard ready; the house has internet through the chosen router setup and you can open its admin page. *Fail:* the router swap breaks internet → plug the Fiber Jack back into the Google box (rollback) and run the box on the Google router; redo the swap after P14.
+
+### D. Optional: the 2014 Raspberry Pi
+Not on the critical path, and it **can't run Home Assistant** (32-bit; R30).
+- Later, with a microSD card and a 5 V 2 A micro-USB supply, it can run Raspberry Pi OS Lite (32-bit) as a **LAN watchdog**. It would ping the brain box and the router every minute and alert your phone when either stops answering.
+- Wire it to a 2.5G port. Skip it until P13.
 
 ---
 
@@ -35,9 +93,9 @@ Giant-model streaming (E8) and nightly weight edits (E10) come after, in week 2.
 - [ ] Factory seal intact. Ask what accessories are included; the power cord is all that's required (internal PSU).
 - [ ] Keep the receipt; write the return deadline in your calendar, 3 days early.
 - [ ] Optional purchases:
-  - USB stick (≥ 8 GB) for the Ubuntu installer if you don't have one.
+  - USB sticks (2 × ≥ 8 GB), if P-1 found you have none.
   - A second **TLC** NVMe (4 TB, not QLC) for model files. It can wait.
-  - A Cat6 cable if your switch/router has a free port.
+  - A microSD card (≥ 8 GB) + 5 V 2 A micro-USB supply only if you want the Pi watchdog (P-1 D). Not needed for the build.
 
 **Gate P0:** right SKU in hand, Affirm 0% confirmed, return deadline in the calendar. *Fail:* wrong SKU → swap before leaving; Affirm not 0% → decide before signing (see R13 payment table).
 
@@ -48,7 +106,7 @@ Giant-model streaming (E8) and nightly weight edits (E10) come after, in week 2.
   - Rear: 2 × USB4 v2 80 Gbps, 2 × 10GbE RJ45, HDMI, USB-A.
 - [ ] Photograph the bottom label and serial for **your own records** (not the repo).
 - [ ] Placement: on a hard surface, ≥ 10 cm of free air at the vents, not in a closed cabinet.
-- [ ] Connect monitor (HDMI), USB keyboard, **Ethernet** (rear 10GbE port 1 → router/switch) and power.
+- [ ] Connect the desktop's monitor (HDMI), USB keyboard, **Ethernet** (rear 10GbE port 1 → **BE800 10G LAN port** via the Cat 8 cable) and power.
 
 **Gate P1:** it powers on, fans spin, the Minisforum logo appears. *Fail:* no power or no picture → try the other display output (USB4 Alt-DP) and another outlet. Still dead → return as defective (DOA).
 
@@ -129,7 +187,7 @@ free -g
    sudo dpkg-reconfigure -plow unattended-upgrades
    ```
    This enables security updates only. Don't auto-upgrade kernels blindly; see "Updates policy" below.
-3. [ ] On the router, give the box a **fixed DHCP reservation** (stable IP).
+3. [ ] On the router (BE800: usually Advanced → Network → DHCP Server → Address Reservation; menu names vary by firmware), give the box a **fixed DHCP reservation** (stable IP). Check the link speed: `cat /sys/class/net/<10G-port>/speed` should say `10000`.
 4. [ ] SSH from the laptop: `ssh you@brain` works. Then harden SSH by setting `PasswordAuthentication no` in `/etc/ssh/sshd_config.d/10-local.conf` and running `sudo systemctl reload ssh`, but **only after key login works**.
 5. [ ] Firewall: allow SSH from the LAN only, deny other incoming.
    ```bash

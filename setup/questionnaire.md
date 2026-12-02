@@ -23,3 +23,5 @@ Brain role, privacy/governance, agent jobs, uptime, concurrency, brain size, hom
 3. **Which recurring tasks** should the first retrained "specialist" model learn (M07)? A list of 3–5 job types defines the eval set.
 4. **Using Claude as a labeler/critic for training data:** acceptable to you, subject to Anthropic's terms (R12)? Or keep review purely local?
 5. **Using Claude to edit the local model's weights (M10):** check Anthropic's usage policy/commercial terms for this use. OK to proceed once confirmed?
+6. **Google Fiber plan tier** (1 Gig, 2 Gig, 5/8 Gig) and **what is plugged into the Fiber Jack today** (a Google router/Network Box, or nothing). Decides whether the BE800 replaces it or sits behind it in bridge mode (R30, D-026).
+7. **Raspberry Pi model** (printed on the board: "Model B+" or "Pi 2 Model B") and whether you have a microSD card + micro-USB supply for it.

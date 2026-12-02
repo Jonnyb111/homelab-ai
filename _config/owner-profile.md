@@ -28,8 +28,19 @@ See `_config/requirements.md` (REQ-01…13): Claude orchestrator → local agent
 
 ### Desktop: RTX 3060 (**currently down**; specs deferred)
 - Can take a new SSD. CPU/RAM/motherboard/PSU/VRAM variant: unknown, to revisit when it's back up.
+- Its **monitor, keyboard and mouse** are the console for the brain box's BIOS/install (B04 P-1).
+
+### Brain box: Minisforum MS-S1 MAX 128 GB / 2 TB (reserved at Micro Center, D-025; pickup pending)
+
+### Raspberry Pi, 2014 (unconfigured)
+- HDMI, micro-USB power, AV jack, Ethernet, 4 × USB → Pi 1 Model B+ or Pi 2 Model B (check the board print). 32-bit only, 100 Mbit.
+- **Can't run Home Assistant** (R30). Optional role: LAN watchdog / Wake-on-LAN / DNS filter. Needs a microSD card + 5 V 2 A micro-USB supply.
+
+### Network gear
+- **TP-Link Archer BE800** (Wi-Fi 7, 2 × 10G + 4 × 2.5G), owned, **not in use** (R30).
+- Cat 8 Ethernet cable (10G-capable).
 
 ## Environment
-- **Network:** Wi-Fi 7 router; spare routers (possibly Ubiquiti) available; can hardwire.
+- **Network (2026-12-02):** **Google Fiber** (plan tier unknown); no home-network app configured; Archer BE800 unused; spare routers (possibly Ubiquiti); can hardwire. Plan: D-026 / B04 P-1.
 - **Enclosures:** can 3D print anything, so noise and placement aren't constraints.
 - **OS:** undecided; Linux or dual-boot is fine.

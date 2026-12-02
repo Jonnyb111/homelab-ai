@@ -77,3 +77,4 @@ homelab-ai/
   Re-check 14:59 UTC: no price changes; Minisforum code MSBFCM100 (−3% ≥ $2,500) → ~$3,840, still above Micro Center $3,599.99 (R13).
   Shipped option: Minisforum direct MS-S1 MAX 128 GB $3,959 (~$3,840 w/ MSBFCM100), Affirm, 30-day returns per US policy (confirm); GMKtec EVO-X2 $3,649.99 has 7-day/15% restocking; Newegg Halo out of stock (R13).
   R29 bring-up facts + B04 runbook (MS-S1 MAX: store → BIOS → Ubuntu 26.04 → 120 GB GTT → containers → model → vLLM → services → Hermes → n8n → Claude round trip → 24/7 → keep/return), gates per phase.
+- 2026-12-02: Owner inventory: Google Fiber, Archer BE800 (unused), Cat 8 cable, 2014 Raspberry Pi, down RTX 3060 desktop. R30 (BE800 2×10G + 4×2.5G; own router on Google Fiber 1/2 Gig; Pi can't run HA), D-026 (BE800 = main router, box on the 10G LAN port, swap before pickup), B04 P-1 (laptop + network prep before pickup), owner-profile + questionnaire Q6–Q7.
