@@ -93,3 +93,4 @@ homelab-ai/
 - 2026-12-03 (later): Owner picked llmfan46 Qwen3.6-35B-A3B uncensored-heretic Native-MTP-Preserved Q4_K_M (21.78 GB, published SHA-256 recorded in B04 P7); MTP usable via llama.cpp --spec-type draft-mtp.
 - 2026-12-03 (later): Gate P7 passed on owner's qualitative check (fast replies, Q&A correct); llama-bench numbers still to log. Next: P8 vLLM (stock profile first, then heretic BF16 71.9 GB).
 - 2026-12-03 (later): P7 numbers logged (results-log): Vulkan pp512 1,615 / tg128 74.2 tok/s; ROCm 1,608 / 67.7 → Vulkan for llama.cpp. In the expected 50–80 range.
+- 2026-12-03 (later): P8 = direct vLLM launch (no wizard) with the image's verified Qwen3.6 profile (qwen3_coder tool parser, ROCM_AITER_UNIFIED_ATTN, AITER env off), heretic BF16, served name qwen3.6-local, 16 seqs, 64K ctx. Runway page brain-box-runway.html (artifact TP8NuzjM9iVqmfQEcBoAnb) = P8–P14 commands.

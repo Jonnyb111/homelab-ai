@@ -408,6 +408,15 @@ llama.cpp is great for one user. For **6+ agents at once** we use vLLM (D-018; R
 - `llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved` (BF16 safetensors, **71.9 GB**, MTP kept). Fits in 120 GB but leaves ~40 GB for KV cache across all agents.
 - `llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GPTQ-Int4` (same uploader) or `protoLabsAI/…-uncensored-heretic-FP8` (third party): smaller, more room for agents, but gfx1151 support for those quant kernels in this vLLM build is **unverified**.
 - Order: pass Gate P8 first with the wizard's verified stock Qwen3.6-35B-A3B profile, then swap in the heretic BF16 and re-run test (c).
+**Direct launch, no wizard (used 2026-12-03).** The flags below are the image's own verified profile for `Qwen/Qwen3.6-35B-A3B` ([`scripts/models.py`](https://github.com/kyuz0/amd-strix-halo-vllm-toolboxes/blob/main/scripts/models.py): attention `ROCM_AITER_UNIFIED_ATTN` with the AITER env toggles **off**, tool parser **`qwen3_coder`**, reasoning parser `qwen3`, GPU memory utilization ≤ 0.90). The heretic model has the same architecture, so the same profile applies. Run detached with auto-restart, which also covers P9 step 1:
+```bash
+docker run -d --name vllm --restart unless-stopped --device /dev/kfd --device /dev/dri --group-add video --group-add render --security-opt seccomp=unconfined --ipc=host -p 127.0.0.1:8000:8000 -v $HOME/.cache/huggingface:/root/.cache/huggingface -e VLLM_ROCM_USE_AITER=0 -e VLLM_ROCM_USE_AITER_LINEAR=0 docker.io/kyuz0/vllm-therock-gfx1151:latest vllm serve llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved --served-model-name qwen3.6-local --host 0.0.0.0 --port 8000 --max-num-seqs 16 --max-model-len 65536 --gpu-memory-utilization 0.90 --dtype auto --trust-remote-code --attention-backend ROCM_AITER_UNIFIED_ATTN --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3
+```
+- `--served-model-name qwen3.6-local` gives Hermes and n8n a fixed name, so swapping the model later needs no client changes.
+- Memory: 0.90 × ~120 GB ≈ 108 GB for vLLM; 71.9 GB weights leave ~36 GB of KV cache for all agents; `--max-num-seqs 16` keeps that sane.
+- Fallback if it fails to load: replace the model with `Qwen/Qwen3.6-35B-A3B` (the image's verified model).
+- Then skip steps 1–3 below and go to Gate P8.
+
 1. [ ] Start the image interactively and use its **`start-vllm` wizard** to launch **Qwen3.6-35B-A3B**. It has a gfx1151-verified profile and sets the right attention backend.
    ```bash
    gpu-run -p 127.0.0.1:8000:8000 docker.io/kyuz0/vllm-therock-gfx1151:latest bash
@@ -418,7 +427,7 @@ llama.cpp is great for one user. For **6+ agents at once** we use vLLM (D-018; R
    ```bash
    docker exec $(docker ps -q --filter ancestor=docker.io/kyuz0/vllm-therock-gfx1151:latest) ps -eo args | grep "vllm serve"
    ```
-3. [ ] Make sure tool calling is on. The serve command must include `--enable-auto-tool-choice --tool-call-parser <parser>`. Use the parser named on the model's Hugging Face card for vLLM (Qwen3-family models use `hermes`; Qwen3-Coder uses `qwen3_coder`). If it's missing, relaunch with it added.
+3. [ ] Make sure tool calling is on. The serve command must include `--enable-auto-tool-choice --tool-call-parser <parser>`. The image's verified Qwen3.6 profile uses `qwen3_coder` (checked 2026-12-03); for other models use the parser named on the model's card. If it's missing, relaunch with it added.
 
 **Gate P8.** Run each test from the host.
 
@@ -439,7 +448,7 @@ curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -
 (c) Concurrency without corruption (E14): 8 identical requests at once must all equal a single request's answer.
 ```bash
 M=$(curl -s localhost:8000/v1/models | jq -r '.data[0].id')
-ask(){ curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d "{\"model\":\"$M\",\"messages\":[{\"role\":\"user\",\"content\":\"List the first 15 prime numbers, comma-separated, nothing else.\"}],\"temperature\":0,\"max_tokens\":80}" | jq -r '.choices[0].message.content'; }
+ask(){ curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d "{\"model\":\"$M\",\"messages\":[{\"role\":\"user\",\"content\":\"List the first 15 prime numbers, comma-separated, nothing else.\"}],\"temperature\":0,\"max_tokens\":2000}" | jq -r '.choices[0].message.content'; }
 ask > single.txt
 for i in $(seq 1 8); do ask > par_$i.txt & done; wait
 for i in $(seq 1 8); do diff -q single.txt par_$i.txt >/dev/null && echo "stream $i OK" || echo "stream $i DIFFERENT"; done; cat single.txt

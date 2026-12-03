@@ -1,6 +1,7 @@
 # Current recommendation (updated 2026-12-02)
 
 Visual layout: [options-layout.html](options-layout.html) (published privately at https://claude.ai/artifact/EENpZfLEdq8PUVUpRiprff).
+Setup runway P8–P14 with copy-ready commands: [brain-box-runway.html](../../05-build/output/brain-box-runway.html) (https://claude.ai/artifact/TP8NuzjM9iVqmfQEcBoAnb).
 Lab map + setup track + research desk: [homelab-map.html](homelab-map.html) (published privately at https://claude.ai/artifact/A9Vy7cdK98qjXSvqu65bkp).
 
 Builds on: D-025 (box), D-026 (network), D-027 (coordinator), D-028 (OS); M13 (machine roles), M10 (training while you sleep), M11/M12 (architecture, phases). Runbook: [B04](../../05-build/output/B04-ms-s1-max-bring-up.md).
