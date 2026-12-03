@@ -361,6 +361,10 @@ gpu-run docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-cli --list-de
 ## P7: First model, speed and correctness (software)
 Model: **Qwen3.6-35B-A3B** (M05, ~70 tok/s class; MoE, so fast on this box). Use a **Q4_K_M GGUF** from Hugging Face, e.g. an Unsloth or bartowski upload.
    - Checked on Hugging Face 2026-12-03: [`unsloth/Qwen3.6-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) → `Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` (22.1 GB); alternative [`bartowski/Qwen_Qwen3.6-35B-A3B-GGUF`](https://huggingface.co/bartowski/Qwen_Qwen3.6-35B-A3B-GGUF) → `Qwen_Qwen3.6-35B-A3B-Q4_K_M.gguf` (22.3 GB). Resumable download: `curl -L -C - -o ~/models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf`
+   - **Owner's pick (2026-12-03):** [`llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-GGUF`](https://huggingface.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-GGUF) → `…-Q4_K_M.gguf` (21.78 GB; Hugging Face lists SHA-256 `fc89d92377b27fe0f80eb683a5105d0921234c24f7c1d70ecc2356ddf994d781`).
+     - What it is: Qwen3.6-35B-A3B with refusals removed by Heretic/MPOA abliteration (community upload, Apache-2.0; the card claims KL 0.0015 vs the original, *uploader's claim*). The **MTP head (block 40) is kept**, so llama.cpp can use it for speculative decoding: `--spec-type draft-mtp`.
+     - Caveat: removing refusals removes one safety layer for a tool-using agent. Our guards don't rely on refusals (`agent` user without sudo/docker, manual approvals, root-only Claude key: M13), so keep them as they are.
+     - For P8 (vLLM), a safetensors copy is needed; the base repo `llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved` exists.
 1. [ ] Download it into `~/models/` and record its **SHA-256** (`sha256sum`) in results-log. A model name alone isn't reproducible.
 2. [ ] Speed test (both backends; always `-fa 1`):
    ```bash
