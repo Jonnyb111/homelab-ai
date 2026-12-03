@@ -263,6 +263,7 @@ df -h /
 - linux-firmware-20251125 was reported bad for ROCm on this chip (R29). If a GPU gate fails after an update, roll back the package.
 
 ## P5: Give the GPU ~120 GB (software)
+**Pre-check (P2 was deferred):** run `free -g` and the VRAM loop from Gate P5 first. If `free -g` total is about 120 or more and VRAM is small, continue. If VRAM is large (e.g. 16–96 GB), fix the BIOS graphics memory setting before going on.
 1. [ ] GPU device permissions:
    ```bash
    sudo usermod -aG video,render $USER
@@ -301,7 +302,7 @@ ls -l /dev/kfd /dev/dri/renderD*
 groups
 ```
 - [ ] TTM limit ≈ **120 GB** (`pages_limit` ≈ 31457280).
-- [ ] GTT ≈ **120 GiB**; VRAM ≈ **512 MiB**.
+- [ ] GTT ≈ **120 GiB**; VRAM ≈ **512 MiB**. P2 was deferred, so VRAM shows whatever the firmware ships with. If it's several GB or more, lower the graphics memory setting in the BIOS (P2) and re-run the gate.
 - [ ] `/dev/kfd` exists; `groups` includes `video` and `render`.
 
 *Fail:*

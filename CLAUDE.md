@@ -87,3 +87,4 @@ homelab-ai/
 - 2026-12-02 (later): Owner powering on. B04 P3 now has screen-by-screen Ubuntu Server installer answers (BIOS first; Ethernet in on the current router; LVM, no LUKS; grow ubuntu-lv to full disk; OpenSSH + GitHub key; no snaps). New B05 (BE800: Stage A reset/config with house untouched, Stage B swap day; D-029). Even Realities G2 glasses + owner's Conversate-like app on local models: R33, M13 row, owner-profile, Q12. Map page updated.
 - 2026-12-03: Owner: BIOS menus don't match B04 P2's labels → P2 deferred (AC power-on before P9; lower graphics memory only if free -g ≪ 120 GB); going straight to P3 Ubuntu install.
 - 2026-12-03 (later): P3 done (per owner's side chat); starting B04 P4. P4 step 3 notes the Google router reservation (Google Home app) and 1000 Mb/s link until swap day.
+- 2026-12-03 (later): Gate P4 passed (owner): SSH over LAN + Tailscale, ufw, password login off. Next: P5 pre-check (free -g / firmware VRAM) then amd-ttm 120 GB.
