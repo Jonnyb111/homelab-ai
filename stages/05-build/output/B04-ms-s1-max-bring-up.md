@@ -251,6 +251,8 @@ df -h /
    uname -r; lsb_release -ds; dpkg -l | grep -E "linux-firmware|linux-image" | awk '{print $2,$3}'
    ```
 
+**Hostname note:** the owner named the box something other than `brain` in the installer. Wherever this runbook says `brain`, use the box's real hostname (`hostname` prints it); Tailscale's machine name follows it.
+
 **Gate P4:**
 - [ ] SSH from the laptop works over the LAN **and** over Tailscale (`ssh you@brain` via the tailnet name). Test with phone data: Wi-Fi off, Tailscale on.
 - [ ] `sudo ufw status` shows deny-incoming plus the two allows.
@@ -329,6 +331,7 @@ Inference runs in **containers**, which bundle the right ROCm userland. The host
    ```bash
    docker pull docker.io/kyuz0/vllm-therock-gfx1151:latest
    ```
+   - Tags checked on Docker Hub 2026-12-03: the toolbox tags (`rocm-10.0`, `vulkan-radv`) are **rebuilt nightly**. The vLLM image's `latest` = `rocm10.0.0-torch2.11.0-vllm0.33.0` (2026-11-02). For results you want to compare later, note the digest: `docker images --digests | grep kyuz0`.
 3. [ ] Make a shell alias for GPU containers (add it to `~/.bashrc`):
    ```bash
    alias gpu-run='docker run --rm -it --device /dev/kfd --device /dev/dri --group-add video --group-add render --security-opt seccomp=unconfined --ipc=host -v $HOME/models:/models -v $HOME/.cache/huggingface:/root/.cache/huggingface'

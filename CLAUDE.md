@@ -88,3 +88,4 @@ homelab-ai/
 - 2026-12-03: Owner: BIOS menus don't match B04 P2's labels → P2 deferred (AC power-on before P9; lower graphics memory only if free -g ≪ 120 GB); going straight to P3 Ubuntu install.
 - 2026-12-03 (later): P3 done (per owner's side chat); starting B04 P4. P4 step 3 notes the Google router reservation (Google Home app) and 1000 Mb/s link until swap day.
 - 2026-12-03 (later): Gate P4 passed (owner): SSH over LAN + Tailscale, ufw, password login off. Next: P5 pre-check (free -g / firmware VRAM) then amd-ttm 120 GB.
+- 2026-12-03 (later): Gate P5 passed: TTM pages_limit 31457280 (120 GB), system memory 121.21 GB (firmware carve-out small, no BIOS change needed), /dev/kfd present, video+render groups. Next: P6 Docker + GPU images (tags verified on Docker Hub).
