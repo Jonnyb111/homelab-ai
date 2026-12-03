@@ -117,8 +117,14 @@ Not on the critical path, and it **can't run Home Assistant** (32-bit; R30).
 
 **Gate P1:** it powers on, fans spin, the Minisforum logo appears. *Fail:* no power or no picture → try the other display output (USB4 Alt-DP) and another outlet. Still dead → return as defective (DOA).
 
-## P2: Firmware setup (BIOS/UEFI)
-**Don't let the box get to the Windows desktop online.** We'll wipe Windows. If you must pass through Windows setup, **unplug Ethernet first**.
+## P2: Firmware setup (BIOS/UEFI): optional now, deferred
+**Update 2026-12-03 (owner):** the menu names below don't match the firmware Minisforum ships on this unit, so **P2 is skipped for now; go straight to P3.** Nothing in P3 depends on it: Ubuntu 26.04 boots with Secure Boot on, the box's default settings install fine, and the BIOS update was "recommended, not required" (D-028).
+Come back to the firmware later, matching the settings below by meaning rather than by exact label:
+- **Before P9 (24/7):** set the box to power on by itself after a power cut. The setting may be called AC Power Loss, Restore on AC Power Loss or State after G3.
+- **If `free -g` at Gate P3 shows well under ~120 GB:** the firmware is reserving a large block of memory for graphics. Lower the graphics memory setting (UMA / frame buffer / VRAM) to its smallest value.
+- **BIOS version** without entering setup: `sudo dmidecode -s bios-version` on Ubuntu. Update only if Minisforum's release notes fix something we hit.
+
+The original checklist follows, kept for reference:
 1. [ ] Power on and **tap DEL repeatedly** as soon as the logo shows (F2 as an alternative).
    - **If the keys are ignored** (Fast Boot; reported by owners): let Windows first-run finish **offline**, then click Restart while holding **Shift** → *Troubleshoot* → *Advanced options* → **UEFI Firmware Settings**. Windows first-run took ~90 min for one owner.
 2. [ ] Note the **BIOS version** (your records).
@@ -144,8 +150,8 @@ Why 26.04 (R29):
 - The installer auto-picks the right kernel on this box.
 
 1. [ ] The USB stick from P-1 B1–B2: **Ubuntu Server 26.04.1 LTS**, hash verified, written by Rufus with GPT/UEFI/DD. **Server, not Desktop:** the box runs headless and you use it over SSH. **Ubuntu only: no dual boot, no WSL** (D-028).
-2. [ ] **Order: BIOS first (P2), then Ubuntu.** Before booting the installer, **plug Ethernet in** (rear 10GbE port → your **current** working router; it moves to the BE800 on swap day, B05). The installer needs the network to import your GitHub SSH key and fetch updates. Windows is about to be erased, so being online is fine now.
-3. [ ] Boot from the USB: rely on "USB first" from P2, or tap the boot-menu key at power-on (often **F7** on Minisforum; confirm on screen). At the GRUB menu choose **Try or Install Ubuntu Server**.
+2. [ ] **Order:** P2 is deferred (see above), so start here. Before booting the installer, **plug Ethernet in** (rear 10GbE port → your **current** working router; it moves to the BE800 on swap day, B05). The installer needs the network to import your GitHub SSH key and fetch updates. Windows is about to be erased, so being online is fine now.
+3. [ ] Boot from the USB: tap the boot-menu key at power-on (often **F7** on Minisforum; the logo screen may name it) and pick the USB stick (the "UEFI:" entry, if two are listed). At the GRUB menu choose **Try or Install Ubuntu Server**.
    - It doesn't boot (Secure Boot error) → BIOS → Secure Boot **Off**, install, then turn it back on and confirm it still boots.
 4. [ ] **Installer screens, in order** (labels can differ slightly between point releases):
 

@@ -24,7 +24,7 @@ Builds on: D-025 (box), D-026 (network), D-027 (coordinator), D-028 (OS); M13 (m
 ## Do this in order
 | Step | What | Gate |
 |---|---|---|
-| 1 | **B04 P1–P4:** unbox → BIOS (update, VRAM 512 MB, AC Power Loss on, Fast Boot off) → Ubuntu Server 26.04.1 (USB made with Rufus: GPT/UEFI, DD mode) → SSH + Tailscale + firewall | each phase's gate |
+| 1 | **B04 P1–P4:** unbox → (BIOS deferred: P2) → Ubuntu Server 26.04.1 (USB made with Rufus: GPT/UEFI, DD mode) → SSH + Tailscale + firewall | each phase's gate |
 | 2 | **B04 P5–P9:** ~120 GB GPU memory → containers → first model → vLLM → 24/7 service | tokens/s + correctness; 8-way concurrency |
 | 3 | **B04 P10–P12:** Hermes coordinator (+ P10b habits) → n8n → `ask-claude` gate + the through-Claude route | E11 |
 | 4 | **B04 P13–P14:** power-cut, port scan, soak; **keep/return by day 12** | E14, E15 |
