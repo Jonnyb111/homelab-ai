@@ -524,6 +524,19 @@ Run agents as a **separate, non-admin user**, so an agent mistake can't touch yo
    - **Don't add `agent` to the `docker` group.** It's root-equivalent and would defeat the Claude gate (P12).
    - A Docker sandbox with egress isolation (R31) comes later, with rootless Docker.
 6. [ ] Gateway as a service, so it survives reboots and you can attach from anywhere: `hermes gateway install`. Then on the **laptop**, install **Hermes Desktop** (Windows) and add the box as an SSH connection over Tailscale, or just `ssh agent@brain` and run `hermes`.
+6b. [ ] **Backend for Hermes Desktop** (checked against the Hermes docs, "Connecting to a remote backend", 2026-12-03). Desktop's **Remote gateway** mode talks to a **`hermes serve`** process on the box (port 9119), not to the messaging gateway. Run it as `agent`, bound to the box's **Tailscale IP only** (never `0.0.0.0`, which would also expose it on the LAN), with username/password auth (the docs say username/password is for "trusted network" only, i.e. behind Tailscale):
+   ```bash
+   printf 'HERMES_DASHBOARD_BASIC_AUTH_USERNAME=owner\nHERMES_DASHBOARD_BASIC_AUTH_PASSWORD=%s\nHERMES_DASHBOARD_BASIC_AUTH_SECRET=%s\n' "$(openssl rand -base64 18)" "$(openssl rand -base64 32)" >> ~/.hermes/.env && chmod 600 ~/.hermes/.env && grep BASIC_AUTH_PASSWORD= ~/.hermes/.env
+   ```
+   Save the printed password in your password manager. Then a user service, so it survives reboots (linger is already on):
+   ```bash
+   mkdir -p ~/.config/systemd/user && printf '[Unit]\nDescription=Hermes backend for Desktop\nAfter=network-online.target\n[Service]\nEnvironmentFile=%%h/.hermes/.env\nExecStart=%s serve --host %s --port 9119\nRestart=on-failure\nRestartSec=10\n[Install]\nWantedBy=default.target\n' "$(command -v hermes)" "$(tailscale ip -4)" > ~/.config/systemd/user/hermes-serve.service && systemctl --user daemon-reload && systemctl --user enable --now hermes-serve && curl -s http://$(tailscale ip -4):9119/api/status | jq '.auth_required, .auth_providers'
+   ```
+   Pass: `true` and a list containing `"basic"`. ufw already allows `tailscale0` (P4), so only your tailnet can reach it.
+   - **On the laptop (Hermes Desktop):** Settings → Gateways → **Remote gateway** → URL `http://<box-tailscale-ip>:9119` → Sign in → Save and reconnect. Name the connection e.g. "Homelab".
+   - **Skip the provider screen** in Desktop's first-run setup and don't enter any API keys there; otherwise a second agent runs on the laptop with its own cloud key, outside the Claude gate (R32 #6).
+   - Desktop stores the connection's credentials in plain-text owner-only files in the laptop's Hermes home (`gateway-connections.json`, `gateway-connection-tokens.json`). Keep the laptop's disk encrypted (BitLocker).
+   - Don't use Desktop's **SSH** connection kind with your admin account: that would run the agent with your admin rights.
 7. [ ] Optional, after the gate: the phone chat app with `hermes gateway setup` (Signal or Telegram; set the allowlist to **your** user ID only; questionnaire Q8).
 
 **Gate P10:**
