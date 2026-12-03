@@ -1,6 +1,7 @@
 # Current recommendation (updated 2026-12-02)
 
 Visual layout: [options-layout.html](options-layout.html) (published privately at https://claude.ai/artifact/EENpZfLEdq8PUVUpRiprff).
+Visual blueprint (whiteboard): https://claude.ai/artifact/De5ee6pG3C7Ev6caNZY6Qo.
 Setup runway P8–P14 with copy-ready commands: [brain-box-runway.html](../../05-build/output/brain-box-runway.html) (https://claude.ai/artifact/TP8NuzjM9iVqmfQEcBoAnb).
 Lab map + setup track + research desk: [homelab-map.html](homelab-map.html) (published privately at https://claude.ai/artifact/A9Vy7cdK98qjXSvqu65bkp).
 
