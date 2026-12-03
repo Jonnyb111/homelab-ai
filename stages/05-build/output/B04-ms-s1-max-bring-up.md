@@ -222,6 +222,7 @@ df -h /
    ```
    This enables security updates only. Don't auto-upgrade kernels blindly; see "Updates policy" below.
 3. [ ] On the router (BE800: usually Advanced → Network → DHCP Server → Address Reservation; menu names vary by firmware), give the box a **fixed DHCP reservation** (stable IP). Check the link speed: `cat /sys/class/net/<10G-port>/speed` should say `10000`.
+   - **While the box is still on the Google Fiber router (before B05 swap day):** make the reservation in the **Google Home app** (Wi-Fi → Network settings → Advanced networking → DHCP IP reservations). Expect `1000` for the link speed, since that router's ports are 1 Gbps; 10000 comes on swap day. Its LAN (often 192.168.86.x) is covered by the ufw rule below.
 4. [ ] SSH from the laptop: `ssh you@brain` works. Then harden SSH by setting `PasswordAuthentication no` in `/etc/ssh/sshd_config.d/10-local.conf` and running `sudo systemctl reload ssh`, but **only after key login works**.
 5. [ ] Firewall: allow SSH from the LAN only, deny other incoming.
    ```bash
