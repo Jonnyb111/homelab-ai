@@ -44,6 +44,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R31  Hermes as coordinator ................ gateway + many clients (Desktop app on Windows, chat apps, API :8642); delegate_task 10 parallel, per-child model; SSH/Docker backends; approvals smart/manual; no "approve before cloud" switch
 │   ├── R32  Hermes beginner video (Metics Media) .. VPS + Nous Portal setup; habits: progressive trust, own agent accounts, cron created paused + pinned model, /new per topic, fallback chain, Kanban + profiles; "better on a flagship model"
 │   ├── R33  Even Realities G2 platform ............ Even Hub web apps (TS SDK, simulator, CLI → .ehpk); logic runs on the phone; 576×288 mono display; no camera/speaker; mic access for apps unverified
+│   ├── R34  Galaxy S21 as a light server .......... US Snapdragon = locked, no flashing; Exynos only pre-One UI 8; no LineageOS; pmOS boots only → Termux + Tailscale + Termux:Boot on stock
 │   └── R24  24/7 + private VPN ................... Tailscale (6 users free), Headscale; UPS; ~$18/mo power
 │
 └── Front end
@@ -83,6 +84,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R30](R30-home-network-and-spare-hardware.md) | 2026-12-02 | direct (vendor/ISP pages) + owner inventory | B04 P-1, D-026, owner-profile |
 | [R31](R31-hermes-agent-coordinator-features.md) | 2026-12-02 | direct (official docs) | M13, B04 P10 |
 | [R33](R33-even-realities-g2-platform.md) | 2026-12-02 | direct (Even Hub docs) + press | M13 |
+| [R34](R34-galaxy-s21-as-a-light-server.md) | 2026-12-03 | direct (pmOS wiki, LineageOS list) + community | M13 |
 | [R32](R32-hermes-beginners-guide-video.md) | 2026-12-02 | second-hand (YouTube captions; sponsored links) | B04 P10b |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 
