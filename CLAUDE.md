@@ -89,3 +89,4 @@ homelab-ai/
 - 2026-12-03 (later): P3 done (per owner's side chat); starting B04 P4. P4 step 3 notes the Google router reservation (Google Home app) and 1000 Mb/s link until swap day.
 - 2026-12-03 (later): Gate P4 passed (owner): SSH over LAN + Tailscale, ufw, password login off. Next: P5 pre-check (free -g / firmware VRAM) then amd-ttm 120 GB.
 - 2026-12-03 (later): Gate P5 passed: TTM pages_limit 31457280 (120 GB), system memory 121.21 GB (firmware carve-out small, no BIOS change needed), /dev/kfd present, video+render groups. Next: P6 Docker + GPU images (tags verified on Docker Hub).
+- 2026-12-03 (later): Gate P6 passed: rocminfo gfx1151 (Radeon 8060S), rocm-smi OK, Vulkan RADV sees 124,928 MiB. Next: P7 first model (unsloth Qwen3.6-35B-A3B UD-Q4_K_M, 22.1 GB).

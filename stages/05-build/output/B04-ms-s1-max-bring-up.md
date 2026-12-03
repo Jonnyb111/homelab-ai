@@ -360,6 +360,7 @@ gpu-run docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-cli --list-de
 
 ## P7: First model, speed and correctness (software)
 Model: **Qwen3.6-35B-A3B** (M05, ~70 tok/s class; MoE, so fast on this box). Use a **Q4_K_M GGUF** from Hugging Face, e.g. an Unsloth or bartowski upload.
+   - Checked on Hugging Face 2026-12-03: [`unsloth/Qwen3.6-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) → `Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` (22.1 GB); alternative [`bartowski/Qwen_Qwen3.6-35B-A3B-GGUF`](https://huggingface.co/bartowski/Qwen_Qwen3.6-35B-A3B-GGUF) → `Qwen_Qwen3.6-35B-A3B-Q4_K_M.gguf` (22.3 GB). Resumable download: `curl -L -C - -o ~/models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf`
 1. [ ] Download it into `~/models/` and record its **SHA-256** (`sha256sum`) in results-log. A model name alone isn't reproducible.
 2. [ ] Speed test (both backends; always `-fa 1`):
    ```bash
