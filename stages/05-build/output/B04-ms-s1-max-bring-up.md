@@ -495,7 +495,9 @@ until curl -sf localhost:8000/v1/models >/dev/null; do sleep 10; done; echo READ
 Hermes is the **single local coordinator** (M13, R31). Claude is on call only through the gated `ask-claude` tool (P12). For now, **don't give Hermes an Anthropic key.**
 
 Run agents as a **separate, non-admin user**, so an agent mistake can't touch your admin account or system files.
-1. [ ] `sudo adduser agent`, then `sudo -iu agent`.
+1. [ ] `sudo adduser agent`, then `sudo loginctl enable-linger agent`, then `sudo -iu agent`.
+   - **Linger is required** (Hermes docs: "Enable linger, or the service stops at logout"). Without it the gateway's systemd *user* service stops when the agent has no login session, and cron jobs lose their restart-safe scope.
+   - Inside `sudo -iu agent`, run `export XDG_RUNTIME_DIR=/run/user/$(id -u)` before any `hermes gateway …` command, otherwise `systemctl --user` can't find the user bus.
 2. [ ] Install:
    ```bash
    curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash

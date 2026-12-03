@@ -94,3 +94,4 @@ homelab-ai/
 - 2026-12-03 (later): Gate P7 passed on owner's qualitative check (fast replies, Q&A correct); llama-bench numbers still to log. Next: P8 vLLM (stock profile first, then heretic BF16 71.9 GB).
 - 2026-12-03 (later): P7 numbers logged (results-log): Vulkan pp512 1,615 / tg128 74.2 tok/s; ROCm 1,608 / 67.7 → Vulkan for llama.cpp. In the expected 50–80 range.
 - 2026-12-03 (later): P8 = direct vLLM launch (no wizard) with the image's verified Qwen3.6 profile (qwen3_coder tool parser, ROCM_AITER_UNIFIED_ATTN, AITER env off), heretic BF16, served name qwen3.6-local, 16 seqs, 64K ctx. Runway page brain-box-runway.html (artifact TP8NuzjM9iVqmfQEcBoAnb) = P8–P14 commands.
+- 2026-12-03 (later): Owner paused before P10 (P8/P9 reported done; gate outputs not yet pasted). Added the linger requirement (sudo loginctl enable-linger agent + XDG_RUNTIME_DIR) to B04 P10 and the runway page (now shows P10 current).

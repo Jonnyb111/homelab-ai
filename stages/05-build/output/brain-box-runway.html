@@ -44,7 +44,7 @@ code{font-family:var(--f-mono);font-size:.86em;background:var(--cyan-soft);paddi
 
 /* rail */
 .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative;padding-top:6px}
-.rail::before{content:"";position:absolute;left:7%;right:7%;top:23px;height:2px;background:linear-gradient(90deg,var(--amber) 0 8%,var(--line) 8% 100%)}
+.rail::before{content:"";position:absolute;left:7%;right:7%;top:23px;height:2px;background:linear-gradient(90deg,var(--amber) 0 36%,var(--line) 36% 100%)}
 .stop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;text-decoration:none;color:inherit;padding:0 4px}
 .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:.85rem;background:var(--panel);border:2px solid var(--line);color:var(--muted);position:relative;z-index:1}
 .stop.now .dot{border-color:var(--amber);background:var(--amber);color:#fff}
@@ -54,7 +54,7 @@ code{font-family:var(--f-mono);font-size:.86em;background:var(--cyan-soft);paddi
 .stop:focus-visible{outline:none}
 @media (max-width:640px){
   .rail{grid-template-columns:1fr;gap:10px;padding-left:4px}
-  .rail::before{left:21px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--amber) 0 10%,var(--line) 10% 100%)}
+  .rail::before{left:21px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--amber) 0 36%,var(--line) 36% 100%)}
   .stop{flex-direction:row;text-align:left}
 }
 
@@ -111,14 +111,16 @@ footer{font-size:.8rem;color:var(--muted)}
       <span class="chip done">P5 120 GB GPU</span>
       <span class="chip done">P6 containers</span>
       <span class="chip done">P7 74.2 tok/s</span>
-      <span class="chip now">P8 vLLM · now</span>
+      <span class="chip done">P8 vLLM</span>
+      <span class="chip done">P9 reboot</span>
+      <span class="chip now">P10 Hermes · now</span>
     </div>
   </header>
 
   <nav class="rail" aria-label="Stages ahead">
-    <a class="stop now" href="#p8"><span class="dot">P8</span><span class="lbl">vLLM for many agents</span></a>
+    <a class="stop" href="#p8"><span class="dot">P8</span><span class="lbl">vLLM for many agents</span></a>
     <a class="stop" href="#p9"><span class="dot">P9</span><span class="lbl">Survives a reboot</span></a>
-    <a class="stop" href="#p10"><span class="dot">P10</span><span class="lbl">Hermes coordinator</span></a>
+    <a class="stop now" href="#p10"><span class="dot">P10</span><span class="lbl">Hermes coordinator</span></a>
     <a class="stop" href="#p11"><span class="dot">P11</span><span class="lbl">n8n workflows</span></a>
     <a class="stop" href="#p12"><span class="dot">P12</span><span class="lbl">Claude behind your OK</span></a>
     <a class="stop" href="#p13"><span class="dot">P13</span><span class="lbl">Power cut + 24 h soak</span></a>
@@ -139,8 +141,8 @@ footer{font-size:.8rem;color:var(--muted)}
     </div>
   </section>
 
-  <section class="stage now" id="p8">
-    <div class="stage-head"><span class="tag">now</span><h2>P8 · vLLM, the server many agents share</h2></div>
+  <section class="stage" id="p8">
+    <div class="stage-head"><span class="tag">done</span><h2>P8 · vLLM, the server many agents share</h2></div>
     <p class="why">llama.cpp served one chat fast. vLLM serves 6–16 agents at once without mixing up their answers. It runs in the background and restarts itself.</p>
     <ol class="steps">
       <li><div class="stepbody"><span class="where">box · stop the test server</span>
@@ -182,7 +184,7 @@ for i in $(seq 1 8); do diff -q single.txt par_$i.txt >/dev/null && echo "stream
   </section>
 
   <section class="stage" id="p9">
-    <div class="stage-head"><span class="tag">next</span><h2>P9 · Survives a reboot</h2></div>
+    <div class="stage-head"><span class="tag">done</span><h2>P9 · Survives a reboot</h2></div>
     <p class="why">The start command above already set auto-restart. This proves it works and records the exact image you tested.</p>
     <ol class="steps">
       <li><div class="stepbody"><span class="where">box · record the image you tested</span>
@@ -198,12 +200,13 @@ for i in $(seq 1 8); do diff -q single.txt par_$i.txt >/dev/null && echo "stream
     <div class="pass"><h3>Pass when</h3><ul><li>READY appears without you starting anything. Note the minutes it took.</li><li>The 8-agents test from P8 passes again.</li></ul></div>
   </section>
 
-  <section class="stage" id="p10">
-    <div class="stage-head"><span class="tag">then</span><h2>P10 · Hermes, the coordinator</h2></div>
+  <section class="stage now" id="p10">
+    <div class="stage-head"><span class="tag">now</span><h2>P10 · Hermes, the coordinator</h2></div>
     <p class="why">Hermes runs as a separate <code>agent</code> account with no admin rights and no Docker access. It talks only to the local model.</p>
     <ol class="steps">
       <li><div class="stepbody"><span class="where">box · as you</span>
-        <div class="cmd"><pre>sudo adduser agent</pre><button type="button">Copy</button></div>
+        <div class="cmd"><pre>sudo adduser agent && sudo loginctl enable-linger agent</pre><button type="button">Copy</button></div>
+        <p class="note">Linger keeps Hermes running when nobody is logged in as agent. Hermes's own docs require it.</p>
         <div class="cmd"><pre>sudo -iu agent</pre><button type="button">Copy</button></div>
       </div></li>
       <li><div class="stepbody"><span class="where">box · as agent · install</span>
@@ -217,7 +220,7 @@ for i in $(seq 1 8); do diff -q single.txt par_$i.txt >/dev/null && echo "stream
         <div class="cmd"><pre>hermes config set approvals.mode manual && hermes config set terminal.backend local && hermes config set delegation.max_concurrent_children 6 && hermes doctor</pre><button type="button">Copy</button></div>
       </div></li>
       <li><div class="stepbody"><span class="where">box · as agent · always on</span>
-        <div class="cmd"><pre>hermes gateway install</pre><button type="button">Copy</button></div>
+        <div class="cmd"><pre>export XDG_RUNTIME_DIR=/run/user/$(id -u) && hermes gateway install && systemctl --user status hermes-gateway --no-pager | head -5</pre><button type="button">Copy</button></div>
       </div></li>
       <li><div class="stepbody"><span class="where">box · as agent · first tasks</span>
         <p>Run <code>hermes</code> and ask: "Create ~/hermes-test, write a Python script there that prints the first 10 Fibonacci numbers, run it, and show the output." Then: "Use 3 subagents in parallel: one writes fib.py, one writes primes.py, one writes tests for both; then run the tests."</p>
