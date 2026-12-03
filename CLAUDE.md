@@ -91,3 +91,4 @@ homelab-ai/
 - 2026-12-03 (later): Gate P5 passed: TTM pages_limit 31457280 (120 GB), system memory 121.21 GB (firmware carve-out small, no BIOS change needed), /dev/kfd present, video+render groups. Next: P6 Docker + GPU images (tags verified on Docker Hub).
 - 2026-12-03 (later): Gate P6 passed: rocminfo gfx1151 (Radeon 8060S), rocm-smi OK, Vulkan RADV sees 124,928 MiB. Next: P7 first model (unsloth Qwen3.6-35B-A3B UD-Q4_K_M, 22.1 GB).
 - 2026-12-03 (later): Owner picked llmfan46 Qwen3.6-35B-A3B uncensored-heretic Native-MTP-Preserved Q4_K_M (21.78 GB, published SHA-256 recorded in B04 P7); MTP usable via llama.cpp --spec-type draft-mtp.
+- 2026-12-03 (later): Gate P7 passed on owner's qualitative check (fast replies, Q&A correct); llama-bench numbers still to log. Next: P8 vLLM (stock profile first, then heretic BF16 71.9 GB).

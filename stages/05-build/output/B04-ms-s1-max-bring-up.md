@@ -404,6 +404,10 @@ Model: **Qwen3.6-35B-A3B** (M05, ~70 tok/s class; MoE, so fast on this box). Use
 
 ## P8: vLLM, the concurrent model server for agents (software; E14)
 llama.cpp is great for one user. For **6+ agents at once** we use vLLM (D-018; R19 warns llama.cpp's ROCm/HIP multi-slot mode can corrupt output).
+**Model for vLLM (checked 2026-12-03):** vLLM can't use the P7 GGUF well. Options for the owner's heretic pick:
+- `llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved` (BF16 safetensors, **71.9 GB**, MTP kept). Fits in 120 GB but leaves ~40 GB for KV cache across all agents.
+- `llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GPTQ-Int4` (same uploader) or `protoLabsAI/…-uncensored-heretic-FP8` (third party): smaller, more room for agents, but gfx1151 support for those quant kernels in this vLLM build is **unverified**.
+- Order: pass Gate P8 first with the wizard's verified stock Qwen3.6-35B-A3B profile, then swap in the heretic BF16 and re-run test (c).
 1. [ ] Start the image interactively and use its **`start-vllm` wizard** to launch **Qwen3.6-35B-A3B**. It has a gfx1151-verified profile and sets the right attention backend.
    ```bash
    gpu-run -p 127.0.0.1:8000:8000 docker.io/kyuz0/vllm-therock-gfx1151:latest bash
