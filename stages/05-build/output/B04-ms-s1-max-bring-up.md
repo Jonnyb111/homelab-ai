@@ -539,6 +539,8 @@ Run agents as a **separate, non-admin user**, so an agent mistake can't touch yo
    - Don't use Desktop's **SSH** connection kind with your admin account: that would run the agent with your admin rights.
 7. [ ] Optional, after the gate: the phone chat app with `hermes gateway setup` (Signal or Telegram; set the allowlist to **your** user ID only; questionnaire Q8).
 
+**Account name note (2026-12-04):** the owner named the agent account something other than `agent`. Wherever P10–P12 say `agent` (user, group, `sudo -iu agent`, `chown $USER:agent`, `id agent`), use that account's real name.
+
 **Gate P10:**
 - [ ] `hermes doctor` passes.
 - [ ] `id agent` shows **no** `sudo` or `docker` group.

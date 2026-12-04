@@ -44,7 +44,7 @@ code{font-family:var(--f-mono);font-size:.86em;background:var(--cyan-soft);paddi
 
 /* rail */
 .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative;padding-top:6px}
-.rail::before{content:"";position:absolute;left:7%;right:7%;top:23px;height:2px;background:linear-gradient(90deg,var(--amber) 0 36%,var(--line) 36% 100%)}
+.rail::before{content:"";position:absolute;left:7%;right:7%;top:23px;height:2px;background:linear-gradient(90deg,var(--amber) 0 50%,var(--line) 50% 100%)}
 .stop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;text-decoration:none;color:inherit;padding:0 4px}
 .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:.85rem;background:var(--panel);border:2px solid var(--line);color:var(--muted);position:relative;z-index:1}
 .stop.now .dot{border-color:var(--amber);background:var(--amber);color:#fff}
@@ -54,7 +54,7 @@ code{font-family:var(--f-mono);font-size:.86em;background:var(--cyan-soft);paddi
 .stop:focus-visible{outline:none}
 @media (max-width:640px){
   .rail{grid-template-columns:1fr;gap:10px;padding-left:4px}
-  .rail::before{left:21px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--amber) 0 36%,var(--line) 36% 100%)}
+  .rail::before{left:21px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--amber) 0 50%,var(--line) 50% 100%)}
   .stop{flex-direction:row;text-align:left}
 }
 
@@ -113,15 +113,16 @@ footer{font-size:.8rem;color:var(--muted)}
       <span class="chip done">P7 74.2 tok/s</span>
       <span class="chip done">P8 vLLM</span>
       <span class="chip done">P9 reboot</span>
-      <span class="chip now">P10 Hermes · now</span>
+      <span class="chip done">P10 Hermes</span>
+      <span class="chip now">P11 n8n · now</span>
     </div>
   </header>
 
   <nav class="rail" aria-label="Stages ahead">
     <a class="stop" href="#p8"><span class="dot">P8</span><span class="lbl">vLLM for many agents</span></a>
     <a class="stop" href="#p9"><span class="dot">P9</span><span class="lbl">Survives a reboot</span></a>
-    <a class="stop now" href="#p10"><span class="dot">P10</span><span class="lbl">Hermes coordinator</span></a>
-    <a class="stop" href="#p11"><span class="dot">P11</span><span class="lbl">n8n workflows</span></a>
+    <a class="stop" href="#p10"><span class="dot">P10</span><span class="lbl">Hermes coordinator</span></a>
+    <a class="stop now" href="#p11"><span class="dot">P11</span><span class="lbl">n8n workflows</span></a>
     <a class="stop" href="#p12"><span class="dot">P12</span><span class="lbl">Claude behind your OK</span></a>
     <a class="stop" href="#p13"><span class="dot">P13</span><span class="lbl">Power cut + 24 h soak</span></a>
     <a class="stop" href="#p14"><span class="dot">P14</span><span class="lbl">Keep or return</span></a>
@@ -200,8 +201,8 @@ for i in $(seq 1 8); do diff -q single.txt par_$i.txt >/dev/null && echo "stream
     <div class="pass"><h3>Pass when</h3><ul><li>READY appears without you starting anything. Note the minutes it took.</li><li>The 8-agents test from P8 passes again.</li></ul></div>
   </section>
 
-  <section class="stage now" id="p10">
-    <div class="stage-head"><span class="tag">now</span><h2>P10 · Hermes, the coordinator</h2></div>
+  <section class="stage" id="p10">
+    <div class="stage-head"><span class="tag">done</span><h2>P10 · Hermes, the coordinator</h2></div>
     <p class="why">Hermes runs as a separate <code>agent</code> account with no admin rights and no Docker access. It talks only to the local model.</p>
     <ol class="steps">
       <li><div class="stepbody"><span class="where">box · as you</span>
@@ -233,8 +234,8 @@ for i in $(seq 1 8); do diff -q single.txt par_$i.txt >/dev/null && echo "stream
     <div class="pass"><h3>Pass when</h3><ul><li><code>hermes doctor</code> passes, and <code>id agent</code> shows no sudo or docker.</li><li>Fibonacci output is 0 1 1 2 3 5 8 13 21 34.</li><li>3 subagents ran and the tests pass; the vLLM log shows the requests.</li></ul></div>
   </section>
 
-  <section class="stage" id="p11">
-    <div class="stage-head"><span class="tag">then</span><h2>P11 · n8n workflows</h2></div>
+  <section class="stage now" id="p11">
+    <div class="stage-head"><span class="tag">now</span><h2>P11 · n8n workflows</h2></div>
     <p class="why">Visual workflows that can use the local model or Claude. Reachable only from your own devices through Tailscale.</p>
     <ol class="steps">
       <li><div class="stepbody"><span class="where">box · as you · create and start n8n</span>
