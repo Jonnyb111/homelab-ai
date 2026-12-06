@@ -47,6 +47,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 │   ├── R34  Galaxy S21 as a light server .......... US Snapdragon = locked, no flashing; Exynos only pre-One UI 8; no LineageOS; pmOS boots only → Termux + Tailscale + Termux:Boot on stock
 │   ├── R35  Qwen4-35B-A3B ......................... released 2026-12-03; 35B/3B + 20B n-gram + MTP; 1M ctx; Apache-2.0; BF16 113.6 GB (no fit), GGUF Q4_K_M 36 GB; llama.cpp ≥ b12969; vLLM parsers qwen4; no Qwen3.6 side-by-side
 │   ├── R36  T3 Code + Hermes forks ................ coding-agent front end, server/client split; upstream generic ACP; NateWeav fork = native Hermes + Windows + Tailscale pairing (verified on Hermes v0.20)
+│   ├── R37  Docker Sandboxes (sbx) + Docker VMM ... VMM = Docker Desktop only; sbx = agents in microVMs, Ubuntu ≥ 24.04 + kvm group, no Engine/docker group needed, free locally; host model via host.docker.internal; GPU passthrough NVIDIA-only
 │   └── R24  24/7 + private VPN ................... Tailscale (6 users free), Headscale; UPS; ~$18/mo power
 │
 └── Front end
@@ -89,6 +90,7 @@ Goal: personal "Jarvis" = Claude front end + local MoE inference + LOCAL self-re
 | [R34](R34-galaxy-s21-as-a-light-server.md) | 2026-12-03 | direct (pmOS wiki, LineageOS list) + community | M13 |
 | [R35](R35-qwen4-35b-a3b.md) | 2026-12-06 | direct (HF card/blog, vendor) + second-hand | M14, E16 |
 | [R36](R36-t3-code-and-hermes-forks.md) | 2026-12-06 | direct (GitHub READMEs) + second-hand | M14 |
+| [R37](R37-docker-sandboxes-and-vmm.md) | 2026-12-06 | direct (Docker docs/blog, sbx releases) + second-hand | D-033, E18 |
 | [R32](R32-hermes-beginners-guide-video.md) | 2026-12-02 | second-hand (YouTube captions; sponsored links) | B04 P10b |
 | [R16](R16-networkchuck-wici-video-analysis.md) | 2026-11-27 | second-hand (captions) + cross-checked | M09 |
 

@@ -21,6 +21,7 @@
 | E15 | 24/7 + VPN: pull the power, check auto-recovery; external port scan shows nothing open; reachable over Tailscale from the phone | all | REQ-07/08 |
 | **E16** | **Qwen4-35B-A3B vs our Qwen3.6 heretic:** same frozen task set (tool call, coding + tests, Q&A, refusals, long-context recall), llama.cpp Vulkan Q4_K_M/Q6_K first (R35); pp/tg tok/s, with/without MTP; then vLLM if a gfx1151 image supports it | brain box (after P14) | main-model choice (M14) |
 | E17 | Model pipeline smoke test (M14 §4): fetch → verify → stage → eval → approve → promote → forced failure → auto-rollback | brain box | B06 works |
+| E18 | Docker Sandboxes for the agent account (R37): install sbx (.deb, ubuntu2604), agent account in `kvm` only; a sandbox reaches `local-main` via host.docker.internal:8000 with a Locked Down policy; it cannot read the agent's home, the gate key or the host network; Hermes delegates a code-run task into it | brain box (after P12) | D-033 |
 | E7 | `.coli_usage` expert counts vs ESFT gate-score relevance on the same task prompts | 128 GB box | whether telemetry is a valid expert selector (M07) |
 
 ## Record format (append to `output/results-log.md`)
