@@ -14,6 +14,17 @@ Target roster after the keep/return decision (B04 P14), once the main model is 4
 | **Giant model** (rare, SSD-streamed) | colibri/InferSSD | own queue | expert cache | on request (R27) |
 | **Claude** | via `ask-claude` gate | API | — | only after owner approval |
 
+### Update 2026-12-06: roster after the Qwen4 switch (B04 P9b)
+`local-main` = Qwen4-35B-A3B Q8_0 on llama.cpp (R35) already covers **chat, tool calls, coding, vision (image + video via mmproj) and long context**, so the "Specialist" row becomes optional (add only if E16-style evals show a gap). Per requirement:
+| Need | Covered by `local-main`? | Extra piece |
+|---|---|---|
+| Agents, code, home control (REQ-01/04) | yes | — |
+| 6+ concurrent agents (REQ-05) | yes, by raising `--parallel` 4 → 8 (smaller context per slot); re-run the parallel test | no new model |
+| Memory/knowledge store (REQ-02a) | no | **embedding model** (small, ~1 GB) as `local-embed`, optional reranker |
+| Voice: Home Assistant, glasses app (REQ-09, R33) | no | **speech-to-text** (Whisper-class) + **text-to-speech** (Piper-class); CPU is enough |
+| Big model (REQ-02b) | no | colibri on demand (R07), not resident |
+| Training while you sleep (REQ-13) | not as is: Qwen4 BF16 (113.6 GB) doesn't fit beside it | night-only edit target, chosen in E10 (e.g. the parked Qwen3.6 BF16, 71.9 GB) |
+
 ## 2. The orchestration on top
 - **Hermes is the router.** The parent session decides what to do; `delegate_task` spawns up to 10 children; each child can use a different model (`delegation.model` / `model_map` / `profile_routes`, R31). So "send coding to the coding model, quick lookups to the main model, hard review to Claude (gated)" is configuration, not new software.
 - **n8n** handles scheduled and event-driven flows (webhooks, timers) and calls either vLLM directly or Hermes's API server (`:8642`).
