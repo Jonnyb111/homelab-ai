@@ -499,9 +499,9 @@ From now on clients call the **role name `local-main`** (M14), not a model name.
    docker pull docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv && docker run --rm docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-server --version
    ```
 2. [ ] Park vLLM: `docker update --restart=no vllm && docker stop vllm`
-3. [ ] Start Qwen4 (official ggml-org GGUF, Q6_K ≈ 51 GB; downloads on first start into `~/models/llama-cache`):
+3. [ ] Start Qwen4 (official ggml-org GGUF, **Q8_0 ≈ 59 GB**; the repo has only Q4_K_M and Q8_0 (+ mmproj, mtp files), no Q6_K; downloads on first start into `~/models/llama-cache`):
    ```bash
-   docker run -d --name llama-main --restart unless-stopped --device /dev/dri --group-add video --group-add render --security-opt seccomp=unconfined -p 127.0.0.1:8000:8000 -v $HOME/models:/models -e LLAMA_CACHE=/models/llama-cache docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K --alias local-main --host 0.0.0.0 --port 8000 -ngl 999 -fa on -c 262144 --parallel 4 --jinja
+   docker run -d --name llama-main --restart unless-stopped --device /dev/dri --group-add video --group-add render --security-opt seccomp=unconfined -p 127.0.0.1:8000:8000 -v $HOME/models:/models -e LLAMA_CACHE=/models/llama-cache docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q8_0 --alias local-main --host 0.0.0.0 --port 8000 -ngl 999 -fa on -c 262144 --parallel 4 --jinja
    ```
    `docker logs -f llama-main` until "server is listening". 4 slots × 64K context each. (Don't add `--no-mmap`: this build removed it in favour of `--load-mode`, default `auto`; the container crash-loops on it.)
 4. [ ] Repoint Hermes (as admin): `sudo -iu tachikoma hermes model` → Custom endpoint, `http://127.0.0.1:8000/v1`, model `local-main`; then restart `hermes-serve` and `hermes-gateway` (P10 step 6b commands).

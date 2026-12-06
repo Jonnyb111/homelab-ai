@@ -12,7 +12,7 @@ Researched: 2026-12-06 · Status: current (model is 3 days old; numbers will mov
 |---|---|---|
 | `Qwen/Qwen4-35B-A3B` | BF16 | **113.6 GB** (Tokios, summed from the HF tree) |
 | `Qwen/Qwen4-35B-A3B-FP8` | FP8 (official) | 60.2 GB |
-| `ggml-org/Qwen4-35B-A3B-GGUF` | Q4_K_M / Q6_K / Q8_0 | 36.0 / 51.0 / 59.4 GB (incl. n-gram table) |
+| `ggml-org/Qwen4-35B-A3B-GGUF` | **Q4_K_M / Q8_0** (3-part splits) + `mmproj` + `mtp-*` (BF16/Q8_0/Q4_0) | 36.0 / 59.4 GB (incl. n-gram table). **No Q6_K** in the repo (llama-server file listing on section9, 2026-12-06), though the HF blog lists one |
 | `unsloth/Qwen4-35B-A3B-GGUF` | 21 quants; n-gram table as a separate file | varies |
 - No official AWQ/GPTQ found. Quant quality (ggml-org KL vs BF16): Q8_0 0.036, Q6_K 0.048, **Q4_K_M 0.125** (Tokios).
 
