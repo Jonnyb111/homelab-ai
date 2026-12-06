@@ -9,6 +9,10 @@ Researched: 2026-11-27 · Status: current · Provenance: direct (git fetch of Ju
 
 **The fork is 984 commits behind upstream.** Sync it before any benchmarking.
 
+**Update 2026-12-06 (git ls-remote + shallow clone):** the fork was synced to `e479104` (v2.2.0), but upstream has moved on: **v2.3.0 (2026-12-02)**, HEAD `2a89b1d` (2026-12-03), **720 commits** past the fork. v2.3.0 is mostly CUDA/Vulkan fixes, incl. a **Vulkan hybrid-decode bug that silently dropped CPU-computed experts** (broken answers) and KV/expert-tier planning fixes. Sync again before E8.
+- **No Qwen4-35B-A3B engine.** colibri's `qwen4exp` architecture is Qwen3.8-Flash-Next (docs/gguf.md), not the Qwen4-35B-A3B released 2026-12-03 (R35). Upstream README lists e.g. `qwen38-flash-next-iq3` (88 GB, 33.0–33.4 tok/s Vulkan half on a 24 GB card), `glm-5.3` (419 GB), `mimo-v2.6-pro` (564 GB), `qwen3-coder` (17.7 GB).
+- docs/benchmarks.md now **requires a correctness line next to every GPU-backend number** because of #1502 (gfx1151 HIP: perplexity 727 vs 7.0 at identical tok/s).
+
 ## v2.2.0 highlights (CHANGELOG)
 - `coli setup` now picks the model that **runs best**: it measures RAM and GPU bandwidth and disk type, estimates each model's decode speed
   (fitted to 19 measured runs), and defaults to the most capable model at **≥20 tok/s**. Examples: an 8 GB card gets 2-bit Inkling-2-Mini;
