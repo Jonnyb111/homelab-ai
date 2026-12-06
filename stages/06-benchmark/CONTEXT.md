@@ -19,6 +19,8 @@
 | E13 | Home control: agent turns a light on via the HA MCP server; voice turn via Wyoming within ~4 s | HA box | REQ-09 |
 | **E14** | **6–8 concurrent agents on vLLM (ROCm):** aggregate and per-agent tok/s, TTFT, outputs verified (no HIP multi-slot corruption), memory headroom | brain box (return window) | REQ-05; phase-3 trigger |
 | E15 | 24/7 + VPN: pull the power, check auto-recovery; external port scan shows nothing open; reachable over Tailscale from the phone | all | REQ-07/08 |
+| **E16** | **Qwen4-35B-A3B vs our Qwen3.6 heretic:** same frozen task set (tool call, coding + tests, Q&A, refusals, long-context recall), llama.cpp Vulkan Q4_K_M/Q6_K first (R35); pp/tg tok/s, with/without MTP; then vLLM if a gfx1151 image supports it | brain box (after P14) | main-model choice (M14) |
+| E17 | Model pipeline smoke test (M14 §4): fetch → verify → stage → eval → approve → promote → forced failure → auto-rollback | brain box | B06 works |
 | E7 | `.coli_usage` expert counts vs ESFT gate-score relevance on the same task prompts | 128 GB box | whether telemetry is a valid expert selector (M07) |
 
 ## Record format (append to `output/results-log.md`)
