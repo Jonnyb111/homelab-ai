@@ -10,7 +10,7 @@ Researched: 2026-11-27 · Status: current · Provenance: direct (git fetch of Ju
 **The fork is 984 commits behind upstream.** Sync it before any benchmarking.
 
 **Update 2026-12-06 (git ls-remote + shallow clone):** the fork was synced to `e479104` (v2.2.0), but upstream has moved on: **v2.3.0 (2026-12-02)**, HEAD `2a89b1d` (2026-12-03), **720 commits** past the fork. v2.3.0 is mostly CUDA/Vulkan fixes, incl. a **Vulkan hybrid-decode bug that silently dropped CPU-computed experts** (broken answers) and KV/expert-tier planning fixes. Sync again before E8.
-- **No Qwen4-35B-A3B engine.** colibri's `qwen4exp` architecture is Qwen3.8-Flash-Next (docs/gguf.md), not the Qwen4-35B-A3B released 2026-12-03 (R35). Upstream README lists e.g. `qwen38-flash-next-iq3` (88 GB, 33.0–33.4 tok/s Vulkan half on a 24 GB card), `glm-5.3` (419 GB), `mimo-v2.6-pro` (564 GB), `qwen3-coder` (17.7 GB).
+- **Qwen4-35B-A3B: in progress, not merged (corrected same day after the owner flagged it).** Qwen4-35B-A3B is built on the same `qwen4exp` architecture colibri's Flash-Next engine already runs, at smaller widths. Open upstream PRs from 2026-12-05 add the missing pieces: **#3270** Qwen4 GGUF tokenizer rule ("checked on the real Qwen4-35B-A3B tokenizer", 81,012 tokens equal to HF), **#3269** the `indexed_attention` layer kind newer exports use, **#3263** the Qwen4 DFlash drafter. As of main `2a89b1d` (2026-12-03) none is merged and no release carries them. Several are ported from **basalt** (below). Upstream README lists e.g. `qwen38-flash-next-iq3` (88 GB, 33.0–33.4 tok/s Vulkan half on a 24 GB card), `glm-5.3` (419 GB), `mimo-v2.6-pro` (564 GB), `qwen3-coder` (17.7 GB).
 - docs/benchmarks.md now **requires a correctness line next to every GPU-backend number** because of #1502 (gfx1151 HIP: perplexity 727 vs 7.0 at identical tok/s).
 
 ## v2.2.0 highlights (CHANGELOG)
@@ -46,3 +46,8 @@ Researched: 2026-11-27 · Status: current · Provenance: direct (git fetch of Ju
 - **AMD caution:** `docs/benchmarks.md` records that on **gfx1151 (Strix Halo)** a HIP build produced **perplexity 727 vs 7.0** on the CPU at
   identical tok/s (issue #1502). GPU-backend results need a correctness check alongside the speed number.
 - Measured data points: see R01.
+
+## Related engine: basalt (jesdga95/basalt), checked 2026-12-06
+- Separate local engine (OpenAI + Anthropic APIs). **0.7.0 (2026-12-05)** ships a **Qwen4-35B-A3B pack** (NVFP4 experts, int8 dense, n-gram table read from SSD or RAM, vision, MTP + DFlash 2 drafters) and **continuous batching up to 64 slots** ([README](https://github.com/jesdga95/basalt), docs/models/qwen4-35b-a3b.md).
+- **Hardware: NVIDIA Blackwell only** (sm_120 or GB10/DGX Spark, CUDA 13). **Doesn't run on our MS-S1 MAX (AMD gfx1151)**, nor on the laptop's RTX 4070 (Ada) or the RTX 3060 desktop (Ampere). Relevant only as the source of colibri's Qwen4 fixes.
+
