@@ -491,6 +491,25 @@ until curl -sf localhost:8000/v1/models >/dev/null; do sleep 10; done; echo READ
 - [ ] After a reboot, vLLM comes back by itself and answers; note how many minutes that takes.
 - [ ] Gate P8 (c) passes again.
 
+## P9b: Swap the main model to Qwen4-35B-A3B on llama.cpp (owner choice 2026-12-06; D-030)
+Why llama.cpp: Qwen4's BF16 (113.6 GB) doesn't fit, and our vLLM image isn't known to support it; llama.cpp has day-0 support from build **b12969** (R35). The vLLM container is **stopped, not deleted**, so rollback is two commands.
+From now on clients call the **role name `local-main`** (M14), not a model name.
+1. [ ] Newest Vulkan toolbox, then check the build is ≥ b12969:
+   ```bash
+   docker pull docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv && docker run --rm docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-server --version
+   ```
+2. [ ] Park vLLM: `docker update --restart=no vllm && docker stop vllm`
+3. [ ] Start Qwen4 (official ggml-org GGUF, Q6_K ≈ 51 GB; downloads on first start into `~/models/llama-cache`):
+   ```bash
+   docker run -d --name llama-main --restart unless-stopped --device /dev/dri --group-add video --group-add render --security-opt seccomp=unconfined -p 127.0.0.1:8000:8000 -v $HOME/models:/models -e LLAMA_CACHE=/models/llama-cache docker.io/kyuz0/amd-strix-halo-toolboxes:vulkan-radv llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K --alias local-main --host 0.0.0.0 --port 8000 -ngl 999 -fa on -c 262144 --parallel 4 --jinja --no-mmap
+   ```
+   `docker logs -f llama-main` until "server is listening". 4 slots × 64K context each.
+4. [ ] Repoint Hermes (as admin): `sudo -iu tachikoma hermes model` → Custom endpoint, `http://127.0.0.1:8000/v1`, model `local-main`; then restart `hermes-serve` and `hermes-gateway` (P10 step 6b commands).
+5. [ ] Optional after the gate: MTP (`--spec-type draft-mtp --spec-draft-n-max 3`, ~1.2–1.3× per R35); re-run the gate with it.
+
+**Gate P9b:** P8 (a) lists `local-main`; P8 (b) returns `tool_calls`; P8 (c) with 4 streams all OK; single-stream and 4-stream tok/s logged in results-log (E16); no `amdgpu` resets.
+*Rollback:* `docker update --restart=no llama-main && docker stop llama-main && docker update --restart unless-stopped vllm && docker start vllm`, then point Hermes back to `qwen3.6-local`.
+
 ## P10: Hermes Agent on the local model: the coordinator (software)
 Hermes is the **single local coordinator** (M13, R31). Claude is on call only through the gated `ask-claude` tool (P12). For now, **don't give Hermes an Anthropic key.**
 
