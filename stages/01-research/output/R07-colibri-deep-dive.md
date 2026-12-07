@@ -49,5 +49,6 @@ Researched: 2026-11-27 · Status: current · Provenance: direct (git fetch of Ju
 
 ## Related engine: basalt (jesdga95/basalt), checked 2026-12-06
 - Separate local engine (OpenAI + Anthropic APIs). **0.7.0 (2026-12-05)** ships a **Qwen4-35B-A3B pack** (NVFP4 experts, int8 dense, n-gram table read from SSD or RAM, vision, MTP + DFlash 2 drafters) and **continuous batching up to 64 slots** ([README](https://github.com/jesdga95/basalt), docs/models/qwen4-35b-a3b.md).
+- HF model file [jesdga/Qwen4-35B-A3B-Basalt](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt) (checked 2026-12-07): one `Qwen4-35B-A3B-NVFP4.basalt`, 34.4 GB; card title "Qwen4-35B-A3B for Basalt, on Blackwell". *Author's* speed on an RTX 5090: 312 tok/s decode (no drafter), up to 1,060 with DFlash 2 on structured output; 3,458 tok/s aggregate at 8 requests. NVFP4 experts need Blackwell FP4 hardware.
 - **Hardware: NVIDIA Blackwell only** (sm_120 or GB10/DGX Spark, CUDA 13). **Doesn't run on our MS-S1 MAX (AMD gfx1151)**, nor on the laptop's RTX 4070 (Ada) or the RTX 3060 desktop (Ampere). Relevant only as the source of colibri's Qwen4 fixes.
 
